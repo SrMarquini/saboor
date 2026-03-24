@@ -1,0 +1,167 @@
+﻿/*
+ * ===========================
+ * SABÔR Design System — animations.css
+ * ===========================
+ * Animações e helpers de animação globais.
+ */
+
+@layer utilities {
+    /* Page Transitions */
+    body.is-transitioning {
+        opacity: 0;
+    }
+
+    /* Core Reveal Classes (GPU Accelerated) */
+    .reveal,
+    .reveal-up,
+    .reveal-scale,
+    .reveal-left,
+    .reveal-right {
+        opacity: 0;
+        transition: opacity var(--dur-reveal) var(--ease-standard),
+            transform var(--dur-reveal) var(--ease-standard);
+        will-change: transform, opacity;
+    }
+
+    /* Variações de Inicialização */
+    .reveal,
+    .reveal-up {
+        transform: translate3d(0, 40px, 0);
+    }
+
+    .reveal-scale {
+        transform: translate3d(0, 0, 0) scale(0.95);
+    }
+
+    .reveal-left {
+        transform: translate3d(-30px, 0, 0);
+    }
+
+    .reveal-right {
+        transform: translate3d(30px, 0, 0);
+    }
+
+    /* Trigger Classes */
+    .reveal.visible,
+    .reveal-up.visible,
+    .reveal-scale.visible,
+    .reveal-left.visible,
+    .reveal-right.visible,
+    .reveal.active,
+    .reveal-up.active,
+    .reveal-scale.active,
+    .reveal-left.active,
+    .reveal-right.active {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+    }
+
+    /* Delays Expandidos */
+    .reveal-delay-1 {
+        transition-delay: 100ms;
+    }
+
+    .reveal-delay-2 {
+        transition-delay: 200ms;
+    }
+
+    .reveal-delay-3 {
+        transition-delay: 300ms;
+    }
+
+    .reveal-delay-4 {
+        transition-delay: 400ms;
+    }
+
+    .reveal-delay-5 {
+        transition-delay: 500ms;
+    }
+
+    /* Toast Animations */
+    .toast-enter {
+        animation: slideInUp 0.3s ease forwards;
+    }
+
+    .toast-leave {
+        animation: slideOutDown 0.3s ease forwards;
+    }
+
+    @keyframes slideInUp {
+        from {
+            transform: translate3d(0, 100%, 0);
+            opacity: 0;
+        }
+
+        to {
+            transform: translate3d(0, 0, 0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideOutDown {
+        from {
+            transform: translate3d(0, 0, 0);
+            opacity: 1;
+        }
+
+        to {
+            transform: translate3d(0, 100%, 0);
+            opacity: 0;
+        }
+    }
+
+    /* === MICRO INTERACTIONS === */
+    .hover-scale {
+        transition: transform var(--dur-base) var(--ease-standard);
+    }
+
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+
+    .hover-lift {
+        transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
+    }
+
+    .hover-lift:hover {
+        transform: translate3d(0, -4px, 0);
+        box-shadow: var(--shadow-float);
+    }
+
+    .hover-glow {
+        transition: box-shadow var(--dur-base) var(--ease-standard);
+    }
+
+    .hover-glow:hover {
+        box-shadow: var(--shadow-cta);
+    }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-up,
+    .reveal-scale,
+    .reveal-left,
+    .reveal-right {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .toast-enter,
+    .toast-leave {
+        animation: none !important;
+    }
+
+    .hover-scale,
+    .hover-lift,
+    .hover-glow {
+        transition: none !important;
+    }
+
+    .hover-scale:hover,
+    .hover-lift:hover {
+        transform: none !important;
+    }
+}

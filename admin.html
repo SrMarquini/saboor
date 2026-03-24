@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-surface-page">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABÔOR | Admin</title>
+    <meta name="description"
+        content="Sabor de comida calórica, macros controlados. Peça refeições avulsas, programe sua semana ou junte-se ao clube.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="./js/motion-system.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/tw-theme.js" defer></script>
+    <script src="https://unpkg.com/@tailwindcss/browser@4" defer></script>
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/pages/admin.css" />
+</head>
+
+<body
+    class="bg-surface-page bg-grid bg-grain text-text-primary h-screen flex overflow-hidden font-body is-transitioning">
+    <!-- Sidebar -->
+    <aside id="admin-sidebar"
+        class="admin-sidebar bg-surface-dark text-white fixed top-0 left-0 h-full overflow-y-auto border-r border-white/5 flex flex-col pt-6 pb-6 shadow-2xl lg:shadow-none">
+        <div class="px-8 mb-10 flex justify-between items-center">
+            <a href="./index.html"
+                class="hover:opacity-80 transition py-2 z-50 flex items-center gap-2">
+                <img src="./assets/imgs/logo.png" alt="SABÔOR" class="h-8 w-auto" /><span
+                    class="text-white/50 text-sm font-medium tracking-normal border-l border-white/20 pl-2">ADMIN</span>
+            </a>
+            <button id="close-sidebar" class="lg:hidden text-white/50 hover:text-white">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="flex-grow px-4 space-y-1">
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span class="font-medium">Dashboard</span>
+                <span class="ml-auto text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/50">Breve</span>
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 bg-accent-primary/10 text-accent-primary rounded-lg transition-colors border border-accent-primary/20">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <span class="font-medium font-bold">Produtos</span>
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span class="font-medium">Pedidos</span>
+                <span class="ml-auto text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/50">Breve</span>
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+                <span class="font-medium">Configurações</span>
+                <span class="ml-auto text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/50">Breve</span>
+            </a>
+        </nav>
+        <div class="px-8 flex items-center gap-3">
+            <div
+                class="w-10 h-10 rounded-full bg-[linear-gradient(135deg,#C07B3A,#7A4A1E)] flex items-center justify-center text-white font-bold text-sm shadow-inner">
+                AD
+            </div>
+            <div>
+                <p class="text-sm font-bold text-white leading-tight">Admin User</p>
+                <a href="./login.html"
+                    class="text-xs text-white/50 hover:text-accent-primary transition-colors">Sair</a>
+            </div>
+        </div>
+    </aside>
+    <!-- Overlay mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+    <!-- Main Content -->
+    <main class="admin-main bg-surface-page flex-grow h-full overflow-y-auto relative">
+        <div class="max-w-6xl mx-auto px-6 md:px-12 py-8">
+            <!-- Mobile Header Toggle -->
+            <div class="lg:hidden flex items-center gap-4 mb-8">
+                <button id="open-sidebar" class="p-2 -ml-2 text-text-primary hover:bg-[rgba(240,235,229,0.06)] rounded-lg">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <h1 class="font-display text-2xl font-bold">Gerenciar Produtos</h1>
+            </div>
+            <!-- Page Header -->
+            <div class="hidden lg:flex justify-between items-center mb-10">
+                <div>
+                    <h1 class="font-display text-3xl font-bold mb-1">Gerenciar Produtos</h1>
+                    <p class="text-text-muted">Adicione, edite ou remova pratos do catálogo.</p>
+                </div>
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <a href="./catalog.html" target="_blank" class="btn btn-secondary px-4 py-2 text-sm bg-surface-card">Ver
+                        Catálogo</a>
+                    <button id="btn-new-product" class="btn btn-primary px-5 py-2.5 text-sm gap-2 shadow-cta">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Novo Produto
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Actions -->
+            <div class="lg:hidden flex justify-between items-center mb-8">
+                <a href="./catalog.html" target="_blank" class="btn btn-secondary px-4 py-2 text-sm bg-surface-card">Ver
+                    Loja</a>
+                <button id="btn-new-product-mobile" class="btn btn-primary px-4 py-2 text-sm gap-1 shadow-cta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add
+                </button>
+            </div>
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Total Cadastrados</p>
+                    <h3 id="metric-total" class="font-display text-3xl font-bold">0</h3>
+                </div>
+                <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Pratos Principais</p>
+                    <h3 id="metric-principais" class="font-display text-3xl font-bold">0</h3>
+                </div>
+                <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Itens Ativos</p>
+                    <h3 id="metric-ativos" class="font-display text-3xl font-bold text-status-success">0</h3>
+                </div>
+                <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Inativos</p>
+                    <h3 id="metric-inativos" class="font-display text-3xl font-bold text-text-muted">0</h3>
+                </div>
+            </div>
+            <!-- Table Section -->
+            <div
+                class="bg-surface-card rounded-[24px] border border-[rgba(240,235,229,0.06)] shadow-sm overflow-hidden flex flex-col">
+                <!-- Toolbar -->
+                <div
+                    class="p-5 border-b border-[rgba(240,235,229,0.06)] flex flex-col sm:flex-row justify-between items-center gap-4 bg-[rgba(240,235,229,0.03)]">
+                    <div class="relative w-full sm:w-[300px]">
+                        <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(240,235,229,0.4)"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                        <input type="text" id="admin-search" placeholder="Buscar produto..."
+                            class="w-full pl-9 pr-4 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary">
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <select id="admin-filter-status"
+                            class="bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm px-3 py-2 w-full sm:w-auto focus:outline-none focus:border-accent-primary">
+                            <option value="all">Todos os Status</option>
+                            <option value="active">Ativos</option>
+                            <option value="inactive">Inativos</option>
+                        </select>
+                        <select id="admin-filter-category"
+                            class="bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm px-3 py-2 w-full sm:w-auto focus:outline-none focus:border-accent-primary">
+                            <option value="all">Todas as Categorias</option>
+                            <!-- categories injected here via JS -->
+                        </select>
+                    </div>
+                </div>
+                <!-- Table Wrapper -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[800px]">
+                        <thead>
+                            <tr class="border-b border-[rgba(240,235,229,0.06)] bg-[rgba(240,235,229,0.04)]">
+                                <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted w-16">Img</th>
+                                <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted">Nome do
+                                    Produto
+                                </th>
+                                <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted">Categoria
+                                </th>
+                                <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted text-right">
+                                    Preço
+                                </th>
+                                <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted text-center">
+                                    Status
+                                </th>
+                                <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted text-right">
+                                    Ações
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y divide-[rgba(240,235,229,0.06)]">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                    <!-- Empty State -->
+                    <div id="admin-empty-state"
+                        class="hidden flex-col items-center justify-center py-16 text-center text-text-muted">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1" class="mb-4 opacity-50">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <path d="M3 9h18"></path>
+                        </svg>
+                        <p class="font-medium text-lg text-text-primary">Nenhum produto encontrado</p>
+                        <p class="text-sm">Tente ajustar a busca ou limpar os filtros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Modal (Product Form) -->
+    <div id="product-modal"
+        class="fixed inset-0 bg-surface-dark/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div
+            class="bg-surface-card rounded-2xl shadow-float w-full max-w-2xl max-h-[90vh] flex flex-col transform scale-95 transition-transform duration-300 overflow-hidden">
+            <!-- Modal Header -->
+            <div
+                class="px-6 py-4 border-b border-[rgba(240,235,229,0.06)] flex items-center justify-between bg-[rgba(240,235,229,0.04)]">
+                <h3 id="modal-title" class="font-display font-bold text-xl">Novo Produto</h3>
+                <button type="button"
+                    class="close-modal-btn p-1 text-text-muted hover:text-text-primary hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <!-- Modal Body (Form) -->
+            <form id="product-form" class="flex-grow overflow-y-auto p-6 space-y-6">
+                <input type="hidden" id="form-id">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="text-sm font-bold text-text-primary">Nome do Prato*</label>
+                        <input type="text" id="form-name" required
+                            class="w-full px-4 py-2.5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-text-primary">Categoria*</label>
+                        <select id="form-category" required
+                            class="w-full px-4 py-2.5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary">
+                            <!-- options injected via js -->
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-text-primary">Preço (R$)*</label>
+                        <input type="number" id="form-price" step="0.01" min="0" required
+                            class="w-full px-4 py-2.5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary placeholder:text-text-muted/50"
+                            placeholder="0.00">
+                    </div>
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="text-sm font-bold text-text-primary">Descrição Curta (Subtítulo)*</label>
+                        <input type="text" id="form-short-desc" required
+                            class="w-full px-4 py-2.5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary"
+                            placeholder="Aparece nos cards...">
+                    </div>
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="text-sm font-bold text-text-primary">Descrição Completa</label>
+                        <textarea id="form-desc" rows="3"
+                            class="w-full px-4 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary resize-none"></textarea>
+                    </div>
+                    <!-- Macros Section -->
+                    <div
+                        class="md:col-span-2 border border-[rgba(240,235,229,0.06)] p-4 rounded-xl bg-[rgba(240,235,229,0.03)]">
+                        <label class="text-sm font-bold text-text-primary block mb-3">Tabela Nutricional
+                            (Macros)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="text-xs text-text-muted mb-1 block">Calorias (kcal)</label>
+                                <input type="number" id="form-kcal"
+                                    class="w-full px-3 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-md text-sm">
+                            </div>
+                            <div>
+                                <label class="text-xs text-text-muted mb-1 block">Proteína (g)</label>
+                                <input type="number" id="form-protein"
+                                    class="w-full px-3 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-md text-sm">
+                            </div>
+                            <div>
+                                <label class="text-xs text-text-muted mb-1 block">Carboidratos (g)</label>
+                                <input type="number" id="form-carbs"
+                                    class="w-full px-3 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-md text-sm">
+                            </div>
+                            <div>
+                                <label class="text-xs text-text-muted mb-1 block">Gorduras (g)</label>
+                                <input type="number" id="form-fat"
+                                    class="w-full px-3 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-md text-sm">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="text-sm font-bold text-text-primary">URL da Imagem</label>
+                        <input type="text" id="form-image"
+                            class="w-full px-4 py-2.5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary"
+                            placeholder="Deixe em branco para usar placeholder gradiente" value="">
+                    </div>
+                    <div
+                        class="md:col-span-2 flex items-center justify-between p-4 border border-[rgba(240,235,229,0.08)] rounded-xl">
+                        <div>
+                            <p class="font-bold text-sm text-text-primary">Status do Produto</p>
+                            <p class="text-xs text-text-muted">Desativar esconde o produto do catálogo da loja.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="form-active" class="sr-only peer" checked>
+                            <div
+                                class="w-11 h-6 bg-[rgba(240,235,229,0.15)] peer-focus-visible:ring-2 peer-focus-visible:ring-accent-primary/50 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface-page rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-card after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-status-success">
+                            </div>
+                            <span
+                                class="ml-3 text-sm font-bold text-status-success peer-checked:text-status-success hidden">Ativo</span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+            <!-- Modal Footer -->
+            <div
+                class="px-6 py-4 border-t border-[rgba(240,235,229,0.06)] bg-[rgba(240,235,229,0.04)] flex justify-end gap-3">
+                <button type="button"
+                    class="close-modal-btn btn btn-secondary px-5 py-2 text-sm bg-surface-card">Cancelar</button>
+                <button type="submit" form="product-form"
+                    class="btn btn-primary px-6 py-2 text-sm font-bold shadow-sm">Salvar Produto</button>
+            </div>
+        </div>
+    </div>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
+        <!-- Toasts injected here -->
+    </div>
+    <script src="./js/mock-data.js"></script>
+    <script src="./js/admin.js"></script>
+</body>
+
+</html>
+
+
+

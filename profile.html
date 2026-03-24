@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-surface-page">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SABÔOR | Minha Conta</title>
+    <meta name="description" content="Acompanhe seus pedidos e gerencie seus dados na SABÔOR." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <!-- Core Scripts -->
+    <script src="./js/motion-system.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/masks.js"></script>
+    <script src="./js/tw-theme.js" defer></script>
+    <script src="https://unpkg.com/@tailwindcss/browser@4" defer></script>
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/pages/profile.css" />
+
+</head>
+
+<body
+    class="bg-surface-page bg-grid bg-grain relative min-h-screen text-[16px] font-body flex flex-col pt-[88px] is-transitioning"
+    data-page="profile">
+
+    <!-- Header Simples -->
+    <header id="navbar"
+        class="bg-surface-card border-b border-transparent fixed top-0 w-full z-[100] transition-all duration-300 py-4 shadow-nav">
+        <div id="nav-bg"
+            class="absolute inset-0 transition-colors duration-300 pointer-events-none bg-[#0d0d0f]/85 backdrop-blur-md border-b border-[rgba(240,235,229,0.06)]">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between relative z-10">
+            <!-- Logo -->
+            <a href="./index.html" class="hover:opacity-80 transition flex items-center"
+                aria-label="SABÔOR - Página inicial">
+                <img src="./assets/imgs/logo.png" alt="SABÔOR" class="h-8 w-auto" />
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="./catalog.html"
+                    class="hidden md:block text-sm font-bold text-text-primary hover:text-accent-primary transition-colors">Cardápio</a>
+                <a href="#" class="text-accent-primary p-2 flex items-center gap-2 group" aria-label="Sair da conta">
+                    <span class="text-sm font-bold hidden md:block group-hover:underline">Sair</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow py-12">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row gap-8 lg:gap-16">
+
+            <!-- Sidebar Menu -->
+            <aside class="w-full md:w-64 shrink-0">
+                <div
+                    class="bg-surface-card rounded-[var(--radius-card)] p-6 shadow-card border border-[rgba(240,235,229,0.06)] sticky top-32">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-full bg-surface-dark flex items-center justify-center text-white font-display font-bold text-xl">
+                            M
+                        </div>
+                        <div>
+                            <p class="font-bold text-text-primary line-clamp-1">Marco Aurélio</p>
+                            <p class="text-xs text-text-muted">Cliente desde 2026</p>
+                        </div>
+                    </div>
+                    <nav class="flex flex-col gap-2 relative">
+                        <!-- Indicador Ativo -->
+                        <div id="tab-indicator"
+                            class="absolute left-0 w-1 h-10 bg-accent-primary rounded-r-full transition-transform duration-300 transform translate-y-0 hidden md:block">
+                        </div>
+
+                        <button
+                            class="profile-tab text-left px-4 py-3 rounded-lg font-bold text-accent-primary bg-accent-subtle transition-colors flex items-center gap-3"
+                            data-target="pedidos">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                            Meus Pedidos
+                        </button>
+
+                        <button
+                            class="profile-tab text-left px-4 py-3 rounded-lg font-bold text-text-muted hover:text-text-primary hover:bg-[rgba(240,235,229,0.04)] transition-colors flex items-center gap-3"
+                            data-target="dados">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Meus Dados
+                        </button>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="flex-grow">
+
+                <!-- Tab: Meus Pedidos -->
+                <section id="tab-pedidos" class="profile-content fade-in">
+                    <h1 class="font-display font-bold text-3xl text-text-primary tracking-tight mb-8">Histórico de
+                        Pedidos</h1>
+                    <div id="orders-container" class="space-y-6">
+                        <!-- JavaScript injetará os pedidos aqui -->
+                    </div>
+                </section>
+
+                <!-- Tab: Meus Dados -->
+                <section id="tab-dados" class="profile-content hidden opacity-0">
+                    <h1 class="font-display font-bold text-3xl text-text-primary tracking-tight mb-8">Dados Pessoais
+                    </h1>
+                    <form
+                        class="bg-surface-card rounded-[var(--radius-card)] p-8 shadow-card border border-[rgba(240,235,229,0.06)] space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">Nome Completo</label>
+                                <input type="text" value="Marco Aurélio"
+                                    class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">CPF</label>
+                                <input type="text" name="cpf" value="123.456.789-00" readonly
+                                    class="w-full px-4 py-3 bg-[rgba(240,235,229,0.04)] text-text-muted border border-[rgba(240,235,229,0.08)] rounded-xl outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">Email</label>
+                                <input type="email" value="marco@sabor.com"
+                                    class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">Telefone</label>
+                                <input type="tel" name="phone" value="(11) 98888-7777"
+                                    class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                            </div>
+                        </div>
+                        <div class="pt-6 border-t border-[rgba(240,235,229,0.06)] flex justify-end">
+                            <button type="button" class="btn btn-primary">Salvar Alterações</button>
+                        </div>
+                    </form>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Padrão -->
+    <footer class="mt-auto border-t border-[rgba(240,235,229,0.06)] bg-surface-card">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-10 text-sm text-text-muted flex flex-col gap-3">
+            <p class="font-medium text-text-primary"><img src="./assets/imgs/logo.png" alt="SABÔOR" class="h-6 w-auto" /></p>
+            <p>© <span id="year"></span> SABÔOR. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="./js/mock-data.js" defer></script>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/profile.js" defer></script>
+</body>
+
+</html>
+
+
+

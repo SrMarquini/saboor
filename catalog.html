@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-surface-page">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SABÔOR | Cardápio</title>
+    <meta name="description"
+        content="Explore o cardápio SABÔOR: comfort food fit com macros controlados. Busque pratos, filtre por categorias e monte seu pedido." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <script src="./js/motion-system.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/tw-theme.js" defer></script>
+    <script src="https://unpkg.com/@tailwindcss/browser@4" defer></script>
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/pages/catalog.css" />
+
+</head>
+
+<body
+    class="bg-surface-page bg-grid bg-grain relative min-h-screen text-[16px] font-body flex flex-col is-transitioning">
+    <!-- SITE HEADER (CANONICO) -->
+    <header>
+        <nav id="navbar"
+            class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 pointer-events-none">
+            <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
+                <!-- Logo -->
+                <a href="./index.html"
+                    class="hover:opacity-80 transition py-2 z-50 flex items-center"
+                    aria-label="SABÔOR - Página inicial">
+                    <img src="./assets/imgs/logo.png" alt="SABÔOR" class="h-10 w-auto" />
+                </a>
+                <!-- Desktop Menu -->
+                <div id="nav-bg"
+                    class="hidden md:flex items-center gap-1 p-1.5 rounded-full border border-transparent transition-all duration-300">
+                    <a href="./index.html#modos"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Comprar
+                        Agora</a>
+                    <a href="./index.html#programadas"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Programar
+                        Refeições</a>
+                    <a href="./index.html#clube"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Clube</a>
+                </div>
+                <!-- Mobile Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 z-50" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="18" x2="16" y2="18"></line>
+                    </svg>
+                </button>
+                <!-- CTA (Desktop) & Icons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="./catalog.html" class="btn btn-primary px-6 py-2.5 text-base">Ver Cardápio</a>
+                    <a href="./login.html"
+                        class="user-btn p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
+                        aria-label="Conta">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <button type="button"
+                        class="cart-toggle-btn relative p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
+                        aria-label="Carrinho">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span
+                            class="cart-badge absolute -top-1 -right-1 bg-accent-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transform scale-0 transition-all">0</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu Overlay -->
+            <div id="mobile-menu"
+                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300">
+                <a href="./index.html#modos" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Comprar Agora</a>
+                <a href="./index.html#programadas" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Programar
+                    Refeições</a>
+                <a href="./index.html#clube" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Clube</a>
+                <a href="./catalog.html" class="btn btn-primary px-8 py-4 text-lg mt-4 mobile-link">Ver Cardápio</a>
+                <div class="flex gap-4 mt-4">
+                    <a href="./login.html"
+                        class="p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link"
+                        aria-label="Conta">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <button type="button"
+                        class="cart-toggle-btn p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link relative"
+                        aria-label="Carrinho">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span
+                            class="cart-badge absolute -top-2 -right-2 bg-accent-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transform scale-0 transition-all">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="catalog-page" class="flex-grow pt-28 pb-24 min-h-[70vh] bg-surface-page relative overflow-hidden">
+        <div
+            class="absolute top-0 right-0 w-[600px] h-[600px] bg-accent-subtle rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <h1 class="font-display text-4xl md:text-5xl tracking-tight mb-2">Cardápio</h1>
+                    <p class="text-lg text-text-muted">Monte suas refeições avulsas com nossos clássicos FIT.</p>
+                </div>
+                <div class="relative w-full md:w-[320px]">
+                    <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(240,235,229,0.4)"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <input type="text" id="search-input" placeholder="Buscar pratos..."
+                        class="w-full pl-11 pr-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-full text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors shadow-sm" />
+                </div>
+            </div>
+            <div class="mb-10 -mx-6 px-6 md:mx-0 md:px-0 overflow-x-auto hide-scrollbar reveal reveal-delay-1">
+                <div class="flex gap-2 min-w-max pb-2" id="category-filters"></div>
+            </div>
+            <div id="products-grid"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 reveal reveal-delay-2"></div>
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-20 text-center">
+                <div
+                    class="w-20 h-20 bg-[rgba(240,235,229,0.06)] rounded-full flex items-center justify-center mb-4 text-text-muted">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold mb-2">Nenhum prato encontrado</h3>
+                <p class="text-text-muted">Tente ajustar seus filtros ou termo de busca.</p>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER (CANONICO) -->
+    <footer class="bg-[#0a0a0c] text-white/50 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="./assets/imgs/logo.png" alt="SABÔOR" class="h-8 w-auto" />
+            </div>
+            <div class="text-sm font-medium">
+                © <span id="year"></span> SABÔOR. Todos os direitos reservados.
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="#" class="hover:text-white transition-colors" aria-label="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="./js/mock-data.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/cart-drawer.js"></script>
+    <script src="./js/product-card.js"></script>
+    <script src="./js/catalog.js"></script>
+</body>
+
+</html>
+
+
+
+

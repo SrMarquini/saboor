@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-surface-page">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SABÔOR | Food Fit</title>
+    <meta name="description"
+        content="Sabor de comida calórica, macros controlados. Peça refeições avulsas, programe sua semana ou junte-se ao clube." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <script src="./js/motion-system.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/tw-theme.js" defer></script>
+    <script src="https://unpkg.com/@tailwindcss/browser@4" defer></script>
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/pages/index.css" />
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body
+    class="bg-surface-page bg-grid bg-grain relative min-h-screen text-[16px] font-body flex flex-col is-transitioning">
+    <!-- SITE HEADER (CANONICO) -->
+    <header>
+        <nav id="navbar"
+            class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 pointer-events-none">
+            <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
+                <!-- Logo -->
+                <a href="./index.html"
+                    class="hover:opacity-80 transition py-2 z-50 flex items-center"
+                    aria-label="SABÔOR - Página inicial">
+                    <img src="./assets/imgs/logo.png" alt="SABÔOR" class="h-10 w-auto" />
+                </a>
+                <!-- Desktop Menu -->
+                <div id="nav-bg"
+                    class="hidden md:flex items-center gap-1 p-1.5 rounded-full border border-transparent transition-all duration-300">
+                    <a href="./index.html#modos"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Comprar
+                        Agora</a>
+                    <a href="./index.html#programadas"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Programar
+                        Refeições</a>
+                    <a href="./index.html#clube"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Clube</a>
+                </div>
+                <!-- Mobile Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 z-50" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="18" x2="16" y2="18"></line>
+                    </svg>
+                </button>
+                <!-- CTA (Desktop) & Icons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="./catalog.html" class="btn btn-primary px-6 py-2.5 text-base">Ver Cardápio</a>
+                    <a href="./login.html"
+                        class="user-btn p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
+                        aria-label="Conta">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <button type="button"
+                        class="cart-toggle-btn relative p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
+                        aria-label="Carrinho">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span
+                            class="cart-badge absolute -top-1 -right-1 bg-accent-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transform scale-0 transition-all">0</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu Overlay -->
+            <div id="mobile-menu"
+                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300">
+                <a href="./index.html#modos" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Comprar Agora</a>
+                <a href="./index.html#programadas" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Programar
+                    Refeições</a>
+                <a href="./index.html#clube" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Clube</a>
+                <a href="./catalog.html" class="btn btn-primary px-8 py-4 text-lg mt-4 mobile-link">Ver Cardápio</a>
+                <div class="flex gap-4 mt-4">
+                    <a href="./login.html"
+                        class="p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link"
+                        aria-label="Conta">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <button type="button"
+                        class="cart-toggle-btn p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link relative"
+                        aria-label="Carrinho">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span
+                            class="cart-badge absolute -top-2 -right-2 bg-accent-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transform scale-0 transition-all">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+            <!-- Background Gradient Overlay (Grid is revealed below) -->
+            <div class="absolute inset-0 z-0 pointer-events-none">
+                <div class="absolute inset-0 bg-gradient-to-b from-surface-page/0 via-surface-page/50 to-surface-page">
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center flex flex-col items-center">
+                <div class="reveal flex flex-col items-center">
+                    <div
+                        class="inline-flex items-center gap-2 border border-[rgba(240,235,229,0.08)] rounded-badge px-4 py-1.5 w-max bg-[#1a1a1e]/60 backdrop-blur-sm mb-6 reveal">
+                        <span class="w-2 h-2 rounded-full bg-status-success"></span>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-text-primary">
+                            Comida de domingo, sem o vilão</span>
+                    </div>
+                    <h1
+                        class="font-display italic text-6xl md:text-8xl lg:text-[110px] font-black tracking-tighter leading-[0.85] mb-8 text-text-primary reveal reveal-delay-1">
+                        Sabor de<span class="text-accent-primary"> domingo</span>,<br />
+                        macros de<span class="text-status-success"> segunda.</span>
+                    </h1>
+                    <p
+                        class="max-w-xl mx-auto text-lg md:text-xl text-text-muted font-medium leading-relaxed mb-10 font-body reveal reveal-delay-2">
+                        Pratos clássicos que você deseja, preparados com técnicas leves e proporções perfeitas. Sem
+                        arco-íris de salada, só comida real.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center gap-4 pt-4 reveal reveal-delay-3">
+                        <a href="./index.html#modos"
+                            class="w-full sm:w-auto px-10 py-5 bg-text-primary text-surface-page rounded-full font-bold text-sm uppercase tracking-widest hover:scale-105 transition-transform shadow-xl">
+                            Explorar Opções
+                        </a>
+                        <a href="./index.html#como-funciona"
+                            class="w-full sm:w-auto px-10 py-5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-full font-bold text-sm uppercase tracking-widest hover:bg-[rgba(240,235,229,0.06)] transition-colors text-text-primary">
+                            Como funciona a entrega?
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <!-- 3 MODOS SECTION -->
+        <section id="modos" class="py-24 md:py-32 relative bg-transparent">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+
+                <div class="relative">
+                    <!-- SVG Connecting Path (Desktop) -->
+                    <div
+                        class="absolute top-1/2 left-0 w-full h-[600px] -translate-y-1/2 hidden lg:block -z-10 overflow-visible pointer-events-none">
+                        <svg class="w-full h-full" viewBox="0 0 1200 400" preserveAspectRatio="none">
+                            <path id="mode-path" d="M100,200 C300,100 500,300 700,200 C900,100 1100,200 1200,200"
+                                fill="none" stroke="#C07B3A" stroke-width="2" stroke-dasharray="8 8" opacity="0.2"
+                                class="path-draw" />
+                            <!-- Dot anchors -->
+                            <circle cx="200" cy="180" r="4" fill="#C07B3A" opacity="0.3" />
+                            <circle cx="600" cy="220" r="4" fill="#C07B3A" opacity="0.3" />
+                            <circle cx="1000" cy="200" r="4" fill="#C07B3A" opacity="0.3" />
+                        </svg>
+                    </div>
+                    <!-- GSAP SCROLL CONTAINER -->
+                    <section class="modos-scroll-container">
+                        <div class="modos-sticky-content">
+                            <!-- Section Title (Moved inside for unified centering) -->
+                            <div class="modos-title-area">
+                                <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-4">Três modos de viver o <span
+                                        class="italic text-accent-primary">SABÔOR</span></h2>
+                                <p class="text-xl text-text-muted">Você escolhe o jeito de comprar, sem assinatura engessada.</p>
+                            </div>
+
+                            <!-- Cards Grid -->
+                            <div class="modos-cards-grid">
+                                <!-- Card 1: Avulso -->
+                                <div class="modo-slot left" id="modo1">
+                                    <div class="modo-flipper flipper-1">
+                                        <div class="modo-front"></div>
+                                         <div class="modo-back overflow-hidden">
+                                             <div
+                                                 class="bg-[#1e1e22] rounded-[inherit] p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.4)] border border-[rgba(240,235,229,0.10)] flex flex-col h-full bg-grain justify-end">
+                                                 <div class="text-content">
+                                                     <div
+                                                         class="w-14 h-14 rounded-full bg-accent-subtle flex items-center justify-center text-accent-primary mb-8">
+                                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                             stroke-linejoin="round">
+                                                             <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                                             <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                                             <line x1="6" y1="1" x2="6" y2="4"></line>
+                                                             <line x1="10" y1="1" x2="10" y2="4"></line>
+                                                             <line x1="14" y1="1" x2="14" y2="4"></line>
+                                                         </svg>
+                                                     </div>
+                                                     <h3 class="font-display text-2xl font-bold mb-3">Avulso</h3>
+                                                     <p class="text-text-muted mb-8 flex-grow">Para testar sem compromisso.
+                                                         Peça pratos
+                                                         individuais ou combos para a semana que estiver mais corrida.
+                                                     </p>
+                                                     <div
+                                                         class="inline-flex items-center gap-2 border border-[rgba(240,235,229,0.08)] rounded-badge px-3 py-1 w-max text-xs font-semibold text-text-secondary">
+                                                         Sem assinaturas
+                                                     </div>
+                                                     <a href="./catalog.html"
+                                                         class="mt-8 font-medium text-accent-primary flex items-center gap-2 group">
+                                                         Ver cardápio
+                                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                             stroke="currentColor" stroke-width="2"
+                                                             class="group-hover:translate-x-1 transition-transform">
+                                                             <path d="M5 12h14M12 5l7 7-7 7" />
+                                                         </svg>
+                                                     </a>
+                                                 </div>
+                                             </div>
+                                         </div>
+                                    </div>
+                                </div>
+                                <!-- Card 2: Programadas (Dominant) -->
+                                <div class="modo-slot middle" id="modo2">
+                                    <div class="modo-flipper flipper-2">
+                                        <div class="modo-front"></div>
+                                         <div class="modo-back overflow-hidden">
+                                             <div
+                                                 class="bg-[#1e1e22] text-white rounded-[inherit] p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.4)] border border-[rgba(240,235,229,0.10)] flex flex-col h-full relative overflow-hidden z-10 justify-end">
+                                                 <div class="text-content">
+                                                     <div
+                                                         class="absolute inset-0 bg-[linear-gradient(rgba(255,244,230,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,244,230,0.03)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none">
+                                                     </div>
+                                                     <div
+                                                         class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-accent-primary mb-8 relative z-10">
+                                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                             stroke-linejoin="round">
+                                                             <circle cx="12" cy="12" r="10"></circle>
+                                                             <polyline points="12 6 12 12 16 14"></polyline>
+                                                         </svg>
+                                                     </div>
+                                                     <h3
+                                                         class="font-display text-2xl md:text-3xl font-bold mb-2 relative z-10 text-white">
+                                                         Programadas</h3>
+                                                     <p class="text-white/70 mb-6 flex-grow relative z-10 text-base md:text-lg">O jeito
+                                                         inteligente. Escolha
+                                                         um dos nossos 3 tiers de objetivo, defina o dia de entrega e nunca
+                                                         mais pense no que vai
+                                                         jantar.
+                                                     </p>
+                                                     <ul class="space-y-2 mb-6 relative z-10">
+                                                         <li class="flex items-start gap-3">
+                                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                                 stroke="var(--color-status-success)" stroke-width="2.5"
+                                                                 class="mt-0.5">
+                                                                 <polyline points="20 6 9 17 4 12"></polyline>
+                                                             </svg>
+                                                             <span class="text-sm text-white/90">Personalize o cardápio ou
+                                                                 repita</span>
+                                                         </li>
+                                                         <li class="flex items-start gap-3">
+                                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                                 stroke="var(--color-status-success)" stroke-width="2.5"
+                                                                 class="mt-0.5">
+                                                                 <polyline points="20 6 9 17 4 12"></polyline>
+                                                             </svg>
+                                                             <span class="text-sm text-white/90">Pausar/Skip em 1
+                                                                 clique</span>
+                                                         </li>
+                                                     </ul>
+                                                     <a href="./index.html#programadas"
+                                                         class="btn btn-primary w-full py-4 text-base relative z-10">Conhecer
+                                                         Tiers</a>
+                                                 </div>
+                                             </div>
+                                         </div>
+                                    </div>
+                                </div>
+                                <!-- Card 3: Clube -->
+                                <div class="modo-slot right" id="modo3">
+                                    <div class="modo-flipper flipper-3">
+                                        <div class="modo-front"></div>
+                                         <div class="modo-back overflow-hidden">
+                                             <div
+                                                 class="bg-[#1e1e22] rounded-[inherit] p-6 md:p-8 shadow-[0_20px_40px_rgba(0,0,0,0.4)] border border-[rgba(240,235,229,0.10)] flex flex-col h-full bg-grain justify-end">
+                                                 <div class="text-content">
+                                                     <div
+                                                         class="w-14 h-14 rounded-full bg-accent-subtle flex items-center justify-center text-accent-primary mb-8">
+                                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                             stroke-linejoin="round">
+                                                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                                             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                                         </svg>
+                                                     </div>
+                                                     <h3 class="font-display text-2xl font-bold mb-3">Clube de Vantagens</h3>
+                                                     <p class="text-text-muted mb-8 flex-grow">Frete grátis, descontos fixos,
+                                                         drops exclusivos e
+                                                         brindes. Sem a engessada "assinatura" semanal.
+                                                     </p>
+                                                     <div
+                                                         class="inline-flex items-center gap-2 border border-[rgba(240,235,229,0.08)] rounded-badge px-3 py-1 w-max text-xs font-semibold text-text-secondary">
+                                                         Benefícios VIP
+                                                     </div>
+                                                     <a href="./index.html#clube"
+                                                         class="mt-8 font-medium text-accent-primary flex items-center gap-2 group">
+                                                         Ver benefícios
+                                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                             stroke="currentColor" stroke-width="2"
+                                                             class="group-hover:translate-x-1 transition-transform">
+                                                             <path d="M5 12h14M12 5l7 7-7 7" />
+                                                         </svg>
+                                                     </a>
+                                                 </div>
+                                             </div>
+                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <!-- SOCIAL PROOF / VALIDA!Ã’O -->
+        <section class="py-20 bg-surface-section-alt border-y border-[rgba(240,235,229,0.06)] bg-grain">
+            <div class="max-w-7xl mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-4 text-center">
+                    <div class="reveal">
+                        <h4 class="font-display text-4xl font-bold mb-2">98<span class="text-accent-primary">%</span>
+                        </h4>
+                        <p class="text-sm font-medium text-text-muted uppercase tracking-wider">Aprovação de sabor</p>
+                    </div>
+                    <div class="reveal reveal-delay-1">
+                        <h4 class="font-display text-4xl font-bold mb-2">35<span class="text-accent-primary">g+</span>
+                        </h4>
+                        <p class="text-sm font-medium text-text-muted uppercase tracking-wider">Média de proteína</p>
+                    </div>
+                    <div class="reveal reveal-delay-2">
+                        <h4 class="font-display text-4xl font-bold mb-2"><span class="text-accent-primary">Zero</span>
+                        </h4>
+                        <p class="text-sm font-medium text-text-muted uppercase tracking-wider">Margarina & óleo de Soja
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- DESTAQUES DO CARDÁPIO -->
+        <section id="cardapio" class="py-24 md:py-32 bg-transparent relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-[800px] h-[800px] bg-accent-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none">
+            </div>
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal">
+                    <div class="max-w-xl">
+                        <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-4">Isso parece "domingo", mas é
+                            "segunda".
+                        </h2>
+                        <p class="text-xl text-text-muted">Nossos clássicos sabôores reinventados. Sem atalhos,
+                            apenas ingredientes de verdade.
+                        </p>
+                    </div>
+                    <a href="./catalog.html"
+                        class="btn btn-secondary px-6 py-3 shrink-0">Ver Menu Completo</a>
+                </div>
+                <!-- Product Grid (Arquivo 3 Style) -->
+                <div
+                    id="featured-products-grid"
+                    class="grid grid-cols-1 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] lg:grid-cols-[repeat(auto-fill,minmax(350px,1fr))] gap-8 md:gap-10"></div>
+            </div>
+        </section>
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona"
+            class="py-24 md:py-32 bg-surface-section-alt border-y border-[rgba(240,235,229,0.06)] bg-grain relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                    <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-4">Escolher, receber, repetir.</h2>
+                    <p class="text-lg text-text-muted">Desenhamos um fluxo sem fricção para a sua semana.</p>
+                </div>
+                <div class="relative max-w-5xl mx-auto">
+                    <div
+                        class="absolute left-8 md:left-0 top-0 bottom-0 md:top-1/2 md:bottom-auto w-1 md:w-full md:h-1 -translate-x-1/2 md:translate-x-0 md:-translate-y-1/2 z-0 hidden md:block">
+                        <svg class="w-full h-full" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                            <path d="M0,50 Q250,100 500,50 T1000,50" fill="none" stroke="#C07B3A" stroke-width="3"
+                                stroke-dasharray="10 10" opacity="0.3" class="path-draw" />
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 relative z-10">
+                        <div class="relative pl-16 md:pl-0 text-left md:text-center reveal">
+                            <div
+                                class="absolute md:relative left-0 top-0 md:mx-auto w-16 h-16 rounded-full bg-surface-card border-4 border-surface-page shadow-float flex items-center justify-center text-accent-primary mb-6 text-xl font-display font-bold">
+                                1
+                            </div>
+                            <h3 class="font-display text-2xl font-bold mb-3">Monte o prato</h3>
+                            <p class="text-text-muted">Acesse o cardápio e escolha suas opções ou selecione um de nossos
+                                combos pré-prontos.
+                            </p>
+                        </div>
+                        <div class="relative pl-16 md:pl-0 text-left md:text-center reveal reveal-delay-1">
+                            <div
+                                class="absolute md:relative left-0 top-0 md:mx-auto w-16 h-16 rounded-full bg-surface-card border-4 border-surface-page shadow-float flex items-center justify-center text-accent-primary mb-6 text-xl font-display font-bold">
+                                2
+                            </div>
+                            <h3 class="font-display text-2xl font-bold mb-3">Agende</h3>
+                            <p class="text-text-muted">Defina a janela de entrega que se encaixa na sua rotina (Manhã,
+                                Tarde ou Noite).
+                            </p>
+                        </div>
+                        <div class="relative pl-16 md:pl-0 text-left md:text-center reveal reveal-delay-2">
+                            <div
+                                class="absolute md:relative left-0 top-0 md:mx-auto w-16 h-16 rounded-full bg-accent-primary border-4 border-surface-page shadow-cta flex items-center justify-center text-white mb-6">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold mb-3">Coma sem culpa</h3>
+                            <p class="text-text-muted">Receba as refeições fresquinhas, prontas para aquecer. Sem
+                                compras, sem louça, sem desandar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- PROGRAMADAS -->
+        <section id="programadas" class="bg-transparent relative">
+            <div class="fw-section" id="programadas-header-section">
+                <div class="fw-sticky-container">
+                    <div class="fw-content max-w-[1000px] w-full px-6 md:px-12 mx-auto">
+                        <div class="fw-header">
+                            <h2 class="fw-title font-display text-text-primary tracking-tight">Consistência sem pensar
+                            </h2>
+                            <p class="fw-subtitle text-text-muted">Escolha o nível de compromisso com a sua rotina.</p>
+                        </div>
+
+                        <div class="fw-slideshow-wrap mt-10 md:mt-16 w-full">
+                            <div
+                                class="bg-surface-card rounded-[24px] shadow-float border border-[rgba(240,235,229,0.06)] overflow-hidden bg-grain relative">
+                                <div class="flex border-b border-[rgba(240,235,229,0.06)] relative bg-[#141416] p-2">
+                                    <div id="tier-indicator"
+                                        class="absolute bottom-2 top-2 left-2 rounded-[16px] bg-surface-card shadow-sm border border-[rgba(240,235,229,0.06)] transition-all duration-300 w-[calc(33.333%_-_16px)] z-0">
+                                    </div>
+                                    <button
+                                        class="tier-btn active flex-1 py-4 text-center relative z-10 font-bold font-display text-accent-primary transition-colors text-lg"
+                                        data-target="tier-6">6 Refeições</button>
+                                    <button
+                                        class="tier-btn flex-1 py-4 text-center relative z-10 font-bold font-display text-text-muted hover:text-text-primary transition-colors text-lg"
+                                        data-target="tier-10">10 Refeições</button>
+                                    <button
+                                        class="tier-btn flex-1 py-4 text-center relative z-10 font-bold font-display text-text-muted hover:text-text-primary transition-colors text-lg"
+                                        data-target="tier-14">14 Refeições</button>
+                                </div>
+                                <div class="p-8 md:p-12 relative min-h-[350px]">
+                                    <div id="tier-6"
+                                        class="tier-content absolute inset-0 p-8 md:p-12 transition-all duration-500 opacity-100 translate-y-0 flex flex-col items-center text-center">
+                                        <span
+                                            class="inline-block px-4 py-1.5 bg-[rgba(240,235,229,0.05)] rounded-full text-sm font-semibold mb-6">Só
+                                            pra não desandar</span>
+                                        <h3 class="font-display text-4xl font-bold mb-4">R$ 249<span
+                                                class="text-lg text-text-muted font-body font-normal">/semana</span>
+                                        </h3>
+                                        <p class="text-lg text-text-muted mb-8 max-w-md">Ideal para garantir o almoço no
+                                            trabalho e
+                                            salvar aqueles dias em que pedir delivery seria o padrão.
+                                        </p>
+                                        <ul class="space-y-4 mb-10 w-full max-w-sm text-left">
+                                            <li class="flex items-center gap-3">
+                                                <svg width="20" height="20" fill="none"
+                                                    stroke="var(--color-status-success)" stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                R$ 41,50 por prato
+                                            </li>
+                                            <li class="flex items-center gap-3">
+                                                <svg width="20" height="20" fill="none"
+                                                    stroke="var(--color-status-success)" stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                Entrega única na semana
+                                            </li>
+                                            <li class="flex items-center gap-3 text-text-muted">
+                                                <svg width="20" height="20" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                                Frete calculado no checkout
+                                            </li>
+                                        </ul>
+                                        <a href="#"
+                                            class="btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Tier
+                                            6</a>
+                                    </div>
+                                    <div id="tier-10"
+                                        class="tier-content absolute inset-0 p-8 md:p-12 transition-all duration-500 opacity-0 translate-y-8 pointer-events-none flex flex-col items-center text-center">
+                                        <span
+                                            class="inline-block px-4 py-1.5 bg-accent-subtle text-accent-primary rounded-full text-sm font-bold mb-6">Rotina
+                                            Sem Drama (Mais Popular)</span>
+                                        <h3 class="font-display text-4xl font-bold mb-4">R$ 373,50<span
+                                                class="text-lg text-text-muted font-body font-normal">/semana</span>
+                                        </h3>
+                                        <p class="text-lg text-text-muted mb-8 max-w-md">Almoço e jantar garantidos de
+                                            segunda a
+                                            sexta. Chega de pensar no que cozinhar durante os dias úteis.
+                                        </p>
+                                        <ul class="space-y-4 mb-10 w-full max-w-sm text-left">
+                                            <li class="flex items-center gap-3 font-semibold">
+                                                <svg width="20" height="20" fill="none"
+                                                    stroke="var(--color-status-success)" stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                R$ 37,35 por prato (Economia de 10%)
+                                            </li>
+                                            <li class="flex items-center gap-3">
+                                                <svg width="20" height="20" fill="none"
+                                                    stroke="var(--color-status-success)" stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                Entrega fracionada flexível (até 2x)
+                                            </li>
+                                            <li class="flex items-center gap-3">
+                                                <svg width="20" height="20" fill="none"
+                                                    stroke="var(--color-status-success)" stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                Frete Fixo Reduzido
+                                            </li>
+                                        </ul>
+                                        <a href="#"
+                                            class="btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Tier
+                                            10</a>
+                                    </div>
+                                    <div id="tier-14"
+                                        class="tier-content absolute inset-0 p-8 md:p-12 transition-all duration-500 opacity-0 translate-y-8 pointer-events-none flex flex-col items-center text-center">
+                                        <span
+                                            class="inline-block px-4 py-1.5 bg-surface-dark text-white rounded-full text-sm font-bold mb-6 mt-[-4px]">Foco
+                                            Sem Fit Triste</span>
+                                        <h3 class="font-display text-4xl font-bold mb-4">R$ 490<span
+                                                class="text-lg text-text-muted font-body font-normal">/semana</span>
+                                        </h3>
+                                        <p class="text-lg text-text-muted mb-8 max-w-md">O pacote completo. Todas as
+                                            refeições
+                                            principais da semana resolvidas, batendo macros de domingo a domingo.
+                                        </p>
+                                        <ul class="space-y-4 mb-10 w-full max-w-sm text-left">
+                                            <li class="flex items-center gap-3 font-semibold text-accent-primary">
+                                                <svg width="20" height="20" fill="none" stroke="currentColor"
+                                                    stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                R$ 35,00 por prato
+                                            </li>
+                                            <li class="flex items-center gap-3">
+                                                <svg width="20" height="20" fill="none"
+                                                    stroke="var(--color-status-success)" stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                Entrega fracionada flexível (até 3x)
+                                            </li>
+                                            <li class="flex items-center gap-3 font-semibold">
+                                                <svg width="20" height="20" fill="none"
+                                                    stroke="var(--color-status-success)" stroke-width="2.5">
+                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                                </svg>
+                                                Frete Grátis na primeira entrega da semana
+                                            </li>
+                                        </ul>
+                                        <a href="#"
+                                            class="btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Tier
+                                            14</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CLUBE -->
+        <section id="clube"
+            class="py-24 bg-surface-dark text-white relative overflow-hidden flex items-center justify-center min-h-[70vh]">
+            <div class="absolute inset-0 bg-noise opacity-[0.05] pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(192,123,58,0.1)_0,transparent_60%)]">
+            </div>
+            <div
+                class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center z-10">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 border border-white/20 rounded-badge px-3 py-1 mb-6">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" class="text-accent-primary">
+                            <path
+                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                            </path>
+                        </svg>
+                        <span class="text-xs font-bold uppercase tracking-wider text-white/80">Premium</span>
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6 text-white">O Clube Sem
+                        Amarras.
+                    </h2>
+                    <p class="text-xl text-white/70 mb-8 max-w-md">Para quem quer os benefícios de assinante, mas sem o
+                        compromisso semanal de programar refeições.
+                    </p>
+                    <div class="space-y-5 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-1">
+                                <span class="text-lg">✓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">10% OFF em todo o cardápio</h4>
+                                <p class="text-white/60 text-sm">Desconto fixo, válido até para combos em promoção.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-1">
+                                <span class="text-lg">✓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Frete Fixo R$ 9,90</h4>
+                                <p class="text-white/60 text-sm">Não importa a distância, seu frete nunca passa disso.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-1">
+                                <span class="text-lg">✓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Drops e Brindes Surpresa</h4>
+                                <p class="text-white/60 text-sm">Novas receitas enviadas primeiro para membros testarem.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary px-8 py-4 text-base">Entrar por R$ 34,90 /mês</a>
+                </div>
+                <div class="relative w-full max-w-[400px] mx-auto perspective-1000 reveal reveal-delay-2">
+                    <div
+                        class="w-full aspect-[1.58] bg-gradient-to-tr from-[#1B1412] to-[#2E201B] rounded-2xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.5)] p-6 flex flex-col justify-between relative overflow-hidden transform rotate-y-[-10deg] rotate-x-[5deg] hover:rotate-y-0 hover:rotate-x-0 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 opacity-[0.15] mix-blend-overlay bg-grain"></div>
+                        <div class="flex justify-between items-start relative z-10">
+                            <h3 class="font-display font-bold text-2xl tracking-tighter text-white">SABÔOR<span
+                                    class="text-accent-primary">.CLUB</span></h3>
+                            <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
+                                <circle cx="12" cy="12" r="12" fill="white" opacity="0.2" />
+                                <circle cx="28" cy="12" r="12" fill="white" opacity="0.4" />
+                            </svg>
+                        </div>
+                        <div class="relative z-10 flex justify-between items-end">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest text-accent-primary font-bold mb-1">Status
+                                </p>
+                                <p class="font-mono text-sm tracking-wider text-white">MEMBRO FUNDADOR</p>
+                            </div>
+                            <div class="stamp-wrapper relative group perspective-500">
+                                <div id="club-stamp"
+                                    class="w-16 h-16 rounded-full border-4 border-dashed border-accent-primary/80 flex items-center justify-center transform scale-150 opacity-0 transition-all duration-700">
+                                    <span
+                                        class="text-accent-primary font-bold text-sm transform -rotate-12">VERIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FAQ -->
+        <section class="py-24 bg-surface-page border-y border-[rgba(240,235,229,0.06)]">
+            <div class="max-w-3xl mx-auto px-6 md:px-12">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-4xl font-bold mb-4">Dúvidas Frequentes</h2>
+                </div>
+                <div class="space-y-4 reveal reveal-delay-1">
+                    <div
+                        class="faq-item border border-[rgba(240,235,229,0.08)] rounded-[16px] bg-surface-card overflow-hidden transition-all duration-300">
+                        <button
+                            class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center bg-surface-card hover:bg-[rgba(240,235,229,0.04)] transition-colors">
+                            <span class="font-display font-bold text-lg">Os pratos chegam congelados?</span>
+                            <div
+                                class="w-8 h-8 rounded-full bg-[rgba(240,235,229,0.06)] flex items-center justify-center shrink-0 transition-transform duration-300 faq-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0">
+                            <p class="px-6 pb-5 text-text-muted">Sim, utilizamos ultracongelamento assim que o prato é
+                                finalizado. Isso garante que a textura da massa da lasanha ou do arroz se mantenha
+                                perfeita, preservando 100% dos nutrientes e do sabor sem necessidade de conservantes
+                                químicos.
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="faq-item border border-[rgba(240,235,229,0.08)] rounded-[16px] bg-surface-card overflow-hidden transition-all duration-300">
+                        <button
+                            class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center bg-surface-card hover:bg-[rgba(240,235,229,0.04)] transition-colors">
+                            <span class="font-display font-bold text-lg">Como o prato é fit se tem creme de ricota e
+                                queijo?</span>
+                            <div
+                                class="w-8 h-8 rounded-full bg-[rgba(240,235,229,0.06)] flex items-center justify-center shrink-0 transition-transform duration-300 faq-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0">
+                            <p class="px-6 pb-5 text-text-muted">Nosso modelo é focado em alta densidade proteica e
+                                calorias calculadas. Trocamos o creme de leite e óleos pesados por creme de ricota
+                                fresco, usamos cortes magros (como patinho e peito de frango) e não pesamos a mão na
+                                gordura de preparo. O resultado é um prato com macros de dieta e sabor de restaurante.
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="faq-item border border-[rgba(240,235,229,0.08)] rounded-[16px] bg-surface-card overflow-hidden transition-all duration-300">
+                        <button
+                            class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center bg-surface-card hover:bg-[rgba(240,235,229,0.04)] transition-colors">
+                            <span class="font-display font-bold text-lg">Posso cancelar as refeições programadas?</span>
+                            <div
+                                class="w-8 h-8 rounded-full bg-[rgba(240,235,229,0.06)] flex items-center justify-center shrink-0 transition-transform duration-300 faq-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0">
+                            <p class="px-6 pb-5 text-text-muted">A qualquer momento, sem taxas. Você também pode pausar
+                                uma semana específica (skip) ou trocar de tier com 1 clique direto no seu painel, desde
+                                que faça isso 48h antes da sua próxima janela de entrega.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CTA FINAL -->
+        <section
+            class="py-32 bg-[#17110F] text-white relative overflow-hidden flex flex-col items-center justify-center text-center">
+            <div class="absolute inset-0 bg-noise opacity-[0.05] pointer-events-none"></div>
+            <div
+                class="absolute top-0 right-0 w-96 h-96 bg-accent-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div class="max-w-4xl mx-auto px-6 relative z-10 flex flex-col items-center">
+                <h2
+                    class="font-display text-5xl md:text-7xl lg:text-[100px] leading-[0.95] tracking-tighter mb-8 font-bold reveal">
+                    Quero comer gostoso <br />
+                    <span class="text-accent-primary italic font-medium">sem desandar.</span>
+                </h2>
+                <p class="text-xl text-white/60 mb-12 max-w-xl font-medium reveal reveal-delay-1">O seu prato preferido
+                    no tamanho dos seus macros. Pare de sofrer na dieta a partir de hoje.
+                </p>
+                <div class="reveal reveal-delay-2">
+                    <a href="./catalog.html"
+                        class="btn bg-accent-primary text-text-on-accent px-10 py-5 text-xl tracking-tight shadow-cta hover:shadow-[0_0_40px_rgba(192,123,58,0.4)] transition-all transform hover:-translate-y-1 font-bold">
+                        Ver Cardápio Oficial
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- FOOTER (CANONICO) -->
+    <footer class="bg-[#120D0B] text-white/50 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="./assets/imgs/logo.png" alt="SABÔOR" class="h-8 w-auto" />
+            </div>
+            <div class="text-sm font-medium">
+                © <span id="year"></span> SABÔOR. Todos os direitos reservados.
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="#" class="hover:text-white transition-colors" aria-label="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="./js/mock-data.js"></script>
+    <script src="./js/product-card.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/cart-drawer.js"></script>
+    <script src="./js/index-featured-products.js"></script>
+    <script src="./js/index-animations.js" defer></script>
+</body>
+
+</html>
+
+
+
+
+

@@ -1,0 +1,42 @@
+/*
+ * ===========================
+ * SABÔOR — login.html (Login Page)
+ * ===========================
+ * CSS específico do login.
+ * Objetivo: manter o split layout ocupando 100% da viewport sem criar overflow lateral
+ * nem scroll vertical do body no desktop.
+ */
+
+@layer base {
+    html,
+    body {
+        overflow-x: clip;
+    }
+
+    body {
+        min-height: 100svh;
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        overflow-y: hidden;
+    }
+
+    body > main {
+        height: 100svh;
+        min-height: 100svh;
+        overflow: hidden;
+        align-items: stretch;
+    }
+
+    body > main > :first-child {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+
+    body > main > :first-child::-webkit-scrollbar {
+        display: none;
+    }
+}
