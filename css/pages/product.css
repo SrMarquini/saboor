@@ -1,0 +1,93 @@
+/*
+ * ===========================
+ * SABÔOR - product.html (Product Page)
+ * ===========================
+ * SOMENTE estilos exclusivos do Produto.
+ */
+
+.product-page-shell {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.product-page-shell::before {
+    content: "";
+    position: absolute;
+    top: -10rem;
+    right: -8rem;
+    width: 32rem;
+    height: 32rem;
+    background: radial-gradient(circle, rgba(192, 123, 58, 0.16), transparent 70%);
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+.product-page-shell__inner {
+    position: relative;
+    z-index: 1;
+}
+
+.product-breadcrumbs,
+.product-hero-shell,
+.product-related-shell {
+    max-width: 72rem;
+    margin-inline: auto;
+}
+
+.product-breadcrumbs {
+    margin-bottom: 2rem;
+}
+
+.product-hero-shell,
+.product-related-shell {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 2rem;
+    background: linear-gradient(180deg, rgba(26, 26, 30, 0.97), rgba(13, 13, 15, 0.92));
+}
+
+.product-hero-shell {
+    box-shadow: var(--shadow-float);
+}
+
+.product-hero-grid {
+    align-items: start;
+}
+
+.product-media-shell,
+.product-info-shell {
+    min-width: 0;
+}
+
+.product-media-stage {
+    box-shadow: var(--shadow-float);
+}
+
+.product-info-panel {
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.72), rgba(26, 26, 30, 0.72));
+}
+
+.product-related-shell {
+    box-shadow: var(--shadow-card);
+}
+
+.product-related-shell__header {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 1023px) {
+    .product-hero-shell,
+    .product-related-shell {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .product-breadcrumbs,
+    .product-hero-shell,
+    .product-related-shell {
+        max-width: none;
+    }
+}

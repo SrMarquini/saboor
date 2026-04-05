@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="bg-surface-page">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SABÔOR | Entrar</title>
+    <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
+    <meta name="description"
+        content="Acesse sua conta SABÔOR ou crie um cadastro para acompanhar pedidos, programar refeições e gerenciar suas assinaturas." />
+    <!-- Preload crítico -->
+    <link rel="preload" href="./css/dist.css" as="style" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <script src="./js/motion-system.js" defer></script>
+    <!-- react-bits-effects removido: sem spotlight cards nesta página -->
+    <script src="./js/app.js" defer></script>
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./js/supabase.js" defer></script>
+    <script src="./js/supabase-auth.js" defer></script>
+    <script src="./js/supabase-profiles.js" defer></script>
+    <script src="./js/login.js" defer></script>
+    <link rel="stylesheet" href="./css/dist.css" />
+    <link rel="stylesheet" href="./css/pages/login.css" />
+</head>
+
+<body
+    class="bg-surface-page bg-grid bg-grain text-[16px] font-body min-h-screen relative overflow-x-hidden is-transitioning">
+    <div class="absolute inset-x-0 top-0 h-[420px] md:h-[800px] overflow-hidden pointer-events-none z-0">
+        <div
+            class="ml-auto w-[420px] h-[420px] md:w-[800px] md:h-[800px] bg-accent-subtle rounded-full blur-3xl -translate-y-1/3 md:-translate-y-1/2 translate-x-1/6 md:translate-x-1/4">
+        </div>
+    </div>
+    <main class="w-full min-h-screen min-h-[100svh] flex lg:h-[100svh]">
+        <div
+            class="w-full lg:w-1/2 flex flex-col justify-center px-6 md:px-12 py-12 lg:py-16 relative z-10 bg-[#1a1a1e]/60 backdrop-blur-md">
+            <a href="./index.html"
+                class="absolute top-8 left-6 md:left-12 hover:opacity-80 transition py-2 z-50 flex items-center"
+                aria-label="Voltar para a página inicial">
+                <img src="./assets/imgs/logo.webp" alt="SABÔOR" class="h-8 w-auto" />
+            </a>
+            <div class="max-w-md w-full mx-auto">
+                <div class="mb-10">
+                    <h1 id="auth-title" class="font-display text-4xl font-bold tracking-tight mb-3">Bem-vindo de volta
+                    </h1>
+                    <p id="auth-desc" class="text-text-muted text-lg">Acesse sua conta para acompanhar pedidos e assinaturas.
+                    </p>
+                    <div id="auth-status" class="hidden mt-4 rounded-2xl border px-4 py-3 text-sm"></div>
+                </div>
+                <!-- Login form removed Google auth here -->
+                <div id="login-form-view">
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-text-primary mb-1.5 ml-1">E-mail</label>
+                            <input type="email" required placeholder="seu@email.com"
+                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors shadow-sm" />
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5 mx-1">
+                                <label class="block text-sm font-bold text-text-primary">Senha</label>
+                                <button type="button" id="forgot-password"
+                                    class="text-xs font-medium text-accent-primary hover:text-accent-highlight bg-transparent border-0 p-0">Esqueceu
+                                    a
+                                    senha?</button>
+                            </div>
+                            <input type="password" required placeholder="********"
+                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors shadow-sm" />
+                        </div>
+                        <div class="pt-2 border-none border-0">
+                            <button type="submit"
+                                class="btn magnetic-btn btn-primary w-full py-4 text-lg font-bold shadow-cta">Entrar</button>
+                        </div>
+                    </form>
+                    <p class="text-center text-sm text-text-muted mt-8 font-medium">
+                        Ainda não tem conta? <button type="button" id="toggle-register"
+                            class="text-accent-primary hover:text-accent-highlight font-bold bg-transparent border-0 p-0">Cadastre-se</button>
+                    </p>
+                </div>
+                <div id="register-form-view" class="hidden">
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-text-primary mb-1.5 ml-1">Nome completo</label>
+                            <input type="text" required placeholder="João Silva"
+                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors shadow-sm" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-text-primary mb-1.5 ml-1">E-mail</label>
+                            <input type="email" required placeholder="seu@email.com"
+                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors shadow-sm" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-text-primary mb-1.5 ml-1">Senha</label>
+                            <input type="password" required placeholder="Crie uma senha (mín. 8 caracteres)"
+                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors shadow-sm" />
+                        </div>
+                        <div class="pt-2 border-none border-0">
+                            <button type="submit"
+                                class="btn magnetic-btn btn-primary w-full py-4 text-lg font-bold shadow-cta">Criar
+                                conta</button>
+                        </div>
+                    </form>
+                    <p class="text-center text-sm text-text-muted mt-8 font-medium">
+                        Já tem conta? <button type="button" id="toggle-login"
+                            class="text-accent-primary hover:text-accent-highlight font-bold bg-transparent border-0 p-0">Faça login</button>
+                    </p>
+                </div>
+
+                <!-- Forgot Password View -->
+                <div id="forgot-form-view" class="hidden">
+                    <form id="forgot-password-form" class="space-y-4">
+                        <!-- Ícone envelope -->
+                        <div class="flex justify-center mb-6">
+                            <div class="w-16 h-16 rounded-full bg-accent-subtle flex items-center justify-center">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-text-primary mb-1.5 ml-1">Seu e-mail de cadastro</label>
+                            <input type="email" id="forgot-email-input" required placeholder="seu@email.com"
+                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors shadow-sm" />
+                        </div>
+                        <div id="forgot-feedback" class="hidden">
+                            <div class="flex items-start gap-3 p-4 rounded-xl bg-status-success/10 border border-status-success/20">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-status-success)" stroke-width="2" class="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <p class="text-sm text-status-success font-medium">Link enviado. Confira sua caixa de entrada e também o spam.</p>
+                            </div>
+                        </div>
+                        <div class="pt-2">
+                            <button type="submit" id="forgot-submit-btn"
+                                class="btn magnetic-btn btn-primary w-full py-4 text-lg font-bold shadow-cta">Enviar link de recuperação</button>
+                        </div>
+                    </form>
+                    <p class="text-center text-sm text-text-muted mt-8 font-medium">
+                        Lembrou a senha? <button type="button" id="toggle-back-login"
+                            class="text-accent-primary hover:text-accent-highlight font-bold bg-transparent border-0 p-0">Voltar ao login</button>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+        <div class="hidden lg:block lg:w-1/2 bg-surface-dark relative" aria-hidden="true">
+            <div
+                class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-40 mix-blend-luminosity">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-[#0a0a0c]/50"></div>
+            <div class="absolute bottom-16 left-16 right-16">
+                <blockquote class="text-white">
+                    <p class="font-display text-3xl font-bold leading-tight mb-4 tracking-tight">"A melhor marmita fit
+                        que já comi. O estrogonofe parece de restaurante."
+                    </p>
+                    <footer class="text-white/70 font-medium">— Julia M., Assinante do Clube SABÔOR</footer>
+                </blockquote>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
+
+

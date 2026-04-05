@@ -1,0 +1,85 @@
+/*
+ * ===========================
+ * SABÔOR - catalog.html (Catalog Page)
+ * ===========================
+ * SOMENTE estilos exclusivos do Catalogo.
+ */
+
+.catalog-main {
+    isolation: isolate;
+}
+
+.catalog-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.catalog-intro-shell,
+.catalog-results-shell {
+    position: relative;
+    overflow: hidden;
+}
+
+.catalog-intro-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 2rem;
+    background:
+        radial-gradient(circle at top right, rgba(192, 123, 58, 0.16), transparent 30%),
+        linear-gradient(180deg, rgba(26, 26, 30, 0.96), rgba(13, 13, 15, 0.92));
+    box-shadow: var(--shadow-card);
+}
+
+.catalog-toolbar-shell {
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 999px;
+    background: rgba(240, 235, 229, 0.02);
+    box-shadow: var(--shadow-card);
+}
+
+.catalog-toolbar-scroller {
+    overflow-x: auto;
+}
+
+.catalog-results-shell {
+    min-height: 24rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgba(240, 235, 229, 0.05);
+    border-radius: 2rem;
+    background: linear-gradient(180deg, rgba(26, 26, 30, 0.82), rgba(13, 13, 15, 0.58));
+    box-shadow: var(--shadow-card);
+}
+
+.catalog-results-shell #products-grid {
+    align-content: start;
+}
+
+.catalog-results-shell #empty-state {
+    min-height: 20rem;
+}
+
+@media (min-width: 768px) {
+    .catalog-intro-shell {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .catalog-search-slot {
+        width: min(20rem, 100%);
+        flex: 0 0 min(20rem, 100%);
+    }
+}
+
+@media (max-width: 767px) {
+    .catalog-toolbar-shell,
+    .catalog-intro-shell,
+    .catalog-results-shell {
+        border-radius: 1.5rem;
+    }
+}

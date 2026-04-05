@@ -1,0 +1,416 @@
+/*
+ * ===========================
+ * SABÔOR — index.html (Home Page)
+ * ===========================
+ * SOMENTE estilos exclusivos da Home.
+ */
+
+@layer utilities {
+
+    /* Pattern Overlay for Hero */
+    .bg-pattern {
+        background-image: linear-gradient(rgba(240, 235, 229, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(240, 235, 229, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+    /* Steam Animation (Home only) */
+    .steam-1 {
+        animation: steamMove 4s ease-in-out infinite;
+    }
+
+    .steam-2 {
+        animation: steamMove 5s ease-in-out infinite 0.5s;
+    }
+
+    .steam-3 {
+        animation: steamMove 4.5s ease-in-out infinite 1s;
+    }
+
+    @keyframes steamMove {
+        0% {
+            transform: translateY(0) scaleX(1);
+            opacity: 0;
+        }
+
+        30% {
+            opacity: 0.6;
+        }
+
+        70% {
+            opacity: 0.6;
+        }
+
+        100% {
+            transform: translateY(-30px) scaleX(1.2);
+            opacity: 0;
+        }
+    }
+
+    /* Path Drawing Animation (Home only) */
+    .path-draw {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        transition: stroke-dashoffset 2.5s var(--ease-standard);
+    }
+
+    .path-draw.active {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* =========================================
+   GSAP JOURNEY ANIMATION (Três Modos)
+   ========================================= */
+
+/* Navbar height token — updated by JS on scroll */
+:root {
+    --navbar-h: 72px;
+}
+
+.modos-scroll-container {
+    position: relative;
+    height: 400vh;
+    width: 100%;
+}
+
+.modos-sticky-content {
+    position: sticky;
+    top: var(--navbar-h);
+    height: calc(100vh - var(--navbar-h));
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(30px, 6vh, 60px);
+    overflow: visible;
+    /* Fix clipping */
+    padding: 0 20px;
+    /* horizontal safety only */
+}
+
+.modos-title-area {
+    text-align: center;
+    width: 100%;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* RESPONSIVE LAYOUT */
+.modos-cards-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Desktop Layout */
+@media (min-width: 900px) {
+    .modos-cards-grid {
+        flex-direction: row;
+        width: 100%;
+        max-width: 1098px;
+        min-height: 480px;
+        /* Increased to avoid content clipping */
+    }
+
+    .modo-slot {
+        position: relative;
+        width: 366px;
+        height: 100%;
+        perspective: 1200px;
+        transform-style: preserve-3d;
+        flex-shrink: 0;
+        z-index: 1;
+
+        /* GSAP Custom Variables for Hover Isolation */
+        --sx: 0;
+        --sy: 0;
+        --srz: 0;
+        --sry: 0;
+        --hrz: 0;
+        --hry: 0;
+        --track-x: 0;
+        --track-y: 0;
+        transform: translate(calc(var(--sx) * 1px), calc(var(--sy) * 1px)) rotateX(calc(var(--track-x) * 1deg)) rotateZ(calc(var(--srz) * 1deg + var(--hrz) * 1deg)) rotateY(calc(var(--sry) * 1deg + var(--hry) * 1deg + var(--track-y) * 1deg));
+    }
+
+    .modo-slot.left {
+        border-radius: 24px 0 0 24px;
+    }
+
+    .modo-slot.middle {
+        border-radius: 0;
+        width: 334px;
+        margin-left: -1px;
+        margin-right: -1px;
+        /* Hairline fix */
+        z-index: 2;
+    }
+
+    .modo-slot.right {
+        border-radius: 0 24px 24px 0;
+    }
+}
+
+/* Mobile Layout Stacked */
+@media (max-width: 899px) {
+    .modos-cards-grid {
+        width: min(85vw, 360px);
+        aspect-ratio: 340 / 480;
+        display: block;
+    }
+
+    .modo-slot {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 24px;
+        transform-style: preserve-3d;
+    }
+}
+
+.modo-flipper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    border-radius: inherit;
+    --sflip: 0;
+    --hscale: 1;
+    transform: rotateY(calc(var(--sflip) * 1deg)) scale(var(--hscale));
+    will-change: transform;
+}
+
+.modo-front,
+.modo-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    /* Fix: Clip grain pseudo-element */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    /* Safari Fix */
+}
+
+/* ------ DESKTOP FRONT & BACK IMAGE TRICK ------ */
+.modo-front {
+    background-image: url('/assets/imgs/card-horizontal.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Panoramic: one image spans all 3 cards */
+@media (min-width: 900px) {
+
+    .modo-front,
+    .modo-back {
+        background-size: 1066px auto;
+    }
+
+    /* Front: mapped left-to-right normally */
+    .modo-slot.left .modo-front {
+        background-position: left center;
+    }
+
+    .modo-slot.middle .modo-front {
+        background-position: -366px center;
+    }
+
+    .modo-slot.right .modo-front {
+        background-position: right center;
+    }
+
+    /* Back relies on inner textured div */
+}
+
+@media (max-width: 899px) {
+    .modo-front {
+        display: none;
+    }
+
+    .modo-back {
+        transform: rotateY(0deg) !important;
+    }
+}
+
+.modo-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    border-radius: inherit;
+    /* Back uses HTML color map and grain */
+    background-color: var(--color-surface-card);
+    /* Fallback block color */
+}
+
+.modo-back .text-content>* {
+    will-change: transform, opacity;
+}
+
+/* =========================================
+   GSAP HEADER ANIMATION (PROGRAMADAS)
+   ========================================= */
+
+.fw-section {
+    position: relative;
+    width: 100%;
+    height: 250vh;
+    height: 250dvh;
+}
+
+.fw-sticky-container {
+    position: sticky;
+    top: var(--navbar-h);
+    height: calc(100vh - var(--navbar-h));
+    height: calc(100dvh - var(--navbar-h));
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden;
+}
+
+.fw-content {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 24px;
+}
+
+.fw-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(16px, 3vw, 24px);
+    padding: 0 24px;
+    margin-top: clamp(8px, 1.5vh, 24px);
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.fw-title {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 100%;
+    will-change: transform, opacity;
+    opacity: 0;
+}
+
+.fw-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+    line-height: 130%;
+    will-change: transform, opacity;
+    opacity: 0;
+}
+
+.fw-slideshow-wrap {
+    width: 100%;
+    opacity: 0;
+    will-change: transform, opacity;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   COMPACT LAYOUT FOR SHORT SCREENS
+   ========================================= */
+
+@media (max-height: 850px) {
+    .tier-content {
+        padding: 1.5rem !important;
+    }
+
+    .tier-content h3 {
+        font-size: 2rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .tier-content>span {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .tier-content p {
+        font-size: 0.95rem !important;
+        margin-bottom: 1rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .tier-content ul {
+        margin-bottom: 1rem !important;
+    }
+
+    /* Override Tailwind space-y-4 */
+    .tier-content ul.space-y-4> :not([hidden])~ :not([hidden]) {
+        margin-top: 0.5rem !important;
+    }
+
+    .tier-content .btn {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+        font-size: 0.95rem !important;
+    }
+
+    .tier-btn {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+    }
+
+    .fw-slideshow-wrap {
+        margin-top: 1rem !important;
+    }
+
+    .fw-header {
+        gap: 12px !important;
+        margin-top: clamp(8px, 1.5vh, 16px) !important;
+    }
+}
+
+@media (max-height: 700px) {
+    .tier-content {
+        padding: 1rem !important;
+    }
+
+    .tier-content h3 {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .tier-content p {
+        font-size: 0.85rem !important;
+        margin-bottom: 0.75rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .tier-content ul.space-y-4> :not([hidden])~ :not([hidden]) {
+        margin-top: 0.25rem !important;
+    }
+
+    .tier-content li svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .tier-content li {
+        font-size: 0.85rem !important;
+        line-height: 1.3 !important;
+    }
+}

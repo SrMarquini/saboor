@@ -1,0 +1,42 @@
+﻿/*
+ * ===========================
+ * SABÔOR — admin.html (Painel Admin)
+ * ===========================
+ * SOMENTE estilos exclusivos do Admin.
+ */
+
+@layer components {
+
+    /* Sidebar Layout */
+    .admin-sidebar {
+        width: 260px;
+        overscroll-behavior: contain;
+    }
+
+    .admin-main {
+        width: calc(100% - 260px);
+        margin-left: 260px;
+        overscroll-behavior-y: contain;
+    }
+
+    #product-modal {
+        overscroll-behavior: contain;
+    }
+
+    @media (max-width: 1024px) {
+        .admin-sidebar {
+            transform: translateX(-100%);
+            z-index: 50;
+            transition: transform 0.3s ease;
+        }
+
+        .admin-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .admin-main {
+            width: 100%;
+            margin-left: 0;
+        }
+    }
+}

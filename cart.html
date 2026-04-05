@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-surface-page">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrinho | SABÔOR</title>
+    <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
+    <meta name="description"
+        content="Revise os itens do seu carrinho SABÔOR, confira o subtotal e siga para a finalização." />
+    <!-- Preload crítico: CSS baixa antes de bloquear parser -->
+    <link rel="preload" href="./css/dist.css" as="style" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <!-- react-bits-effects removido: só necessário em catálogo/home (spotlight cards) -->
+    <script src="./js/motion-system.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./js/supabase.js" defer></script>
+    <script src="./js/supabase-auth.js" defer></script>
+    <script src="./js/supabase-orders.js" defer></script>
+    <script src="./js/supabase-subscriptions.js" defer></script>
+    <link rel="stylesheet" href="./css/dist.css" />
+    <link rel="stylesheet" href="./css/pages/cart.css" />
+</head>
+
+<body
+    class="bg-surface-page bg-grid bg-grain relative min-h-screen text-[16px] font-body flex flex-col is-transitioning">
+    <!-- SITE HEADER (CANONICO) -->
+    <header>
+        <nav id="navbar"
+            class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 pointer-events-none">
+            <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
+                <!-- Logo -->
+                <a href="./index.html"
+                    class="hover:opacity-80 transition py-2 z-50 flex items-center"
+                    aria-label="SABÔOR - Página inicial">
+                    <img src="./assets/imgs/logo.webp" alt="SABÔOR" class="h-10 w-auto" />
+                </a>
+                <!-- Desktop Menu -->
+                <div id="nav-bg"
+                    class="hidden md:flex items-center gap-1 p-1.5 rounded-full border border-transparent transition-all duration-300">
+                    <a href="./index.html#modos"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Comprar
+                        agora</a>
+                    <a href="./index.html#programadas"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Programar
+                        refeições</a>
+                    <a href="./index.html#clube"
+                        class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Clube</a>
+                </div>
+                <!-- Mobile Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 z-50" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="18" x2="16" y2="18"></line>
+                    </svg>
+                </button>
+                <!-- CTA (Desktop) & Icons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="./catalog.html" class="btn magnetic-btn btn-primary px-6 py-2.5 text-base">Ver cardápio</a>
+                    <a href="./login.html"
+                        class="user-btn p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
+                        aria-label="Conta">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <button type="button"
+                        class="cart-toggle-btn relative p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
+                        aria-label="Carrinho">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span
+                            class="cart-badge absolute -top-1 -right-1 bg-accent-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transform scale-0 transition-all">0</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu Overlay -->
+            <div id="mobile-menu"
+                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-[80] flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300"
+                style="overscroll-behavior: contain;">
+                <a href="./index.html#modos" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Comprar agora</a>
+                <a href="./index.html#programadas" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Programar
+                    refeições</a>
+                <a href="./index.html#clube" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Clube</a>
+                <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg mt-4 mobile-link">Ver cardápio</a>
+                <div class="flex gap-4 mt-4">
+                    <a href="./login.html"
+                        class="p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link"
+                        aria-label="Conta">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <button type="button"
+                        class="cart-toggle-btn p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link relative"
+                        aria-label="Carrinho">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span
+                            class="cart-badge absolute -top-2 -right-2 bg-accent-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transform scale-0 transition-all">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="flex-grow pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="mb-10 reveal">
+                <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-2">Revisar pedido</h1>
+                <p class="text-text-muted text-lg">Verifique seus itens antes de prosseguir para o pagamento.</p>
+            </div>
+            <div id="cart-empty-state"
+                class="hidden flex-col items-center justify-center py-20 text-center bg-surface-card rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                <div
+                    class="w-24 h-24 bg-[rgba(240,235,229,0.06)] rounded-full flex items-center justify-center mb-6 text-text-muted">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold mb-2">Seu carrinho está vazio</h3>
+                <p class="text-text-muted mb-8 max-w-md">Escolha algumas refeições para montar seu pedido.
+                </p>
+                <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg shadow-cta">Ver cardápio</a>
+            </div>
+            <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-10 xl:gap-16 items-start hidden">
+                <div class="lg:col-span-2 reveal reveal-delay-1">
+                    <div class="bg-surface-card rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm overflow-hidden">
+                        <div
+                            class="px-6 py-4 bg-[rgba(240,235,229,0.04)] border-b border-[rgba(240,235,229,0.06)] hidden sm:grid grid-cols-[1fr_auto] gap-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-text-muted">Produto</span>
+                        </div>
+                        <div id="cart-page-items" class="flex flex-col"></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-1 lg:sticky lg:top-32 reveal reveal-delay-2">
+                    <div class="bg-surface-card rounded-3xl border border-[rgba(240,235,229,0.06)] p-8 shadow-card">
+                        <h3 class="font-display font-bold text-2xl mb-6">Resumo</h3>
+                        <div class="space-y-4 mb-6 pb-6 border-b border-[rgba(240,235,229,0.06)]">
+                            <div class="flex justify-between items-center text-text-secondary">
+                                <span>Subtotal</span>
+                                <span id="order-subtotal" class="font-medium">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between items-center text-text-secondary">
+                                <span>Frete estimado</span>
+                                <span
+                                    class="text-xs bg-[rgba(240,235,229,0.06)] px-2.5 py-1 rounded-full text-text-muted font-medium">Calculado
+                                    na entrega</span>
+                            </div>
+                            <div class="flex justify-between items-center text-text-secondary">
+                                <span>Descontos</span>
+                                <span>R$ 0,00</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-end mb-8">
+                            <span class="text-lg font-bold text-text-primary">Total</span>
+                            <span id="order-total" class="font-display font-bold text-4xl text-text-primary">R$
+                                0,00</span>
+                        </div>
+                        <a href="./checkout.html"
+                            class="btn magnetic-btn btn-primary w-full py-4 text-lg font-bold shadow-cta flex justify-center items-center gap-2 group">
+                            Finalizar compra
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" class="group-hover:translate-x-1 transition-transform">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <div class="mt-6 text-center">
+                            <a href="./catalog.html"
+                                class="text-sm text-text-muted hover:text-text-primary font-medium underline-offset-4 hover:underline transition-colors">Continuar
+                                comprando</a>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex items-center justify-center gap-6 text-text-muted opacity-50 grayscale">
+                        <svg width="40" height="24" viewBox="0 0 100 60">
+                            <rect width="100" height="60" rx="8" fill="#e5e7eb" />
+                            <text x="50" y="35" text-anchor="middle" font-family="sans-serif" font-size="20"
+                                font-weight="bold" fill="#6b7280">VISA</text>
+                        </svg>
+                        <svg width="40" height="24" viewBox="0 0 100 60">
+                            <rect width="100" height="60" rx="8" fill="#e5e7eb" />
+                            <text x="50" y="35" text-anchor="middle" font-family="sans-serif" font-size="20"
+                                font-weight="bold" fill="#6b7280">MC</text>
+                        </svg>
+                        <svg width="40" height="24" viewBox="0 0 100 60">
+                            <rect width="100" height="60" rx="8" fill="#e5e7eb" />
+                            <text x="50" y="35" text-anchor="middle" font-family="sans-serif" font-size="20"
+                                font-weight="bold" fill="#6b7280">PIX</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER (CANONICO) -->
+    <footer class="bg-[#0a0a0c] text-white/50 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <img src="./assets/imgs/logo.webp" alt="SABÔOR" class="h-8 w-auto" />
+            </div>
+            <div class="text-sm font-medium">
+                © <span id="year"></span> SABÔOR. Todos os direitos reservados.
+            </div>
+            <div class="hidden gap-6">
+                <a href="https://instagram.com/saboor.fit" target="_blank" rel="noopener" class="hover:text-white transition-colors" aria-label="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="https://facebook.com/saboor.fit" target="_blank" rel="noopener" class="hover:text-white transition-colors" aria-label="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="./js/app-state.js" defer></script>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/cart.js" defer></script>
+    <script src="./js/cart-drawer.js" defer></script>
+</body>
+
+</html>

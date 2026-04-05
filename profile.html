@@ -1,0 +1,287 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="bg-surface-page">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SABÔOR | Meu perfil</title>
+    <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
+    <meta name="description" content="Acompanhe pedidos, dados, endereços e assinaturas na SABÔOR." />
+    <!-- Preload crítico -->
+    <link rel="preload" href="./css/dist.css" as="style" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <!-- Core Scripts -->
+    <script src="./js/motion-system.js" defer></script>
+    <!-- react-bits-effects removido: sem spotlight cards nesta página -->
+    <script src="./js/app.js" defer></script>
+    <script src="./js/masks.js" defer></script>
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./js/supabase.js" defer></script>
+    <script src="./js/supabase-auth.js" defer></script>
+    <script src="./js/app-state.js" defer></script>
+    <script src="./js/supabase-orders.js" defer></script>
+    <script src="./js/supabase-profiles.js" defer></script>
+    <script src="./js/supabase-addresses.js" defer></script>
+    <script src="./js/supabase-subscriptions.js" defer></script>
+    <script src="./js/route-guard.js" defer></script>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/cart.js" defer></script>
+    <script src="./js/cart-drawer.js" defer></script>
+    <script src="./js/profile.js" defer></script>
+    <link rel="stylesheet" href="./css/dist.css" />
+    <link rel="stylesheet" href="./css/pages/profile.css" />
+    <style id="route-guard-blocker">body { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.3s ease-in; }</style>
+</head>
+
+<body
+    class="bg-surface-page bg-grid bg-grain relative min-h-screen text-[16px] font-body flex flex-col pt-[88px] is-transitioning"
+    data-page="profile">
+
+    <!-- Header Simples -->
+    <header id="navbar"
+        class="bg-surface-card border-b border-transparent fixed top-0 w-full z-50 transition-all duration-300 py-4 shadow-nav">
+        <div id="nav-bg"
+            class="absolute inset-0 transition-colors duration-300 pointer-events-none bg-[#0d0d0f]/85 backdrop-blur-md border-b border-[rgba(240,235,229,0.06)]">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between relative z-10">
+            <!-- Logo -->
+            <a href="./index.html" class="hover:opacity-80 transition flex items-center"
+                aria-label="SABÔOR - Página inicial">
+                <img src="./assets/imgs/logo.webp" alt="SABÔOR" class="h-8 w-auto" />
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="./catalog.html"
+                    class="hidden md:block text-sm font-bold text-text-primary hover:text-accent-primary transition-colors">Cardápio</a>
+                <button type="button" id="logout-btn" class="text-accent-primary p-2 flex items-center gap-2 group bg-transparent border-0" aria-label="Sair da conta">
+                    <span class="text-sm font-bold hidden md:block group-hover:underline">Sair</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow py-12">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row gap-8 lg:gap-16">
+
+            <!-- Sidebar Menu -->
+            <aside class="w-full md:w-64 shrink-0">
+                <div
+                    class="bg-surface-card rounded-[var(--radius-card)] p-6 shadow-card border border-[rgba(240,235,229,0.06)] sticky top-32">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div id="profile-header-initials"
+                            class="w-12 h-12 rounded-full bg-surface-dark flex items-center justify-center text-white font-display font-bold text-xl">
+                            --
+                        </div>
+                        <div>
+                            <p id="profile-header-name" class="font-bold text-text-primary line-clamp-1">Minha conta</p>
+                            <p id="profile-header-role" class="text-xs text-text-muted">Cliente</p>
+                        </div>
+                    </div>
+                    <nav class="flex flex-col gap-2 relative">
+                        <!-- Indicador Ativo -->
+                        <div id="tab-indicator"
+                            class="absolute left-0 w-1 h-10 bg-accent-primary rounded-r-full transition-transform duration-300 transform translate-y-0 hidden md:block">
+                        </div>
+
+                        <button
+                            class="profile-tab text-left px-4 py-3 rounded-lg font-bold text-accent-primary bg-accent-subtle transition-colors flex items-center gap-3"
+                            data-target="pedidos">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                            Meus pedidos
+                        </button>
+
+                        <button
+                            class="profile-tab text-left px-4 py-3 rounded-lg font-bold text-text-muted hover:text-text-primary hover:bg-[rgba(240,235,229,0.04)] transition-colors flex items-center gap-3"
+                            data-target="dados">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Meus dados
+                        </button>
+
+                        <button
+                            class="profile-tab text-left px-4 py-3 rounded-lg font-bold text-text-muted hover:text-text-primary hover:bg-[rgba(240,235,229,0.04)] transition-colors flex items-center gap-3"
+                            data-target="enderecos">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Meus endereços
+                        </button>
+
+                        <button
+                            class="profile-tab text-left px-4 py-3 rounded-lg font-bold text-text-muted hover:text-text-primary hover:bg-[rgba(240,235,229,0.04)] transition-colors flex items-center gap-3"
+                            data-target="assinaturas">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            Assinaturas
+                        </button>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="flex-grow">
+
+                <!-- Tab: Meus Pedidos -->
+                <section id="tab-pedidos" class="profile-content fade-in">
+                    <h1 class="font-display font-bold text-3xl text-text-primary tracking-tight mb-8">Histórico de
+                        Pedidos</h1>
+                    <div id="orders-container" class="space-y-6">
+                        <!-- JavaScript injetará os pedidos aqui -->
+                    </div>
+                </section>
+
+                <!-- Tab: Meus Dados -->
+                <section id="tab-dados" class="profile-content hidden opacity-0">
+                    <h1 class="font-display font-bold text-3xl text-text-primary tracking-tight mb-8">Dados pessoais
+                    </h1>
+                    <form id="form-profile-dados"
+                        class="bg-surface-card rounded-[var(--radius-card)] p-8 shadow-card border border-[rgba(240,235,229,0.06)] space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">Nome completo</label>
+                                <input type="text" id="profile-input-name"
+                                    class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">CPF</label>
+                                <input type="text" id="profile-input-cpf" name="cpf" maxlength="14" placeholder="000.000.000-00"
+                                    class="w-full px-4 py-3 bg-surface-card text-text-primary border border-[rgba(240,235,229,0.08)] rounded-xl outline-none focus:border-accent-primary" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">E-mail</label>
+                                <input type="email" id="profile-input-email" readonly
+                                    class="w-full px-4 py-3 bg-[rgba(240,235,229,0.04)] text-text-muted border border-[rgba(240,235,229,0.08)] rounded-xl outline-none" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-text-primary mb-2">Telefone</label>
+                                <input type="tel" id="profile-input-phone" name="phone"
+                                    class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                            </div>
+                        </div>
+                        <div id="profile-save-message" class="text-xs font-medium mt-2 hidden"></div>
+                        <div class="pt-6 border-t border-[rgba(240,235,229,0.06)] flex justify-end">
+                            <button type="submit" class="btn magnetic-btn btn-primary" id="btn-save-profile">Salvar alterações</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Tab: Meus Endereços -->
+                <section id="tab-enderecos" class="profile-content hidden opacity-0">
+                    <div class="mb-8">
+                        <h1 class="font-display font-bold text-3xl text-text-primary tracking-tight">Meus endereços</h1>
+                        <p class="text-sm text-text-muted mt-2">Cadastre um endereço para agilizar suas próximas compras.</p>
+                    </div>
+                    <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-6">
+                        <form id="form-profile-address"
+                            class="bg-surface-card rounded-[var(--radius-card)] p-8 shadow-card border border-[rgba(240,235,229,0.06)] space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="profile-address-label" class="block text-sm font-bold text-text-primary mb-2">Identificação</label>
+                                    <input type="text" id="profile-address-label" placeholder="Ex.: Casa, trabalho"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                                <div>
+                                    <label for="cep" class="block text-sm font-bold text-text-primary mb-2">CEP</label>
+                                    <input type="text" id="cep" name="cep" required maxlength="9" placeholder="00000-000"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label for="rua" class="block text-sm font-bold text-text-primary mb-2">Rua</label>
+                                    <input type="text" id="rua" name="street" required placeholder="Rua, avenida ou alameda"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                                <div>
+                                    <label for="numero" class="block text-sm font-bold text-text-primary mb-2">Número</label>
+                                    <input type="text" id="numero" name="number" required placeholder="Número"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                                <div>
+                                    <label for="profile-address-complement" class="block text-sm font-bold text-text-primary mb-2">Complemento</label>
+                                    <input type="text" id="profile-address-complement" placeholder="Apto, bloco, referência"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                                <div>
+                                    <label for="bairro" class="block text-sm font-bold text-text-primary mb-2">Bairro</label>
+                                    <input type="text" id="bairro" required placeholder="Seu bairro"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                                <div>
+                                    <label for="cidade" class="block text-sm font-bold text-text-primary mb-2">Cidade</label>
+                                    <input type="text" id="cidade" required placeholder="Sua cidade"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label for="estado" class="block text-sm font-bold text-text-primary mb-2">Estado (UF)</label>
+                                    <input type="text" id="estado" required maxlength="2" placeholder="Ex.: SP"
+                                        class="w-full px-4 py-3 uppercase bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:border-accent-primary outline-none" />
+                                </div>
+                            </div>
+                            <label for="profile-address-default" class="flex items-center gap-3 text-sm text-text-secondary">
+                                <input type="checkbox" id="profile-address-default"
+                                    class="rounded text-accent-primary focus:ring-accent-primary border-[rgba(240,235,229,0.1)]" />
+                                Definir como endereço padrão
+                            </label>
+                            <div class="pt-6 border-t border-[rgba(240,235,229,0.06)] flex justify-end">
+                                <button type="submit" class="btn magnetic-btn btn-primary" id="btn-save-address">Salvar endereço</button>
+                            </div>
+                        </form>
+
+                        <div id="addresses-container" class="space-y-4">
+                            <div class="bg-surface-card rounded-[var(--radius-card)] p-8 shadow-card border border-[rgba(240,235,229,0.06)] text-center text-text-muted">
+                                Seus endereços salvos aparecerão aqui.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab: Assinaturas -->
+                <section id="tab-assinaturas" class="profile-content hidden opacity-0">
+                    <div class="flex justify-between items-end mb-8">
+                        <h1 class="font-display font-bold text-3xl text-text-primary tracking-tight">Assinaturas e refeições programadas</h1>
+                    </div>
+                    <div id="subscriptions-container" class="space-y-6">
+                        <!-- JS fará o append das assinaturas aqui -->
+                        <div class="bg-surface-card rounded-[var(--radius-card)] p-8 shadow-card border border-[rgba(240,235,229,0.06)] text-center text-text-muted">
+                            Carregando assinaturas...
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Padrão -->
+    <footer class="mt-auto border-t border-[rgba(240,235,229,0.06)] bg-surface-card">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-10 text-sm text-text-muted flex flex-col gap-3">
+            <p class="font-medium text-text-primary"><img src="./assets/imgs/logo.webp" alt="SABÔOR" class="h-6 w-auto" /></p>
+            <p>© <span id="year"></span> SABÔOR. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
+
+
+
