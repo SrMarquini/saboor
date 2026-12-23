@@ -1,13 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="bg-surface-page">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SABÔOR | Comida fit com sabor de verdade</title>
+    <title>SABÔOR | Food Fit</title>
     <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
     <meta name="description"
-        content="Comida de verdade com macros controlados. Peça refeições avulsas, programe sua semana ou entre para o Clube SABÔOR." />
+        content="Sabor de comida calórica, macros controlados. Peça refeições avulsas, programe sua semana ou junte-se ao clube." />
     <!-- Preload crítico -->
     <link rel="preload" href="./css/dist.css" as="style" />
     <!-- Fonts -->
@@ -22,8 +22,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="./js/supabase.js" defer></script>
     <script src="./js/supabase-auth.js" defer></script>
-    <script src="./js/supabase-orders.js" defer></script>
-    <script src="./js/supabase-subscriptions.js" defer></script>
     <script src="./js/app-state.js" defer></script>
     <script src="./js/supabase-products.js" defer></script>
     <script src="./js/react-bits-effects.js" defer></script>
@@ -53,10 +51,10 @@
                     class="hidden md:flex items-center gap-1 p-1.5 rounded-full border border-transparent transition-all duration-300">
                     <a href="./index.html#modos"
                         class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Comprar
-                        agora</a>
+                        Agora</a>
                     <a href="./index.html#programadas"
                         class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Programar
-                        refeições</a>
+                        Refeições</a>
                     <a href="./index.html#clube"
                         class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Clube</a>
                 </div>
@@ -71,7 +69,7 @@
                 </button>
                 <!-- CTA (Desktop) & Icons -->
                 <div class="hidden md:flex items-center gap-4">
-                    <a href="./catalog.html" class="btn btn-primary px-6 py-2.5 text-base">Ver cardápio</a>
+                    <a href="./catalog.html" class="btn btn-primary px-6 py-2.5 text-base">Ver Cardápio</a>
                     <a href="./login.html"
                         class="user-btn p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
                         aria-label="Conta">
@@ -97,13 +95,12 @@
             </div>
             <!-- Mobile Menu Overlay -->
             <div id="mobile-menu"
-                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-[80] flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300"
-                style="overscroll-behavior: contain;">
-                <a href="./index.html#modos" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Comprar agora</a>
+                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300">
+                <a href="./index.html#modos" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Comprar Agora</a>
                 <a href="./index.html#programadas" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Programar
-                    refeições</a>
+                    Refeições</a>
                 <a href="./index.html#clube" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Clube</a>
-                <a href="./catalog.html" class="btn btn-primary px-8 py-4 text-lg mt-4 mobile-link">Ver cardápio</a>
+                <a href="./catalog.html" class="btn btn-primary px-8 py-4 text-lg mt-4 mobile-link">Ver Cardápio</a>
                 <div class="flex gap-4 mt-4">
                     <a href="./login.html"
                         class="p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link"
@@ -198,7 +195,7 @@
                             <div class="modos-title-area">
                                 <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-4 rb-blur-text">Três modos de viver o <span
                                         class="italic text-accent-primary">SABÔOR</span></h2>
-                                <p class="text-xl text-text-muted">Você escolhe como comprar, sem plano engessado.</p>
+                                <p class="text-xl text-text-muted">Você escolhe o jeito de comprar, sem assinatura engessada.</p>
                             </div>
 
                             <!-- Cards Grid -->
@@ -266,9 +263,11 @@
                                                      <h3
                                                          class="font-display text-2xl md:text-3xl font-bold mb-2 relative z-10 text-white">
                                                          Programadas</h3>
-                                                     <p class="text-white/70 mb-6 flex-grow relative z-10 text-base md:text-lg">Escolha
-                                                         um dos 3 níveis, defina o dia fixo e deixe sua semana salva
-                                                         para gerar o pedido automático do plano.
+                                                     <p class="text-white/70 mb-6 flex-grow relative z-10 text-base md:text-lg">O jeito
+                                                         inteligente. Escolha
+                                                         um dos nossos 3 tiers de objetivo, defina o dia de entrega e nunca
+                                                         mais pense no que vai
+                                                         jantar.
                                                      </p>
                                                      <ul class="space-y-2 mb-6 relative z-10">
                                                          <li class="flex items-start gap-3">
@@ -277,8 +276,8 @@
                                                                  class="mt-0.5">
                                                                  <polyline points="20 6 9 17 4 12"></polyline>
                                                              </svg>
-                                                             <span class="text-sm text-white/90">Monte a semana com
-                                                                 pratos principais e extras</span>
+                                                             <span class="text-sm text-white/90">Personalize o cardápio ou
+                                                                 repita</span>
                                                          </li>
                                                          <li class="flex items-start gap-3">
                                                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -286,8 +285,8 @@
                                                                  class="mt-0.5">
                                                                  <polyline points="20 6 9 17 4 12"></polyline>
                                                              </svg>
-                                                             <span class="text-sm text-white/90">Pedido semanal gerado a
-                                                                 partir da configuração salva</span>
+                                                             <span class="text-sm text-white/90">Pausar/Skip em 1
+                                                                 clique</span>
                                                          </li>
                                                      </ul>
                                                      <a href="./index.html#programadas"
@@ -316,13 +315,13 @@
                                                          </svg>
                                                      </div>
                                                      <h3 class="font-display text-2xl font-bold mb-3">Clube de Vantagens</h3>
-                                                       <p class="text-text-muted mb-8 flex-grow">Benefícios para comprar
-                                                           quando quiser, com desconto e frete especial no checkout
-                                                           manual.
-                                                       </p>
+                                                     <p class="text-text-muted mb-8 flex-grow">Frete grátis, descontos fixos,
+                                                         drops exclusivos e
+                                                         brindes. Sem a engessada "assinatura" semanal.
+                                                     </p>
                                                      <div
                                                          class="inline-flex items-center gap-2 border border-[rgba(240,235,229,0.08)] rounded-badge px-3 py-1 w-max text-xs font-semibold text-text-secondary">
-                                                          Benefícios do clube
+                                                         Benefícios VIP
                                                      </div>
                                                      <a href="./index.html#clube"
                                                          class="mt-8 font-medium text-accent-primary flex items-center gap-2 group">
@@ -375,7 +374,7 @@
                     <div class="reveal reveal-delay-2">
                         <h4 class="font-display text-4xl font-bold mb-2"><span class="text-accent-primary">Zero</span>
                         </h4>
-                        <p class="text-sm font-medium text-text-muted uppercase tracking-wider">Margarina & óleo de soja
+                        <p class="text-sm font-medium text-text-muted uppercase tracking-wider">Margarina & óleo de Soja
                         </p>
                     </div>
                 </div>
@@ -392,12 +391,12 @@
                         <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-4">Isso parece "domingo", mas é
                             <span class="text-accent-primary italic font-medium">dieta.</span>
                         </h2>
-                        <p class="text-xl text-text-muted">Nossos clássicos reinterpretados. Sem atalhos,
+                        <p class="text-xl text-text-muted">Nossos clássicos sabôores reinventados. Sem atalhos,
                             apenas ingredientes de verdade.
                         </p>
                     </div>
                     <a href="./catalog.html"
-                        class="btn btn-secondary px-6 py-3 shrink-0">Ver cardápio</a>
+                        class="btn btn-secondary px-6 py-3 shrink-0">Ver Menu Completo</a>
                 </div>
                 <!-- Product Grid (Arquivo 3 Style) -->
                 <div
@@ -411,7 +410,7 @@
             <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
                 <div class="text-center max-w-2xl mx-auto mb-20 reveal">
                     <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-4">Escolher, receber, repetir.</h2>
-                    <p class="text-lg text-text-muted">Desenhamos um fluxo simples para a sua rotina.</p>
+                    <p class="text-lg text-text-muted">Desenhamos um fluxo sem fricção para a sua semana.</p>
                 </div>
                 <div class="relative max-w-5xl mx-auto">
                     <div
@@ -467,7 +466,7 @@
                         <div class="fw-header">
                             <h2 class="fw-title font-display text-text-primary tracking-tight rb-blur-text">Consistência sem pensar
                             </h2>
-                            <p class="fw-subtitle text-text-muted">Escolha o volume semanal e o desconto da sua rotina.</p>
+                            <p class="fw-subtitle text-text-muted">Escolha o nível de compromisso com a sua rotina.</p>
                         </div>
 
                         <div class="fw-slideshow-wrap mt-8 md:mt-10 w-full">
@@ -491,12 +490,14 @@
                                     <div id="tier-6"
                                         class="tier-content col-start-1 row-start-1 w-full h-full p-6 md:p-8 lg:p-10 transition-all duration-500 opacity-100 translate-y-0 flex flex-col items-center text-center z-10">
                                         <span
-                                            class="inline-block px-4 py-1.5 bg-[rgba(240,235,229,0.05)] rounded-full text-sm font-semibold mb-4">Começo
-                                            de rotina</span>
-                                        <h3 class="font-display text-4xl font-bold mb-3">10% OFF</h3>
-                                        <p class="text-lg text-text-muted mb-6 max-w-md">Ideal para começar com 6 pratos
-                                            principais por semana, sem taxa fixa, e manter um pedido automático no dia
-                                            fixo escolhido.
+                                            class="inline-block px-4 py-1.5 bg-[rgba(240,235,229,0.05)] rounded-full text-sm font-semibold mb-4">Só
+                                            pra não desandar</span>
+                                        <h3 class="font-display text-4xl font-bold mb-3">R$ 249<span
+                                                class="text-lg text-text-muted font-body font-normal">/semana</span>
+                                        </h3>
+                                        <p class="text-lg text-text-muted mb-6 max-w-md">Ideal para garantir o almoço no
+                                            trabalho e
+                                            salvar aqueles dias em que pedir delivery seria o padrão.
                                         </p>
                                         <ul class="space-y-4 mb-6 w-full max-w-sm text-left">
                                             <li class="flex items-center gap-3">
@@ -504,34 +505,38 @@
                                                     stroke="var(--color-status-success)" stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                6 pratos principais por semana
+                                                R$ 41,50 por prato
                                             </li>
                                             <li class="flex items-center gap-3">
                                                 <svg width="20" height="20" fill="none"
                                                     stroke="var(--color-status-success)" stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                Semana salva para gerar o pedido automático
+                                                Entrega única na semana
                                             </li>
-                                            <li class="flex items-center gap-3">
-                                                <svg width="20" height="20" fill="none"
-                                                    stroke="var(--color-status-success)" stroke-width="2.5">
-                                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                            <li class="flex items-center gap-3 text-text-muted">
+                                                <svg width="20" height="20" fill="none" stroke="currentColor"
+                                                    stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
                                                 </svg>
-                                                Valor final calculado pelos itens escolhidos
+                                                Frete calculado no checkout
                                             </li>
                                         </ul>
                                         <a href="./subscribe.html?type=programada&tier=6"
-                                            class="btn magnetic-btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Básico</a>
+                                            class="btn magnetic-btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Tier 6</a>
                                     </div>
                                     <div id="tier-10"
                                         class="tier-content col-start-1 row-start-1 w-full h-full p-6 md:p-8 lg:p-10 transition-all duration-500 opacity-0 translate-y-8 pointer-events-none flex flex-col items-center text-center z-0">
                                         <span
                                             class="inline-block px-4 py-1.5 bg-accent-subtle text-accent-primary rounded-full text-sm font-bold mb-4">Rotina
-                                            sem drama (mais popular)</span>
-                                        <h3 class="font-display text-4xl font-bold mb-3">15% OFF</h3>
-                                        <p class="text-lg text-text-muted mb-6 max-w-md">Para quem quer uma semana mais
-                                            resolvida com 10 pratos principais, sem taxa fixa, pedido automático e frete grátis.
+                                            Sem Drama (Mais Popular)</span>
+                                        <h3 class="font-display text-4xl font-bold mb-3">R$ 373,50<span
+                                                class="text-lg text-text-muted font-body font-normal">/semana</span>
+                                        </h3>
+                                        <p class="text-lg text-text-muted mb-6 max-w-md">Almoço e jantar garantidos de
+                                            segunda a
+                                            sexta. Chega de pensar no que cozinhar durante os dias úteis.
                                         </p>
                                         <ul class="space-y-4 mb-6 w-full max-w-sm text-left">
                                             <li class="flex items-center gap-3 font-semibold">
@@ -539,34 +544,37 @@
                                                     stroke="var(--color-status-success)" stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                10 pratos principais por semana
+                                                R$ 37,35 por prato (Economia de 10%)
                                             </li>
                                             <li class="flex items-center gap-3">
                                                 <svg width="20" height="20" fill="none"
                                                     stroke="var(--color-status-success)" stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                Semana salva para gerar o pedido automático
+                                                Entrega fracionada flexível (até 2x)
                                             </li>
                                             <li class="flex items-center gap-3">
                                                 <svg width="20" height="20" fill="none"
                                                     stroke="var(--color-status-success)" stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                Frete grátis no pedido programado
+                                                Frete Fixo Reduzido
                                             </li>
                                         </ul>
                                         <a href="./subscribe.html?type=programada&tier=10"
-                                            class="btn magnetic-btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Padrão</a>
+                                            class="btn magnetic-btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Tier 10</a>
                                     </div>
                                     <div id="tier-14"
                                         class="tier-content col-start-1 row-start-1 w-full h-full p-6 md:p-8 lg:p-10 transition-all duration-500 opacity-0 translate-y-8 pointer-events-none flex flex-col items-center text-center z-0">
                                         <span
-                                            class="inline-block px-4 py-1.5 bg-surface-dark text-white rounded-full text-sm font-bold mb-4 mt-[-4px]">Semana
-                                            completa</span>
-                                        <h3 class="font-display text-4xl font-bold mb-3">20% OFF</h3>
-                                        <p class="text-lg text-text-muted mb-6 max-w-md">O plano mais completo para
-                                            deixar 14 pratos principais organizados, sem taxa fixa, com pedido automático e frete grátis.
+                                            class="inline-block px-4 py-1.5 bg-surface-dark text-white rounded-full text-sm font-bold mb-4 mt-[-4px]">Foco
+                                            Sem Fit Triste</span>
+                                        <h3 class="font-display text-4xl font-bold mb-3">R$ 490<span
+                                                class="text-lg text-text-muted font-body font-normal">/semana</span>
+                                        </h3>
+                                        <p class="text-lg text-text-muted mb-6 max-w-md">O pacote completo. Todas as
+                                            refeições
+                                            principais da semana resolvidas, batendo macros de domingo a domingo.
                                         </p>
                                         <ul class="space-y-4 mb-6 w-full max-w-sm text-left">
                                             <li class="flex items-center gap-3 font-semibold text-accent-primary">
@@ -574,25 +582,25 @@
                                                     stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                14 pratos principais por semana
+                                                R$ 35,00 por prato
                                             </li>
                                             <li class="flex items-center gap-3">
                                                 <svg width="20" height="20" fill="none"
                                                     stroke="var(--color-status-success)" stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                Semana salva para gerar o pedido automático
+                                                Entrega fracionada flexível (até 3x)
                                             </li>
                                             <li class="flex items-center gap-3 font-semibold">
                                                 <svg width="20" height="20" fill="none"
                                                     stroke="var(--color-status-success)" stroke-width="2.5">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                Frete grátis no pedido programado
+                                                Frete Grátis na primeira entrega da semana
                                             </li>
                                         </ul>
                                         <a href="./subscribe.html?type=programada&tier=14"
-                                            class="btn magnetic-btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Premium</a>
+                                            class="btn magnetic-btn btn-primary w-full max-w-sm py-4 text-base mt-auto">Assinar Tier 14</a>
                                     </div>
                                 </div>
                             </div>
@@ -620,11 +628,11 @@
                         </svg>
                         <span class="text-xs font-bold uppercase tracking-wider bg-clip-text text-transparent bg-[linear-gradient(110deg,#F0EBE5,45%,#C07B3A,55%,#F0EBE5)] animate-shine">Premium</span>
                     </div>
-                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6 text-white rb-blur-text">O clube sem
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6 text-white rb-blur-text">O Clube Sem
                         Amarras.
                     </h2>
-                    <p class="text-xl text-white/70 mb-8 max-w-md">Para quem quer benefício recorrente, mas prefere
-                        montar cada compra manualmente quando quiser.
+                    <p class="text-xl text-white/70 mb-8 max-w-md">Para quem quer os benefícios de assinante, mas sem o
+                        compromisso semanal de programar refeições.
                     </p>
                     <div class="space-y-5 mb-10">
                         <div class="flex items-start gap-4">
@@ -633,8 +641,8 @@
                                 <span class="text-lg">✓</span>
                             </div>
                             <div>
-                                <h4 class="font-bold text-lg mb-1">10% OFF nas compras manuais</h4>
-                                <p class="text-white/60 text-sm">Desconto fixo no checkout avulso, sem depender de semana configurada.</p>
+                                <h4 class="font-bold text-lg mb-1">10% OFF em todo o cardápio</h4>
+                                <p class="text-white/60 text-sm">Desconto fixo, válido até para combos em promoção.</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
@@ -643,8 +651,8 @@
                                 <span class="text-lg">✓</span>
                             </div>
                             <div>
-                                <h4 class="font-bold text-lg mb-1">Frete fixo de R$ 9,90</h4>
-                                <p class="text-white/60 text-sm">Seu pedido manual mantém frete de R$ 9,90 no checkout.
+                                <h4 class="font-bold text-lg mb-1">Frete Fixo R$ 9,90</h4>
+                                <p class="text-white/60 text-sm">Não importa a distância, seu frete nunca passa disso.
                                 </p>
                             </div>
                         </div>
@@ -654,13 +662,13 @@
                                 <span class="text-lg">✓</span>
                             </div>
                             <div>
-                                <h4 class="font-bold text-lg mb-1">Novidades e brindes surpresa</h4>
+                                <h4 class="font-bold text-lg mb-1">Drops e Brindes Surpresa</h4>
                                 <p class="text-white/60 text-sm">Novas receitas enviadas primeiro para membros testarem.
                                 </p>
                             </div>
                         </div>
                     </div>
-                    <a href="./subscribe.html?type=clube" class="btn btn-primary px-8 py-4 text-base">Entrar por R$ 34,90/mês</a>
+                    <a href="./subscribe.html?type=clube" class="btn btn-primary px-8 py-4 text-base">Entrar por R$ 34,90 /mês</a>
                 </div>
                 <div class="relative w-full max-w-[400px] mx-auto perspective-1000 reveal reveal-delay-2 group">
                     <!-- STAR BORDER EFFECT WRAPPER -->
@@ -688,7 +696,7 @@
                                 <div id="club-stamp"
                                     class="w-16 h-16 rounded-full border-4 border-dashed border-accent-primary/80 flex items-center justify-center transform scale-150 opacity-0 transition-all duration-700">
                                     <span
-                                        class="text-accent-primary font-bold text-sm transform -rotate-12">Verificado</span>
+                                        class="text-accent-primary font-bold text-sm transform -rotate-12">VERIFIED</span>
                                 </div>
                             </div>
                         </div>
@@ -704,7 +712,7 @@
                 <div class="text-center md:text-left mb-16 md:flex justify-between items-end gap-8 reveal focus-item">
                     <div class="max-w-2xl">
                         <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 text-text-primary">
-                            Quem <span class="italic text-accent-primary">somos</span>
+                            Quem <span class="italic text-accent-primary">Somos</span>
                         </h2>
                         <p class="text-lg text-text-muted leading-relaxed">
                             A SABÔOR nasceu da nossa frustração com marmitas fit sem gosto. Decidimos unir alta gastronomia e nutrição esportiva para provar que comida saudável pode (e deve) ter sabor incrível, sendo seu melhor aliado diário.
@@ -753,7 +761,7 @@
         <section class="py-24 bg-surface-page border-y border-[rgba(240,235,229,0.06)]">
             <div class="max-w-3xl mx-auto px-6 md:px-12">
                 <div class="text-center mb-16 reveal">
-                    <h2 class="font-display text-4xl font-bold mb-4 rb-blur-text">Dúvidas frequentes</h2>
+                    <h2 class="font-display text-4xl font-bold mb-4 rb-blur-text">Dúvidas Frequentes</h2>
                 </div>
                 <div class="space-y-4 reveal reveal-delay-1 focus-group">
                     <div
@@ -813,8 +821,9 @@
                             </div>
                         </button>
                         <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0">
-                            <p class="px-6 pb-5 text-text-muted">A qualquer momento, sem taxas. Você também pode editar
-                                a composição da semana e o dia de entrega pelo seu perfil sempre que precisar.
+                            <p class="px-6 pb-5 text-text-muted">A qualquer momento, sem taxas. Você também pode pausar
+                                uma semana específica (skip) ou trocar de tier com 1 clique direto no seu painel, desde
+                                que faça isso 48h antes da sua próxima janela de entrega.
                             </p>
                         </div>
                     </div>
@@ -840,7 +849,7 @@
                 <div class="reveal reveal-delay-2">
                     <a href="./catalog.html"
                         class="magnetic-btn btn bg-accent-primary text-text-on-accent px-10 py-5 text-xl tracking-tight shadow-cta hover:shadow-[0_0_40px_rgba(192,123,58,0.4)] font-bold inline-block">
-                        Ver cardápio
+                        Ver Cardápio Oficial
                     </a>
                 </div>
             </div>
@@ -872,6 +881,7 @@
         </div>
     </footer>
     <!-- Scripts -->
+    <script src="./js/app-state.js" defer></script>
     <script src="./js/product-card.js" defer></script>
     <script src="./js/main.js" defer></script>
     <script src="./js/cart.js" defer></script>
@@ -881,6 +891,4 @@
 </body>
 
 </html>
-
-
 

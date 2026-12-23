@@ -2,7 +2,7 @@
 
 (() => {
     const TAG_CONFIG = {
-        'Mais Pedido': { label: 'Mais pedido', tone: 'accent' },
+        'Mais Pedido': { label: 'Mais Pedido', tone: 'accent' },
         'Novo': { label: 'Novo', tone: 'success' },
         'Favorito': { label: 'Favorito', tone: 'neutral' },
         'Low Carb': { label: 'Low Carb', tone: 'neutral' },

@@ -1,8 +1,6 @@
-// js/app-state.js
+// js/mock-data.js
 
-// Bootstrap global de dados usados pelo front.
-
-const INITIAL_CATEGORIES = [
+const CATEGORIES = [
     { id: 'todos', label: 'Todos' },
     { id: 'prato-principal', label: 'Pratos Principais' },
     { id: 'acompanhamento', label: 'Acompanhamentos' },
@@ -10,18 +8,19 @@ const INITIAL_CATEGORIES = [
     { id: 'bebida', label: 'Bebidas' }
 ];
 
-const INITIAL_PRODUCTS = [];
+const PRODUCTS = [];
 
-const INITIAL_ORDERS = [];
+const ORDERS = [];
 
+// Simple Global State Management for the App
 window.AppData = {
-    products: [...INITIAL_PRODUCTS],
-    categories: [...INITIAL_CATEGORIES],
-    orders: [...INITIAL_ORDERS],
-    isLoading: true
+    products: [...PRODUCTS],
+    categories: [...CATEGORIES],
+    orders: [...ORDERS],
+    isLoading: true // FASE 4: Controle do Skeleton
 };
 
-// Estado do carrinho compartilhado entre as paginas.
+// Cart Manager Singleton
 window.CartManager = {
     STORAGE_KEY: 'sabor_cart',
     items: [],
@@ -51,19 +50,6 @@ window.CartManager = {
             .filter(Boolean);
     },
 
-    serializeItems(list) {
-        if (!Array.isArray(list)) return '[]';
-
-        return JSON.stringify(list.map(item => ({
-            id: item?.id || null,
-            name: item?.name || '',
-            price: Number(item?.price) || 0,
-            image: item?.image || '',
-            qty: Number(item?.qty) || 0,
-            category: item?.category || ''
-        })));
-    },
-
     init() {
         if (window.AppLog) window.AppLog.info('Initializing CartManager');
         try {
@@ -71,7 +57,7 @@ window.CartManager = {
             this.items = stored ? this.sanitizeItems(JSON.parse(stored)) : [];
             localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.items));
         } catch (e) {
-            if (window.AppLog) window.AppLog.error('CartManager: Falha ao ler localStorage. Carrinho reiniciado nesta sessão.', e);
+            if (window.AppLog) window.AppLog.error('CartManager: Falha ao ler localStorage. Usando memoria volatile.', e);
             this.items = [];
         }
     },
@@ -86,6 +72,7 @@ window.CartManager = {
     },
 
     emitUpdate() {
+        // Envia o vetor formatado mais recente
         const event = new CustomEvent('cart:updated', { detail: { items: this.getItems() } });
         document.dispatchEvent(event);
     },
@@ -102,11 +89,12 @@ window.CartManager = {
                     category: liveProduct.category || item.category
                 };
             }
-            return item;
+            return item; 
         });
     },
 
     getItems() {
+        // Retorna sempre hidratado para prevenir preços defasados e fantasmas
         return this.getHydratedItems();
     },
 
@@ -150,6 +138,7 @@ window.CartManager = {
     },
 
     getTotal() {
+        // Usa getHydratedItems para garantir cálculo com o preço atual do banco
         return this.getHydratedItems().reduce((total, item) => {
             return total + ((Number(item.price) || 0) * (Number(item.qty) || 0));
         }, 0);
@@ -160,16 +149,12 @@ window.CartManager = {
     }
 };
 
+// Initialize Cart on Load
 CartManager.init();
 
-// Rehidrata itens salvos quando a lista real de produtos fica disponivel.
+// FASE 3: Ensures Cart syncs after DB products finish loading
 document.addEventListener('products:updated', () => {
-    const hydratedItems = CartManager.sanitizeItems(CartManager.items);
-    const currentSignature = CartManager.serializeItems(CartManager.items);
-    const nextSignature = CartManager.serializeItems(hydratedItems);
-
-    if (currentSignature === nextSignature) return;
-
-    CartManager.items = hydratedItems;
+    // BUG-007: Re-sanitiza os itens com dados reais do DB (nomes, preços, imagens corretas)
+    CartManager.items = CartManager.sanitizeItems(CartManager.items);
     CartManager.save(); // persiste versão corrigida e dispara cart:updated
 });

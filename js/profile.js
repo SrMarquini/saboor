@@ -1,23 +1,17 @@
-// js/profile.js - área do cliente: pedidos, dados, endereços e assinaturas
+// js/profile.js — Fase 2: pedidos reais, salvar dados, pedir novamente
 
 document.addEventListener('DOMContentLoaded', async () => {
     if (window.AppLog) window.AppLog.info('Initializing Profile Module');
 
-    const tabs               = document.querySelectorAll('.profile-tab');
-    const contents           = document.querySelectorAll('.profile-content');
-    const indicator          = document.getElementById('tab-indicator');
-    const ordersContainer    = document.getElementById('orders-container');
-    const addressForm        = document.getElementById('form-profile-address');
-    const addressDefaultBox  = document.getElementById('profile-address-default');
-    const addressStateInput  = document.getElementById('estado');
-    let loadedAddresses = [];
-    let hasLoadedAddresses = false;
+    const tabs             = document.querySelectorAll('.profile-tab');
+    const contents         = document.querySelectorAll('.profile-content');
+    const indicator        = document.getElementById('tab-indicator');
+    const ordersContainer  = document.getElementById('orders-container');
 
     // -----------------------------------------------
     // Preenche campos do perfil com dados do usuário
     // -----------------------------------------------
-    // Shim antigo mantido desativado para evitar regressão enquanto o fluxo novo fica estável.
-    if (window.__deprecatedProfileBootstrap) {
+    if (window.SaborAuth && window.SaborProfiles) {
         const user = await window.SaborAuth.getUser();
         if (user) {
             const profile = await window.SaborProfiles.getProfile() || {};
@@ -35,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Exibe nome no header do perfil
             const headerName = document.getElementById('profile-header-name');
-            const displayName = profile.full_name || meta.name || user.email || 'Minha conta';
+            const displayName = profile.full_name || meta.name || user.email || 'Minha Conta';
             if (headerName) headerName.textContent = displayName;
             
             // Badge de papel — inicia com o role do DB e atualiza dinamicamente
@@ -48,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     headerRole.textContent = 'Cliente';
                 }
 
-                // Override dinâmico: se houver assinatura ativa do Clube, exibe "Clube SABÔOR"
+                // Override dinâmico: se tiver assinatura ativa do Clube, exibe "Clube SABÔOR"
                 if (window.SaborSubscriptions && profile.role !== 'admin') {
                     window.SaborSubscriptions.isClubMember().then(isClub => {
                         if (isClub) headerRole.textContent = 'Clube SABÔOR';
@@ -61,68 +55,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Sair
             const logoutBtn = document.getElementById('logout-btn');
-            if (logoutBtn && !logoutBtn.dataset.boundLogout) {
-                logoutBtn.dataset.boundLogout = 'true';
+            if (logoutBtn) {
                 logoutBtn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    window.SaborAuth.signOut('./login.html');
+                    window.SaborAuth.signOut();
                 });
             }
         }
     }
 
     // -----------------------------------------------
-    // Salvar dados do perfil
+    // Salvar Alterações (P12)
     // -----------------------------------------------
-    function bindLogout() {
-        const logoutBtn = document.getElementById('logout-btn');
-        if (!logoutBtn || logoutBtn.dataset.boundLogout) return;
-
-        logoutBtn.dataset.boundLogout = 'true';
-        logoutBtn.addEventListener('click', async (event) => {
-            event.preventDefault();
-            await window.SaborAuth?.signOut?.('./login.html');
-        });
-    }
-
-    function fillProfileIdentity(user, profile = {}) {
-        const meta = user?.user_metadata || {};
-        const name = document.getElementById('profile-input-name');
-        const email = document.getElementById('profile-input-email');
-        const phone = document.getElementById('profile-input-phone');
-        const cpf = document.getElementById('profile-input-cpf');
-        const headerName = document.getElementById('profile-header-name');
-        const headerRole = document.getElementById('profile-header-role');
-        const initials = document.getElementById('profile-header-initials');
-        const displayName = profile.full_name || meta.name || meta.full_name || user?.email || 'Minha conta';
-
-        if (name) name.value = profile.full_name || meta.name || meta.full_name || '';
-        if (email) email.value = user?.email || '';
-        if (phone) phone.value = profile.phone || meta.phone || '';
-        if (cpf) cpf.value = profile.cpf || '';
-        if (headerName) headerName.textContent = displayName;
-        if (initials) {
-            initials.textContent = displayName
-                .split(/\s+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((part) => part[0])
-                .join('')
-                .toUpperCase()
-                .slice(0, 2) || 'MC';
-        }
-
-        if (false && headerRole) {
-            headerRole.textContent = profile.role === 'admin' ? 'Administrador' : 'Cliente';
-
-            if (false && window.SaborSubscriptions && profile.role !== 'admin') {
-                window.SaborSubscriptions.isClubMember().then((isClub) => {
-                    if (isClub) headerRole.textContent = 'Clube SABÔOR';
-                }).catch(() => {});
-            }
-        }
-    }
-
     const dataForm = document.getElementById('form-profile-dados') || document.querySelector('form[data-id="dados"]');
     if (dataForm && window.SaborAuth && window.SaborProfiles) {
         dataForm.addEventListener('submit', async e => {
@@ -140,81 +84,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Att Profile BD
             const { error } = await window.SaborProfiles.updateProfile({ full_name: name, phone, cpf });
 
-            if (btn) { btn.disabled = false; btn.textContent = 'Salvar alterações'; }
+            if (btn) { btn.disabled = false; btn.textContent = 'Salvar Alterações'; }
 
             const msg = error ? 'Erro ao salvar: ' + error.message : 'Dados salvos com sucesso!';
-            showProfileToast(msg, !!error);
+            _showProfileToast(msg, !!error);
             
             // update header
             if (!error) {
                 const hn = document.getElementById('profile-header-name');
                 if (hn) hn.textContent = name;
             }
-        });
-    }
-
-    function resetAddressForm() {
-        if (!addressForm) return;
-
-        addressForm.reset();
-        if (addressDefaultBox) {
-            addressDefaultBox.checked = loadedAddresses.length === 0;
-        }
-    }
-
-    function getAddressPayload() {
-        return {
-            label: document.getElementById('profile-address-label')?.value?.trim() || 'Endereço',
-            zip_code: document.getElementById('cep')?.value?.trim() || '',
-            street: document.getElementById('rua')?.value?.trim() || '',
-            number: document.getElementById('numero')?.value?.trim() || '',
-            complement: document.getElementById('profile-address-complement')?.value?.trim() || '',
-            neighborhood: document.getElementById('bairro')?.value?.trim() || '',
-            city: document.getElementById('cidade')?.value?.trim() || '',
-            state: document.getElementById('estado')?.value?.trim()?.toUpperCase() || '',
-            is_default: Boolean(addressDefaultBox?.checked || loadedAddresses.length === 0)
-        };
-    }
-
-    if (addressStateInput && !addressStateInput.dataset.uppercaseBound) {
-        addressStateInput.dataset.uppercaseBound = 'true';
-        addressStateInput.addEventListener('input', () => {
-            addressStateInput.value = addressStateInput.value.toUpperCase().slice(0, 2);
-        });
-    }
-
-    if (addressForm && window.SaborAddresses) {
-        resetAddressForm();
-
-        addressForm.addEventListener('submit', async (event) => {
-            event.preventDefault();
-
-            if (!addressForm.reportValidity()) return;
-            if (!hasLoadedAddresses) await loadAndRenderAddresses();
-
-            const submitButton = document.getElementById('btn-save-address') || addressForm.querySelector('button[type="submit"]');
-            const payload = getAddressPayload();
-
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.textContent = 'Salvando...';
-            }
-
-            const { error } = await window.SaborAddresses.addAddress(payload);
-
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent = 'Salvar endereço';
-            }
-
-            if (error) {
-                showProfileToast('Não foi possível salvar o endereço agora.', true);
-                return;
-            }
-
-            await loadAndRenderAddresses();
-            resetAddressForm();
-            showProfileToast('Endereço salvo para futuras compras.');
         });
     }
 
@@ -246,22 +125,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    function renderPanelNotice(container, title, description, ctaHref = '', ctaLabel = '') {
-        if (!container) return;
-
-        const cta = ctaHref && ctaLabel
-            ? `<div class="mt-6"><a href="${ctaHref}" class="btn btn-outline text-sm">${ctaLabel}</a></div>`
-            : '';
-
-        container.innerHTML = `
-            <div class="text-center py-12 bg-surface-card rounded-[var(--radius-card)] border border-[rgba(240,235,229,0.06)]">
-                <p class="font-medium text-lg text-text-primary">${title}</p>
-                <p class="text-sm text-text-muted mt-2">${description}</p>
-                ${cta}
-            </div>
-        `;
-    }
-
     // -----------------------------------------------
     // Render Orders
     // -----------------------------------------------
@@ -270,32 +133,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         ordersContainer.innerHTML = `<div class="text-center py-8 text-text-muted text-sm">Carregando pedidos...</div>`;
 
-        if (!window.SaborOrders) {
-            renderPanelNotice(ordersContainer, 'Serviço indisponível', 'Não foi possível carregar seus pedidos agora.');
-            return;
-        }
+        let orders = [];
 
-        const { data, error } = await window.SaborOrders.fetchUserOrders();
-        if (error) {
-            const isAuthError = /nao autenticado|não autenticado/i.test(error.message || '');
-            renderPanelNotice(
-                ordersContainer,
-                isAuthError ? 'Sessão expirada' : 'Falha ao carregar pedidos',
-                isAuthError
-                    ? 'Entre novamente para acessar seu histórico com segurança.'
-                    : 'Tivemos um problema ao buscar seus pedidos. Tente novamente em instantes.',
-                isAuthError ? './login.html?redirect=./profile.html' : '',
-                isAuthError ? 'Entrar novamente' : ''
-            );
-            return;
+        if (window.SaborOrders) {
+            const { data, error } = await window.SaborOrders.fetchUserOrders();
+            if (!error) orders = data;
+        } else {
+            // Fallback para mock
+            orders = (AppData.orders || []).map(o => ({
+                id: o.id, created_at: o.date, status: o.status,
+                total: o.total, items: o.items, subtotal: o.total - 15, shipping: 15, discount: 0
+            }));
         }
-
-        const orders = data || [];
 
         if (orders.length === 0) {
             ordersContainer.innerHTML = `
                 <div class="text-center py-12 bg-surface-card rounded-[var(--radius-card)] border border-[rgba(240,235,229,0.06)]">
-                    <p class="text-text-muted">Você ainda não tem pedidos.</p>
+                    <p class="text-text-muted">Você ainda não possui pedidos.</p>
                 </div>
             `;
             return;
@@ -303,23 +157,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const statusMap = {
             recebido:   { label: 'Recebido',   cls: 'bg-[rgba(192,123,58,0.12)] text-accent-primary' },
-            em_preparo: { label: 'Em preparo',  cls: 'bg-amber-900/20 text-amber-400' },
-            a_caminho:  { label: 'A caminho',   cls: 'bg-blue-900/20 text-blue-400' },
+            em_preparo: { label: 'Em Preparo',  cls: 'bg-amber-900/20 text-amber-400' },
+            a_caminho:  { label: 'A Caminho',   cls: 'bg-blue-900/20 text-blue-400' },
             entregue:   { label: 'Entregue',    cls: 'bg-status-success/10 text-status-success' },
-            // Compatibilidade temporaria para pedidos antigos
-            preparo:    { label: 'Em preparo',  cls: 'bg-amber-900/20 text-amber-400' },
-            caminho:    { label: 'A caminho',   cls: 'bg-blue-900/20 text-blue-400' }
-        };
-        const orderTypeMap = {
-            avulso: { label: 'Compra manual', cls: 'bg-[rgba(240,235,229,0.06)] text-text-muted' },
-            clube: { label: 'Clube', cls: 'bg-accent-subtle text-accent-primary' },
-            programada: { label: 'Programadas', cls: 'bg-status-success/10 text-status-success' }
+            // legacy mock statuses
+            preparo:    { label: 'Em Preparo',  cls: 'bg-amber-900/20 text-amber-400' },
+            caminho:    { label: 'A Caminho',   cls: 'bg-blue-900/20 text-blue-400' }
         };
 
         ordersContainer.innerHTML = orders.map(order => {
             const dateStr = new Date(order.created_at || order.date).toLocaleDateString('pt-BR');
             const s = statusMap[order.status] || { label: order.status, cls: 'bg-surface-card text-text-muted' };
-            const orderType = orderTypeMap[order.order_type] || null;
             const items = Array.isArray(order.items) ? order.items : [];
             const orderId = typeof order.id === 'string' ? order.id.slice(0, 8) : order.id;
 
@@ -329,7 +177,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <div>
                             <p class="font-bold text-text-primary text-lg">#${orderId}</p>
                             <p class="text-sm text-text-muted">Realizado em ${dateStr}</p>
-                            ${orderType ? `<span class="inline-flex mt-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${orderType.cls}">${orderType.label}</span>` : ''}
                             ${order.address && order.address.addressLine1 ? `<p class="text-xs text-text-muted mt-1 max-w-sm"><span class="font-bold">Entrega:</span> ${order.address.addressLine1}, ${order.address.addressLine2 || ''} - ${order.address.city || ''}</p>` : ''}
                         </div>
                         <div class="flex items-center gap-4">
@@ -340,7 +187,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         </div>
                     </div>
                     <div class="p-6 bg-[rgba(240,235,229,0.03)]">
-                        <h4 class="text-sm font-bold text-text-primary mb-4">Itens do pedido</h4>
+                        <h4 class="text-sm font-bold text-text-primary mb-4">Itens do Pedido</h4>
                         <div class="space-y-3">
                             ${items.map(item => `
                                 <div class="flex items-center gap-3">
@@ -367,7 +214,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             `;
         }).join('');
 
-        // Adiciona os itens do pedido ao carrinho atual.
+        // P13: Pedir Novamente — adiciona itens ao carrinho
         ordersContainer.querySelectorAll('.btn-reorder').forEach(btn => {
             btn.addEventListener('click', e => {
                 try {
@@ -377,83 +224,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                         CartManager.addItem(product, item.qty || 1);
                     });
                     document.dispatchEvent(new CustomEvent('cart:open'));
-                    showProfileToast(`${items.length} item${items.length > 1 ? 's' : ''} adicionado${items.length > 1 ? 's' : ''} ao carrinho.`);
+                    _showProfileToast(`${items.length} item(s) adicionado(s) ao carrinho.`);
                 } catch (err) {
-                    showProfileToast('Erro ao adicionar itens.', true);
+                    _showProfileToast('Erro ao adicionar itens.', true);
                 }
             });
         });
     }
 
-    document.addEventListener('guard:authorized', async (event) => {
-        const detail = event.detail || {};
-        const user = detail.session?.user || (window.SaborAuth ? await window.SaborAuth.getUser() : null);
-        const profile = detail.profile || (window.SaborProfiles ? await window.SaborProfiles.getProfile() : {}) || {};
-        const meta = user?.user_metadata || {};
-
-        const name = document.getElementById('profile-input-name');
-        const email = document.getElementById('profile-input-email');
-        const phone = document.getElementById('profile-input-phone');
-        const cpf = document.getElementById('profile-input-cpf');
-        const headerName = document.getElementById('profile-header-name');
-        const headerRole = document.getElementById('profile-header-role');
-        const initials = document.getElementById('profile-header-initials');
-        const displayName = profile.full_name || meta.name || meta.full_name || user?.email || 'Minha conta';
-
-        if (!user) {
-            renderPanelNotice(
-                ordersContainer,
-                'Sessão indisponível',
-                'Não foi possível carregar sua conta agora. Entre novamente para continuar.',
-                './login.html?redirect=./profile.html',
-                'Entrar novamente'
-            );
-            return;
-        }
-
-        fillProfileIdentity(user, profile);
-        bindLogout();
-        resetAddressForm();
-
-        let programmedSyncResult = null;
-        if (window.SaborSubscriptions?.syncProgrammedOrders) {
-            try {
-                programmedSyncResult = await window.SaborSubscriptions.syncProgrammedOrders();
-            } catch (syncError) {
-                console.error('[Profile] Falha ao sincronizar Programadas:', syncError);
-            }
-        }
-
-        if (headerRole) {
-            headerRole.textContent = profile.role === 'admin' ? 'Administrador' : 'Cliente';
-
-            if (false && window.SaborSubscriptions && profile.role !== 'admin') {
-                window.SaborSubscriptions.isClubMember().then((isClub) => {
-                    if (isClub) headerRole.textContent = 'Clube SABÔOR';
-                }).catch(() => {});
-            }
-        }
-
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('denied') === 'admin') {
-            showProfileToast('Área administrativa restrita ao perfil de administrador.', true);
-            params.delete('denied');
-            const nextQuery = params.toString();
-            history.replaceState(null, '', `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}`);
-        }
-
-        if (programmedSyncResult?.generatedCount > 0) {
-            showProfileToast(
-                programmedSyncResult.generatedCount === 1
-                    ? 'Seu pedido programado desta semana foi gerado automaticamente.'
-                    : `${programmedSyncResult.generatedCount} pedidos programados foram gerados automaticamente.`
-            );
-        } else if (programmedSyncResult?.needsAddress) {
-            showProfileToast('Cadastre um endereço em "Meus endereços" para liberar os pedidos automáticos de Programadas.', true);
-        }
-
-        loadAndRenderOrders();
-    }, { once: true });
+    loadAndRenderOrders();
 
     // -----------------------------------------------
     // Render Addresses
@@ -461,58 +240,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function loadAndRenderAddresses() {
         const container = document.getElementById('addresses-container');
         if (!container) return;
-
+        
         container.innerHTML = `<div class="text-center py-8 text-text-muted text-sm">Carregando endereços...</div>`;
-
+        
         if (!window.SaborAddresses) {
-            loadedAddresses = [];
-            hasLoadedAddresses = false;
             container.innerHTML = `<div class="bg-surface-card rounded-[var(--radius-card)] p-8 shadow-card border border-[rgba(240,235,229,0.06)] text-center text-text-muted">Serviço indisponível.</div>`;
             return;
         }
 
         const { data, error } = await window.SaborAddresses.getAddresses();
-        if (error) {
-            loadedAddresses = [];
-            hasLoadedAddresses = false;
-            const isAuthError = /nao autenticado|não autenticado/i.test(error.message || '');
-            renderPanelNotice(
-                container,
-                isAuthError ? 'Sessão expirada' : 'Falha ao carregar endereços',
-                isAuthError
-                    ? 'Entre novamente para visualizar seus endereços salvos.'
-                    : 'Não foi possível carregar seus endereços agora.',
-                isAuthError ? './login.html?redirect=./profile.html' : '',
-                isAuthError ? 'Entrar novamente' : ''
-            );
-            return;
-        }
-
-        loadedAddresses = Array.isArray(data) ? data : [];
-        hasLoadedAddresses = true;
-
-        if (addressDefaultBox) {
-            addressDefaultBox.checked = loadedAddresses.length === 0;
-        }
-
-        if (loadedAddresses.length === 0) {
+        if (error || !data || data.length === 0) {
             container.innerHTML = `
                 <div class="text-center py-12 bg-surface-card rounded-[var(--radius-card)] border border-[rgba(240,235,229,0.06)]">
-                    <p class="text-text-muted mb-2">Você ainda não possui endereços cadastrados.</p>
-                    <p class="text-xs text-text-muted">Adicione um endereço para reutilizar nas próximas compras.</p>
+                    <p class="text-text-muted mb-4">Você ainda não possui endereços cadastrados.</p>
                 </div>
             `;
             return;
         }
 
-        container.innerHTML = loadedAddresses.map(add => `
+        container.innerHTML = data.map(add => `
             <div class="bg-surface-card rounded-[var(--radius-card)] border border-[rgba(240,235,229,0.06)] p-6 flex flex-col md:flex-row justify-between md:items-center gap-4">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
                         <span class="font-bold text-text-primary text-lg">${add.label || 'Endereço'}</span>
                         ${add.is_default ? `<span class="bg-accent-subtle text-accent-primary text-xs font-bold px-2 py-0.5 rounded-full">Padrão</span>` : ''}
                     </div>
-                    <p class="text-text-secondary text-sm">${add.street}, ${add.number}${add.complement ? ` - ${add.complement}` : ''}</p>
+                    <p class="text-text-secondary text-sm">${add.street}, ${add.number} ${add.complement ? ` - ${add.complement}` : ''}</p>
                     <p class="text-text-muted text-sm">${add.neighborhood}, ${add.city} - ${add.state} | CEP: ${add.zip_code}</p>
                 </div>
             </div>
@@ -520,7 +273,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // -----------------------------------------------
-    // Renderiza assinaturas e a proxima configuracao programada, quando existir.
+    // Render Subscriptions (Fase 3: com schedule preview)
     // -----------------------------------------------
     async function loadAndRenderSubscriptions() {
         const container = document.getElementById('subscriptions-container');
@@ -534,41 +287,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const { data, error } = await window.SaborSubscriptions.getSubscriptions();
-        if (error) {
-            const isAuthError = /nao autenticado|não autenticado/i.test(error.message || '');
-            renderPanelNotice(
-                container,
-                isAuthError ? 'Sessão expirada' : 'Falha ao carregar assinaturas',
-                isAuthError
-                    ? 'Entre novamente para visualizar suas assinaturas ativas.'
-                    : 'Não foi possível carregar suas assinaturas agora.',
-                isAuthError ? './login.html?redirect=./profile.html' : '',
-                isAuthError ? 'Entrar novamente' : ''
-            );
-            return;
-        }
-
-        if (!data || data.length === 0) {
+        if (error || !data || data.length === 0) {
             container.innerHTML = `
                 <div class="text-center py-12 bg-surface-card rounded-[var(--radius-card)] border border-[rgba(240,235,229,0.06)]">
                     <p class="text-text-muted">Você não possui assinaturas ativas.</p>
                     <div class="mt-6 flex justify-center gap-4">
                         <a href="./index.html#clube" class="btn btn-outline text-sm">Conhecer o Clube</a>
-                        <a href="./index.html#programadas" class="btn btn-primary text-sm">Ver programadas</a>
+                        <a href="./index.html#programadas" class="btn btn-primary text-sm">Ver Programadas</a>
                     </div>
                 </div>
             `;
             return;
-        }
-
-        let hasProgrammedAddress = true;
-        if (window.SaborAddresses?.getAddresses) {
-            try {
-                const { data: savedAddresses } = await window.SaborAddresses.getAddresses();
-                hasProgrammedAddress = Array.isArray(savedAddresses) && savedAddresses.length > 0;
-            } catch (_error) {
-                hasProgrammedAddress = true;
-            }
         }
 
         // Para assinaturas Programadas ativas, busca o agendamento mais recente
@@ -604,18 +333,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         container.innerHTML = data.map(sub => {
             const sc     = statusColors[sub.status] || 'bg-surface-dark text-text-muted';
             const isAtiv = sub.status === 'ativa';
-            const tierNames = { '6': 'Básico', '10': 'Padrão', '14': 'Premium' };
-            const tierMeta = window.SaborSubscriptions?.getProgrammedTierMeta?.(sub.tier) || null;
-            const planName = tierNames[String(sub.tier)] || `${sub.tier || '?'} pratos`;
             const title  = sub.type === 'clube'
-                ? 'Clube SABÔOR'
-                : `Refeições programadas — ${planName} (${sub.tier || '?'} pratos/semana)`;
-            const amountLabel = sub.type === 'clube'
-                ? `R$ ${Number(sub.price_monthly).toFixed(2).replace('.', ',')}/mês`
-                : `${Math.round((tierMeta?.discountRate || 0) * 100)}% OFF`;
+                ? 'Clube de Vantagens SABÔOR'
+                : `Refeições Programadas — ${sub.tier || '?'} pratos/semana`;
 
             const cancelBtn = isAtiv
-                ? `<button class="text-status-error text-xs font-bold hover:underline btn-cancel-sub" data-id="${sub.id}">Cancelar assinatura</button>`
+                ? `<button class="text-status-error text-xs font-bold hover:underline btn-cancel-sub" data-id="${sub.id}">Cancelar Assinatura</button>`
                 : '';
 
             // ── Painel de benefícios (CLUBE) ─────────────────────────────
@@ -635,13 +358,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             // ── Painel de entrega (PROGRAMADAS) ─────────────────────────
             if (sub.type === 'programada' && isAtiv) {
                 const sched = scheduledMap[sub.id];
-                if (!hasProgrammedAddress) {
-                    extraPanel = `
-                    <div class="p-6 bg-status-error/5 border-t border-[rgba(240,235,229,0.06)] flex items-center justify-between gap-4 flex-wrap">
-                        <p class="text-sm text-text-muted">Cadastre um endereço em "Meus endereços" para liberar os pedidos automáticos da sua semana.</p>
-                        <span class="text-xs font-bold uppercase tracking-widest text-status-error">Ação necessária</span>
-                    </div>`;
-                } else if (sched) {
+                if (sched) {
                     const items     = Array.isArray(sched.items) ? sched.items : [];
                     const dayLabel  = dayNames[sched.delivery_day] || sched.delivery_day;
                     const dateLabel = sched.scheduled_for
@@ -656,11 +373,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="p-6 bg-surface-dark/50 border-t border-[rgba(240,235,229,0.06)]">
                         <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-widest text-accent-primary mb-1">Próximo pedido automático</p>
+                                <p class="text-xs font-bold uppercase tracking-widest text-accent-primary mb-1">Próxima Entrega</p>
                                 <p class="font-bold text-text-primary">${dayLabel}${dateLabel ? `, ${dateLabel}` : ''}</p>
                             </div>
                             <a href="./programadas-config.html?sub_id=${sub.id}&tier=${sub.tier}"
-                               class="btn btn-outline text-xs py-2 px-4 shrink-0">Editar semana</a>
+                               class="btn btn-outline text-xs py-2 px-4 shrink-0">Editar Semana</a>
                         </div>
                         <div class="flex flex-wrap gap-2">${mealList}${more}</div>
                     </div>`;
@@ -669,7 +386,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     extraPanel = `
                     <div class="p-6 bg-surface-dark/50 border-t border-[rgba(240,235,229,0.06)] flex items-center justify-between gap-4 flex-wrap">
                         <p class="text-sm text-text-muted">Você ainda não configurou sua semana.</p>
-                        <a href="./programadas-config.html?sub_id=${sub.id}&tier=${sub.tier}" class="btn btn-primary text-sm py-2 px-5 shrink-0">Configurar agora</a>
+                        <a href="./programadas-config.html?sub_id=${sub.id}&tier=${sub.tier}" class="btn btn-primary text-sm py-2 px-5 shrink-0">Configurar Agora</a>
                     </div>`;
                 }
             }
@@ -679,14 +396,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="p-6 flex flex-wrap items-center justify-between gap-4">
                         <div>
                             <p class="font-bold text-text-primary text-lg">${title}</p>
-                    <p class="text-sm text-text-muted">Início: ${new Date(sub.started_at).toLocaleDateString('pt-BR')}</p>
-                            ${sub.type === 'programada' ? `<p class="text-xs text-text-muted mt-1">Desconto aplicado no pedido automático da semana configurada.</p>` : ''}
+                            <p class="text-sm text-text-muted">Início: ${new Date(sub.started_at).toLocaleDateString('pt-BR')}</p>
                             ${cancelBtn ? `<div class="mt-2">${cancelBtn}</div>` : ''}
                         </div>
                         <div class="flex items-center gap-4">
                             <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold ${sc} uppercase">${sub.status}</span>
                             <span class="font-display font-bold text-xl text-text-primary">
-                                ${amountLabel}
+                                R$ ${Number(sub.price_monthly).toFixed(2).replace('.', ',')}/mês
                             </span>
                         </div>
                     </div>
@@ -706,9 +422,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (error) {
                     alert('Erro ao cancelar: ' + error.message);
                     e.target.disabled = false;
-                    e.target.textContent = 'Cancelar assinatura';
+                    e.target.textContent = 'Cancelar Assinatura';
                 } else {
-                    showProfileToast('Assinatura cancelada com sucesso.');
+                    _showProfileToast('Assinatura cancelada com sucesso.');
                     loadAndRenderSubscriptions();
                 }
             });
@@ -718,7 +434,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // -----------------------------------------------
     // Toast helper
     // -----------------------------------------------
-    function showProfileToast(message, isError = false) {
+    function _showProfileToast(message, isError = false) {
         const existing = document.getElementById('profile-toast');
         if (existing) existing.remove();
 

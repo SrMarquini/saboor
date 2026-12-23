@@ -3,128 +3,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     if (window.AppLog) window.AppLog.info('Initializing main.js');
-    const uiLayer = window.SaborUI;
-    const MOBILE_MENU_LAYER = 'mobile-menu';
 
-    const getAccountLinks = () => Array.from(document.querySelectorAll('a[aria-label="Conta"], #auth-link'));
-    const getMobileLinks = () => Array.from(document.querySelectorAll('.mobile-link'));
-    let isOpen = false;
-
-    function rememberAccountDefaults(link) {
-        if (!link) return;
-        if (!link.dataset.authDefaultHref) link.dataset.authDefaultHref = link.getAttribute('href') || './login.html';
-        if (!link.dataset.authDefaultTitle) link.dataset.authDefaultTitle = link.getAttribute('title') || 'Conta';
-        if (!link.dataset.authDefaultHtml) link.dataset.authDefaultHtml = link.innerHTML.trim();
-    }
-
-    function resetAccountLinks() {
-        getAccountLinks().forEach((link) => {
-            rememberAccountDefaults(link);
-            link.setAttribute('href', link.dataset.authDefaultHref || './login.html');
-            link.setAttribute('title', link.dataset.authDefaultTitle || 'Conta');
-            link.innerHTML = link.dataset.authDefaultHtml || link.innerHTML;
-        });
-    }
-
-    function buildAvatarMarkup(initials) {
-        return `
-            <span class="w-8 h-8 rounded-full bg-accent-primary flex items-center justify-center text-white text-xs font-bold select-none">
-                ${initials}
-            </span>`;
-    }
-
-    async function fetchCurrentProfile(session) {
-        if (!session?.user?.id) return null;
-
-        try {
-            if (window.SaborProfiles?.getProfile) {
-                return await window.SaborProfiles.getProfile();
-            }
-
-            if (window.supabaseClient) {
-                const { data } = await window.supabaseClient
-                    .from('profiles')
-                    .select('full_name, role')
-                    .eq('id', session.user.id)
-                    .maybeSingle();
-                return data || null;
-            }
-        } catch (error) {
-            console.warn('[Main] Falha ao carregar perfil da navbar:', error);
-        }
-
-        return null;
-    }
-
-    async function syncPublicAuthState() {
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        if (!window.SaborAuth) {
-            resetAccountLinks();
-            mobileMenu?.querySelectorAll('.mobile-logout').forEach((node) => node.remove());
-            return;
-        }
-
-        let session = null;
-        try {
-            session = await window.SaborAuth.getSession();
-        } catch (error) {
-            console.warn('[Main] Falha ao ler sessao:', error);
-        }
-
-        if (!session) {
-            resetAccountLinks();
-            mobileMenu?.querySelectorAll('.mobile-logout').forEach((node) => node.remove());
-            return;
-        }
-
-        const profile = await fetchCurrentProfile(session);
-        const displayName = profile?.full_name || session.user.user_metadata?.name || session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'Conta';
-        const initials = displayName
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((part) => part[0])
-            .join('')
-            .toUpperCase()
-            .slice(0, 2) || 'CO';
-        const isAdmin = profile?.role === 'admin';
-        const destination = isAdmin ? './admin.html' : './profile.html';
-  const title = isAdmin ? `Painel administrativo de ${displayName}` : displayName;
-
-        if (!isAdmin && window.SaborSubscriptions?.syncProgrammedOrders && window.SaborOrders?.insertProgrammedOrder) {
-            try {
-                await window.SaborSubscriptions.syncProgrammedOrders();
-            } catch (error) {
-                console.warn('[Main] Falha ao sincronizar Programadas:', error);
-            }
-        }
-
-        getAccountLinks().forEach((link) => {
-            rememberAccountDefaults(link);
-            link.setAttribute('href', destination);
-            link.setAttribute('title', title);
-            link.innerHTML = buildAvatarMarkup(initials);
-        });
-
-        if (!mobileMenu) return;
-
-        mobileMenu.querySelectorAll('.mobile-logout').forEach((node) => node.remove());
-        const logoutButton = document.createElement('button');
-        logoutButton.type = 'button';
-        logoutButton.className = 'mobile-logout mobile-link font-medium text-text-muted opacity-0 translate-y-4 transition-all duration-500 text-left w-full max-w-[240px] mt-6 pt-4 border-t border-[rgba(240,235,229,0.08)]';
-        logoutButton.textContent = 'Sair';
-        logoutButton.addEventListener('click', async () => {
-            closeMenu();
-            await window.SaborAuth.signOut('./login.html');
-        });
-        mobileMenu.appendChild(logoutButton);
-    }
-
-    // Shim antigo mantido so para nao reabrir contratos nesta etapa.
-    // Shim antigo mantido so para nao reabrir contratos nesta etapa.
-    async function deprecatedNavAuthShim() {
-        return undefined;
+    // Fase 2: Atualiza navbar com estado de autenticação
+    async function initNavAuth() {
         if (!window.SaborAuth) return;
         const session = await window.SaborAuth.getSession();
         if (!session) return;
@@ -153,12 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
             mobileMenu.querySelector('nav, div')?.appendChild(logoutLink);
         }
     }
-    syncPublicAuthState();
-    window.SaborAuth?.onAuthChange?.(() => {
-        syncPublicAuthState();
-    });
+    initNavAuth();
 
-    // Feedback exibido ao voltar do checkout demonstrativo.
+    // P09: Feedback pós-checkout — exibe toast quando redirecionado com ?success=true
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('success') === 'true') {
         // Remove o parâmetro da URL sem recarregar a página
@@ -169,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
         toast.setAttribute('role', 'status');
         toast.setAttribute('aria-live', 'polite');
         toast.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:12px;background:#1a1a1e;border:1px solid rgba(91,189,138,0.3);color:#f0ebe5;padding:14px 20px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:0.9rem;font-weight:500;max-width:340px;animation:slideInUp 0.3s ease forwards;';
-        toast.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5bbd8a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Pedido registrado com sucesso. A confirmação neste ambiente é apenas demonstrativa.';
+        toast.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5bbd8a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Pedido recebido! Em breve você receberá uma confirmação.';
         document.body.appendChild(toast);
         setTimeout(() => {
             toast.style.animation = 'slideOutDown 0.3s ease forwards';
@@ -180,71 +58,40 @@ document.addEventListener("DOMContentLoaded", () => {
     // Mobile Menu Toggle
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let isOpen = false;
 
-    function closeMenu() {
-        if (!mobileMenu || (!isOpen && mobileMenu.classList.contains('pointer-events-none'))) return;
+    if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+            isOpen = !isOpen;
+            if (isOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden';
+                mobileLinks.forEach((l, i) => {
+                    l.style.transitionDelay = `${i * 100}ms`;
+                    l.classList.add('opacity-100', 'translate-y-0');
+                    l.classList.remove('opacity-0', 'translate-y-4');
+                });
+            } else {
+                closeMenu();
+            }
+        });
 
-        isOpen = false;
-        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
-        mobileMenu.setAttribute('aria-hidden', 'true');
-        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
-
-        if (uiLayer) uiLayer.unlockScroll(MOBILE_MENU_LAYER);
-        else document.body.style.overflow = '';
-
-        getMobileLinks().forEach((l) => {
-            l.classList.remove('opacity-100', 'translate-y-0');
-            l.classList.add('opacity-0', 'translate-y-4');
-            l.style.transitionDelay = '0ms';
+        mobileLinks.forEach(link => {
+            link.classList.add('transition-all', 'duration-500', 'opacity-0', 'translate-y-4');
+            link.addEventListener('click', closeMenu);
         });
     }
 
-    if (mobileBtn && mobileMenu) {
-        mobileBtn.setAttribute('aria-expanded', 'false');
-        mobileMenu.setAttribute('aria-hidden', 'true');
-        mobileMenu.style.overscrollBehavior = 'contain';
-
-        mobileBtn.addEventListener('click', () => {
-            if (isOpen) {
-                closeMenu();
-                return;
-            }
-
-            if (uiLayer) uiLayer.announceLayerWillOpen(MOBILE_MENU_LAYER);
-
-            isOpen = true;
-            mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
-            mobileMenu.setAttribute('aria-hidden', 'false');
-            mobileBtn.setAttribute('aria-expanded', 'true');
-
-            if (uiLayer) uiLayer.lockScroll(MOBILE_MENU_LAYER);
-            else document.body.style.overflow = 'hidden';
-
-            getMobileLinks().forEach((l, i) => {
-                l.style.transitionDelay = `${i * 100}ms`;
-                l.classList.add('opacity-100', 'translate-y-0');
-                l.classList.remove('opacity-0', 'translate-y-4');
-            });
-        });
-
-        getMobileLinks().forEach(link => {
-            link.classList.add('transition-all', 'duration-500', 'opacity-0', 'translate-y-4');
-            if (!link.dataset.boundMobileClose) {
-                link.dataset.boundMobileClose = 'true';
-                link.addEventListener('click', closeMenu);
-            }
-        });
-
-        document.addEventListener('ui:layer-will-open', (event) => {
-            if (event.detail?.layer !== MOBILE_MENU_LAYER) {
-                closeMenu();
-            }
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                closeMenu();
-            }
+    function closeMenu() {
+        if (!mobileMenu) return;
+        isOpen = false;
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+        mobileLinks.forEach(l => {
+            l.classList.remove('opacity-100', 'translate-y-0');
+            l.classList.add('opacity-0', 'translate-y-4');
+            l.style.transitionDelay = '0ms';
         });
     }
 

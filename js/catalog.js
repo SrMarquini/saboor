@@ -8,237 +8,176 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentCategory = 'todos';
     let searchQuery = '';
-    let lastCategoriesFingerprint = '';
-    let lastProductsFingerprint = '';
+    let categoriesRendered = false;
 
-    const getCategories = () => window.AppData?.categories || [];
-    const getProducts = () => window.AppData?.products || [];
+    renderCategories();
+    // Substitui chamadas antigas para a nova função de init que não demole o DOM
+    initProductsGrid();
 
-    const buildCategoryFingerprint = (categories) => categories
-        .map((category) => `${category.id}:${category.label}`)
-        .join('|');
-
-    const buildProductFingerprint = (products) => products
-        .map((product) => [
-            product.id,
-            product.active ? '1' : '0',
-            product.name,
-            product.category,
-            product.slug || '',
-            Number(product.price) || 0,
-            product.shortDescription || product.description || ''
-        ].join('::'))
-        .join('|');
-
-    function ensureCurrentCategory(categories) {
-        if (categories.some((category) => category.id === currentCategory)) return;
-        currentCategory = 'todos';
-    }
-
-    function updateCategoryButtons() {
-        if (!categoryFilters) return;
-
-        categoryFilters.querySelectorAll('.category-btn').forEach((button) => {
-            const categoryId = button.getAttribute('data-id');
-            if (categoryId === currentCategory) {
-                button.className = 'category-btn whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-colors border bg-accent-primary text-text-on-accent border-transparent';
-                return;
+    // Verify club membership to show badge
+    setTimeout(async () => {
+        if (window.SaborSubscriptions) {
+            const isClub = await window.SaborSubscriptions.isClubMember();
+            if (isClub) {
+                const badge = document.getElementById('club-member-badge');
+                if (badge) badge.classList.remove('hidden');
             }
+        }
+    }, 100);
 
-            button.className = 'category-btn whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-colors border bg-surface-card text-text-muted border-[rgba(240,235,229,0.08)] hover:bg-[rgba(240,235,229,0.04)] hover:text-text-primary';
-        });
-    }
+    // Fase 2: re-renderiza quando supabase-products.js hidrata AppData
+    // BUG-004: fingerprint para evitar re-render completo se lista não mudou
+    let lastProductFingerprint = '';
+    document.addEventListener('products:updated', () => {
+        const fp = (window.AppData.products || []).map(p => p.id).join(',');
+        if (fp === lastProductFingerprint && !window.AppData.isLoading) {
+            return; // dados idênticos, sem necessidade de re-render
+        }
+        lastProductFingerprint = fp;
+        renderCategories();
+        initProductsGrid();
+    });
 
-    function renderCategories(force = false) {
+    function renderCategories() {
         if (!categoryFilters) return;
 
-        const categories = getCategories();
-        const fingerprint = buildCategoryFingerprint(categories);
+        if (!categoriesRendered) {
+            categoryFilters.innerHTML = AppData.categories.map(cat => `
+                <button
+                    class="category-btn whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-colors border"
+                    data-id="${cat.id}"
+                >
+                    ${cat.label}
+                </button>
+            `).join('');
 
-        ensureCurrentCategory(categories);
-
-        if (!force && fingerprint === lastCategoriesFingerprint) {
-            updateCategoryButtons();
-            return;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    currentCategory = e.currentTarget.getAttribute('data-id');
+                    updateCategoryButtons();
+                    filterProducts();
+                });
+            });
+            categoriesRendered = true;
         }
-
-        categoryFilters.innerHTML = categories.map((category) => `
-            <button
-                class="category-btn whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-colors border"
-                data-id="${category.id}"
-            >
-                ${category.label}
-            </button>
-        `).join('');
-
-        lastCategoriesFingerprint = fingerprint;
         updateCategoryButtons();
     }
 
-    function filterProducts() {
-        if (!productsGrid || !emptyState || window.AppData.isLoading) return;
-
-        let visibleCount = 0;
-        const query = searchQuery.toLowerCase();
-
-        Array.from(productsGrid.children).forEach((card) => {
-            const category = card.getAttribute('data-category') || '';
-            const name = card.getAttribute('data-name') || '';
-            const tags = card.getAttribute('data-tags') || '';
-
-            const matchesCategory = currentCategory === 'todos' || category === currentCategory;
-            const matchesQuery = !query || name.includes(query) || tags.includes(query);
-
-            if (matchesCategory && matchesQuery) {
-                card.classList.remove('hidden');
-                visibleCount += 1;
-                return;
+    function updateCategoryButtons() {
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            const catId = btn.getAttribute('data-id');
+            if (catId === currentCategory) {
+                btn.className = 'category-btn whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-colors border bg-accent-primary text-text-on-accent border-transparent';
+            } else {
+                btn.className = 'category-btn whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-colors border bg-surface-card text-text-muted border-[rgba(240,235,229,0.08)] hover:bg-[rgba(240,235,229,0.04)] hover:text-text-primary';
             }
-
-            card.classList.add('hidden');
         });
+    }
 
-        if (visibleCount === 0) {
+    function initProductsGrid() {
+        if (!productsGrid || !emptyState || !window.ProductCardRenderer) return;
+
+        // FASE 4: Previne FOUC do catálogo e exibe Skeleton Loader real
+        if (window.AppData.isLoading) {
+            productsGrid.innerHTML = `
+                <div class="col-span-full py-16 flex flex-col items-center justify-center">
+                    <div class="inline-block animate-spin w-10 h-10 rounded-full border-4 border-accent-primary border-t-transparent mb-4"></div>
+                    <p class="text-text-muted font-display text-xl">Preparando o cardápio fresco...</p>
+                </div>
+            `;
+            return;
+        }
+
+        const activeProducts = window.AppData.products.filter(product => product.active);
+
+        if (activeProducts.length === 0) {
+            productsGrid.innerHTML = '';
             productsGrid.classList.add('hidden');
             emptyState.classList.remove('hidden');
             emptyState.classList.add('flex');
             return;
         }
 
-        productsGrid.classList.remove('hidden');
-        emptyState.classList.add('hidden');
-        emptyState.classList.remove('flex');
-    }
-
-    function renderLoadingState() {
-        if (!productsGrid) return;
-
-        productsGrid.innerHTML = `
-            <div class="col-span-full py-16 flex flex-col items-center justify-center">
-                <div class="inline-block animate-spin w-10 h-10 rounded-full border-4 border-accent-primary border-t-transparent mb-4"></div>
-            <p class="text-text-muted font-display text-xl">Preparando o cardápio...</p>
-            </div>
-        `;
-    }
-
-    function renderEmptyProductsState() {
-        if (!productsGrid || !emptyState) return;
-
-        productsGrid.innerHTML = '';
-        productsGrid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        emptyState.classList.add('flex');
-    }
-
-    function initProductsGrid(force = false) {
-        if (!productsGrid || !emptyState || !window.ProductCardRenderer) return;
-
-        if (window.AppData.isLoading) {
-            if (force || lastProductsFingerprint !== '__loading__') {
-                renderLoadingState();
-                lastProductsFingerprint = '__loading__';
-            }
-            return;
-        }
-
-        const products = getProducts();
-        const fingerprint = buildProductFingerprint(products);
-        const activeProducts = products.filter((product) => product.active);
-
-        if (!force && fingerprint === lastProductsFingerprint) {
-            filterProducts();
-            return;
-        }
-
-        lastProductsFingerprint = fingerprint;
-
-        if (activeProducts.length === 0) {
-            renderEmptyProductsState();
-            return;
-        }
-
-        productsGrid.innerHTML = activeProducts.map((product) => ProductCardRenderer.createCardMarkup(product, {
+        // Criar o HTML uma única vez
+        productsGrid.innerHTML = activeProducts.map(product => ProductCardRenderer.createCardMarkup(product, {
             variant: 'default',
             href: `./product.html?slug=${encodeURIComponent(product.slug || product.id)}`,
             linkLabel: 'Ver prato',
-            className: 'reveal',
+            className: 'reveal', // usa o motion-system sem opacidade fixa ou hack fade-in
             showAction: true,
             showOriginalPrice: true,
             showFooter: true,
             showMacros: true
         })).join('');
 
-        if (window.RBEffects) window.RBEffects.initSpotlightCards();
+        // Attachar listeners apenas 1x
+        productsGrid.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                e.stopPropagation();
+                const id = e.currentTarget.getAttribute('data-id');
+                const product = AppData.products.find(item => String(item.id) === String(id));
+                if (!product) return;
 
-        requestAnimationFrame(() => {
-            productsGrid.querySelectorAll('.reveal, .reveal-up, .reveal-scale').forEach((element) => {
-                element.classList.add('visible');
+                CartManager.addItem(product, 1);
+                document.dispatchEvent(new CustomEvent('cart:open'));
             });
+        });
 
+        if (window.RBEffects) window.RBEffects.initSpotlightCards();
+        
+        requestAnimationFrame(() => {
+            productsGrid.querySelectorAll('.reveal, .reveal-up, .reveal-scale').forEach(el => {
+                el.classList.add('visible');
+            });
             if (window.MotionEngine && typeof window.MotionEngine.updateReveals === 'function') {
                 window.MotionEngine.updateReveals();
             }
         });
 
+        // Executa o primeiro filtro baseado no estado inicial
         filterProducts();
     }
 
-    function handleCategoryClick(event) {
-        const button = event.target.closest('.category-btn');
-        if (!button || !categoryFilters || !categoryFilters.contains(button)) return;
+    function filterProducts() {
+        if (!productsGrid || window.AppData.isLoading) return;
+        
+        let visibleCount = 0;
+        const query = searchQuery.toLowerCase();
 
-        currentCategory = button.getAttribute('data-id') || 'todos';
-        updateCategoryButtons();
-        filterProducts();
-    }
+        Array.from(productsGrid.children).forEach(card => {
+            const cat = card.getAttribute('data-category') || '';
+            const name = card.getAttribute('data-name') || '';
+            const tags = card.getAttribute('data-tags') || '';
 
-    function handleProductsGridClick(event) {
-        const button = event.target.closest('.add-to-cart-btn');
-        if (!button || !productsGrid || !productsGrid.contains(button)) return;
+            const matchCat = currentCategory === 'todos' || cat === currentCategory;
+            const matchQuery = !query || name.includes(query) || tags.includes(query);
 
-        event.preventDefault();
-        event.stopPropagation();
+            if (matchCat && matchQuery) {
+                card.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
 
-        const id = button.getAttribute('data-id');
-        const product = getProducts().find((item) => String(item.id) === String(id));
-        if (!product) return;
-
-        CartManager.addItem(product, 1);
-        document.dispatchEvent(new CustomEvent('cart:open'));
-    }
-
-    renderCategories(true);
-    initProductsGrid(true);
-
-    setTimeout(async () => {
-        if (!window.SaborSubscriptions) return;
-
-        const isClubMember = await window.SaborSubscriptions.isClubMember();
-        if (!isClubMember) return;
-
-        const badge = document.getElementById('club-member-badge');
-        if (badge) badge.classList.remove('hidden');
-    }, 100);
-
-    document.addEventListener('products:updated', () => {
-        renderCategories();
-        initProductsGrid();
-    });
-
-    if (categoryFilters) {
-        categoryFilters.addEventListener('click', handleCategoryClick);
-    }
-
-    if (productsGrid) {
-        productsGrid.addEventListener('click', handleProductsGridClick);
+        if (visibleCount === 0) {
+            productsGrid.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            emptyState.classList.add('flex');
+        } else {
+            productsGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+        }
     }
 
     if (searchInput) {
         let debounceTimer;
-        searchInput.addEventListener('input', (event) => {
+        searchInput.addEventListener('input', (e) => {
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(() => {
-                searchQuery = event.target.value.trim();
+                searchQuery = e.target.value.trim();
                 filterProducts();
             }, 300);
         });

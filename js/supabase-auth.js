@@ -36,25 +36,11 @@ window.SaborAuth = (() => {
             });
         },
 
-        /** Logout local e redirect para login */
-        async signOut(redirectPath = './login.html') {
-            if (!client()) {
-                window.location.href = redirectPath;
-                return { error: null };
-            }
-
-            try {
-                await client().auth.signOut({ scope: 'local' });
-            } catch (localError) {
-                try {
-                    await client().auth.signOut();
-                } catch (fallbackError) {
-                    console.warn('[Auth] Falha ao encerrar sessao:', fallbackError || localError);
-                }
-            }
-
-            window.location.href = redirectPath;
-            return { error: null };
+        /** Logout e redirect para login */
+        async signOut() {
+            if (!client()) { window.location.href = './login.html'; return; }
+            await client().auth.signOut();
+            window.location.href = './login.html';
         },
 
         /** Retorna a sessão atual (ou null) */

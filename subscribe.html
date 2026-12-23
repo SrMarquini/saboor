@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="bg-surface-page">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SABÔOR | Assinaturas</title>
+    <title>SABÔOR | Assinatura</title>
     <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,30 +37,29 @@
             </div>
             
             <h1 id="sub-title" class="font-display text-3xl font-bold text-text-primary mb-2">Clube SABÔOR</h1>
-            <p id="sub-desc" class="text-text-secondary mb-8">Você está a um passo de ativar seu plano.</p>
+            <p id="sub-desc" class="text-text-secondary mb-8">Você está a um passo de aproveitar benefícios exclusivos.</p>
 
             <div class="bg-surface-dark rounded-2xl p-6 mb-8 border border-[rgba(240,235,229,0.04)]">
                 <div class="flex justify-between items-center mb-2">
-                    <span id="sub-plan-label" class="text-text-muted">Plano mensal</span>
+                    <span class="text-text-muted">Plano Mensal</span>
                     <span id="sub-price" class="font-display font-bold text-2xl text-text-primary">R$ 0,00</span>
                 </div>
-                <p id="sub-footnote" class="text-xs text-text-muted text-left">Cobrança recorrente. Cancele quando quiser pelo seu perfil.</p>
-                <ul id="sub-benefits" class="mt-4 space-y-2 text-left text-sm text-text-secondary"></ul>
+                <p class="text-xs text-text-muted text-left">Cobrança recorrente. Cancele quando quiser pelo seu perfil.</p>
             </div>
 
             <button id="btn-confirm" class="btn btn-primary w-full py-4 text-lg font-bold shadow-cta">
-                Confirmar assinatura
+                Confirmar Assinatura
             </button>
-            <p class="text-xs text-text-muted mt-4">Ao assinar, você concorda com nossos termos de uso.</p>
+            <p class="text-xs text-text-muted mt-4">Ao assinar, você concorda com nossos Termos de Serviço.</p>
         </div>
 
         <div id="success-state" class="hidden py-8">
             <div class="w-16 h-16 rounded-full bg-status-success/10 flex items-center justify-center mx-auto mb-6 text-status-success">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h2 class="font-display text-2xl font-bold text-text-primary mb-2">Assinatura ativada!</h2>
+            <h2 class="font-display text-2xl font-bold text-text-primary mb-2">Bem-vindo(a)!</h2>
             <p class="text-text-secondary mb-8">Sua assinatura foi ativada com sucesso.</p>
-            <a href="./profile.html" class="btn btn-primary w-full py-4">Acessar meu perfil</a>
+            <a href="./profile.html" class="btn btn-primary w-full py-4">Acessar meu Perfil</a>
         </div>
     </div>
 
@@ -72,96 +71,33 @@
             const btnConfirm = document.getElementById('btn-confirm');
 
             const urlParams = new URLSearchParams(window.location.search);
-            const rawType = urlParams.get('type') || 'clube';
-            const type = ['programada', 'programadas'].includes(rawType) ? 'programada' : 'clube';
+            const type = urlParams.get('type') || 'clube';
             const tier = urlParams.get('tier') || null;
 
-            const planLabelEl = document.getElementById('sub-plan-label');
-            const footnoteEl = document.getElementById('sub-footnote');
-            const benefitsEl = document.getElementById('sub-benefits');
+            // Define texto e preço
+            let price = 34.90;
+            let title = 'Clube SABÔOR';
+            let desc = '10% OFF em tudo, frete fixo de R$ 9,90 e novidades exclusivas.';
+            let badge = 'Membro Fundador';
 
-            const tierPlans = {
-                '6': {
-                    badge: 'Básico',
-                    title: 'Refeições programadas',
-                    desc: 'Escolha 6 pratos principais, defina o dia fixo e deixe sua semana salva para gerar o pedido automático.',
-                    planLabel: '6 pratos principais por semana',
-                    displayValue: '10% OFF',
-                    referencePrice: 249.00,
-                    footnote: 'Sem taxa fixa. O valor do pedido programado é calculado pelos itens escolhidos na sua semana.',
-                    benefits: [
-                        '10% OFF com Programadas Básico',
-                        'Semana salva para gerar o pedido automático',
-                        'Frete padrão no pedido programado'
-                    ]
-                },
-                '10': {
-                    badge: 'Padrão',
-                    title: 'Refeições programadas',
-                    desc: 'Escolha 10 pratos principais, defina o dia fixo e deixe a semana salva com mais desconto e frete grátis.',
-                    planLabel: '10 pratos principais por semana',
-                    displayValue: '15% OFF',
-                    referencePrice: 373.50,
-                    footnote: 'Sem taxa fixa. O valor do pedido programado é calculado pelos itens escolhidos na sua semana.',
-                    benefits: [
-                        '15% OFF com Programadas Padrão',
-                        'Semana salva para gerar o pedido automático',
-                        'Frete grátis no pedido programado'
-                    ]
-                },
-                '14': {
-                    badge: 'Premium',
-                    title: 'Refeições programadas',
-                    desc: 'Escolha 14 pratos principais, defina o dia fixo e deixe a semana toda organizada com o maior desconto do programa.',
-                    planLabel: '14 pratos principais por semana',
-                    displayValue: '20% OFF',
-                    referencePrice: 490.00,
-                    footnote: 'Sem taxa fixa. O valor do pedido programado é calculado pelos itens escolhidos na sua semana.',
-                    benefits: [
-                        '20% OFF com Programadas Premium',
-                        'Semana salva para gerar o pedido automático',
-                        'Frete grátis no pedido programado'
-                    ]
-                }
-            };
-
-            const clubePlan = {
-                badge: 'Membro fundador',
-                title: 'Clube SABÔOR',
-                desc: '10% OFF nas compras manuais, frete fixo de R$ 9,90 e benefícios exclusivos.',
-                planLabel: 'Plano mensal',
-                displayValue: 'R$ 34,90',
-                referencePrice: 34.90,
-                footnote: 'Cobrança recorrente. Cancele quando quiser pelo seu perfil.',
-                benefits: [
-                    '10% OFF no checkout manual',
-                    'Frete fixo de R$ 9,90 no checkout manual',
-                    'Benefícios e novidades do clube'
-                ]
-            };
-
-            const selectedPlan = type === 'programada'
-                ? (tierPlans[tier] || tierPlans['10'])
-                : clubePlan;
-
-            document.getElementById('sub-title').textContent = selectedPlan.title;
-            document.getElementById('sub-desc').textContent = selectedPlan.desc;
-            document.getElementById('sub-badge').textContent = selectedPlan.badge;
-            document.getElementById('sub-price').textContent = selectedPlan.displayValue;
-            if (planLabelEl) planLabelEl.textContent = selectedPlan.planLabel;
-            if (footnoteEl) footnoteEl.textContent = selectedPlan.footnote;
-            if (benefitsEl) {
-                benefitsEl.innerHTML = selectedPlan.benefits
-                    .map((item) => `<li class="flex items-start gap-2"><span class="text-accent-primary">•</span><span>${item}</span></li>`)
-                    .join('');
+            if (type === 'programadas') {
+                title = `Refeições Programadas (${tier} pratos)`;
+                badge = 'Assinante';
+                if (tier === '6') { price = 227.40; desc = '6 refeições entregues na sua rotina.'; }
+                else if (tier === '10') { price = 359.00; desc = '10 refeições entregues na sua rotina.'; }
+                else if (tier === '14') { price = 474.60; desc = '14 refeições entregues na sua rotina.'; }
+                else { price = 359.00; }
             }
 
-            const price = selectedPlan.referencePrice;
+            document.getElementById('sub-title').textContent = title;
+            document.getElementById('sub-desc').textContent = desc;
+            document.getElementById('sub-badge').textContent = badge;
+            document.getElementById('sub-price').textContent = `R$ ${price.toFixed(2).replace('.', ',')}`;
 
             // Checa login
             setTimeout(async () => {
                 if (!window.SaborAuth) {
-                    alert('O serviço de autenticação está indisponível no momento.');
+                    alert('Serviço de autenticação falhou.');
                     return;
                 }
                 const session = await window.SaborAuth.getSession();
@@ -183,7 +119,7 @@
                 if (error) {
                     alert('Erro ao processar assinatura: ' + error.message);
                     btnConfirm.disabled = false;
-                    btnConfirm.textContent = 'Confirmar assinatura';
+                    btnConfirm.textContent = 'Confirmar Assinatura';
                     return;
                 }
 
@@ -200,5 +136,3 @@
     </script>
 </body>
 </html>
-
-

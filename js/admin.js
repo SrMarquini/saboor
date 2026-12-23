@@ -1,9 +1,6 @@
-// js/admin.js - gestao de produtos via Supabase
+// js/admin.js — Fase 2: CRUD real via Supabase
 
 document.addEventListener('DOMContentLoaded', () => {
-    const uiLayer = window.SaborUI;
-    const MODAL_LAYER = 'admin-product-modal';
-    const SIDEBAR_LAYER = 'admin-sidebar';
     // Elements
     const tableBody = document.getElementById('admin-table-body');
     const emptyState = document.getElementById('admin-empty-state');
@@ -31,60 +28,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarOverlay = document.getElementById('sidebar-overlay');
     const openSidebarBtn = document.getElementById('open-sidebar');
     const closeSidebarBtn = document.getElementById('close-sidebar');
-    const adminMain = document.querySelector('.admin-main');
-    const logoutLink = document.getElementById('admin-logout-link');
 
     // State — produtos vêm do AppData (hidratado pelo supabase-products.js)
     let products = [...(AppData.products || [])];
     let currentFilter = { status: 'all', category: 'all', search: '' };
     let editingId = null;
-    let isModalOpen = false;
-    let isSidebarOpen = false;
-    let isGuardAuthorized = false;
-    let hasBootstrapped = false;
     const db = () => window.supabaseClient; // shorthand
 
-    function syncAdminScrollLock() {
-        if (!adminMain) return;
-        adminMain.style.overflow = (isModalOpen || isSidebarOpen) ? 'hidden' : '';
-    }
-
-    function updateAdminIdentity(profile = null) {
-        if (!profile) return;
-
-        const nameEl = document.getElementById('admin-name');
-        const initialsEl = document.getElementById('admin-initials');
-        const fullName = profile.full_name || 'Administrador';
-        const parts = fullName.split(/\s+/).filter(Boolean);
-        const initials = parts.length > 1
-            ? `${parts[0][0]}${parts[parts.length - 1][0]}`
-            : fullName.substring(0, 2);
-
-        if (nameEl) nameEl.textContent = fullName;
-        if (initialsEl) initialsEl.textContent = initials.toUpperCase();
-    }
-
-    function bindLogout() {
-        if (!logoutLink || logoutLink.dataset.boundLogout) return;
-
-        logoutLink.dataset.boundLogout = 'true';
-        logoutLink.addEventListener('click', async (event) => {
-            event.preventDefault();
-            await window.SaborAuth?.signOut?.('./login.html');
-        });
-    }
-
-    function bootstrapAdminPage() {
-        if (hasBootstrapped) return;
-        hasBootstrapped = true;
-        initCategories();
-        renderTable();
-    }
+    // Initialization
+    initCategories();
+    renderTable();
 
     // Se o supabase-products atualizar dados, recarrega a tabela
     document.addEventListener('products:updated', () => {
         products = [...(AppData.products || [])];
-        if (!isGuardAuthorized) return;
         initCategories();
         renderTable();
     });
@@ -93,25 +50,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // RENDER LOGIC
     // -----------------------------------------
 
-    document.addEventListener('guard:authorized', async (event) => {
-        isGuardAuthorized = true;
-        bindLogout();
-
-        const detail = event.detail || {};
-        let profile = detail.profile || null;
-
-        if (!profile && window.SaborProfiles?.getProfile) {
-            try {
-                profile = await window.SaborProfiles.getProfile();
-            } catch (error) {
-                console.error('Erro ao carregar dados do admin:', error);
+    // Update user info from profile
+    document.addEventListener('guard:authorized', async () => {
+        try {
+            const profile = await window.SaborProfiles.getProfile();
+            if (profile) {
+                const nameEl = document.getElementById('admin-name');
+                const initialsEl = document.getElementById('admin-initials');
+                if (nameEl) nameEl.textContent = profile.full_name || 'Admin';
+                if (initialsEl && profile.full_name) {
+                    const names = profile.full_name.split(' ');
+                    const initials = names.length > 1 ? names[0][0] + names[names.length-1][0] : names[0].substring(0,2);
+                    initialsEl.textContent = initials.toUpperCase();
+                }
             }
+        } catch (error) {
+            console.error('Erro ao carregar dados do admin:', error);
         }
-
-        updateAdminIdentity(profile);
-        products = [...(AppData.products || [])];
-        bootstrapAdminPage();
-    }, { once: true });
+    });
 
     function initCategories() {
         if (!filterCategory) return;
@@ -122,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(c => `<option value="${c.id}">${c.label}</option>`)
             .join('');
 
-        filterCategory.innerHTML = '<option value="all">Todas as categorias</option>' + options;
+        filterCategory.innerHTML = '<option value="all">Todas</option>' + options;
         if (formCategory) formCategory.innerHTML = options;
     }
 
@@ -220,9 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // -----------------------------------------
 
     function openModal(isEdit = false, product = null) {
-        closeSidebar();
         editingId = isEdit ? product.id : null;
-        modalTitle.textContent = isEdit ? 'Editar produto' : 'Novo produto';
+        modalTitle.textContent = isEdit ? 'Editar Produto' : 'Novo Produto';
 
         if (isEdit && product) {
             document.getElementById('form-name').value = product.name;
@@ -243,23 +198,15 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('form-active').checked = true;
         }
 
-        if (uiLayer) uiLayer.announceLayerWillOpen(MODAL_LAYER);
-        isModalOpen = true;
         modal.classList.remove('opacity-0', 'pointer-events-none');
         modal.querySelector('div').classList.remove('scale-95');
-        if (uiLayer) uiLayer.lockScroll(MODAL_LAYER);
-        syncAdminScrollLock();
     }
 
     function closeModal() {
-        if (!modal || !isModalOpen) return;
-        isModalOpen = false;
         modal.classList.add('opacity-0', 'pointer-events-none');
         modal.querySelector('div').classList.add('scale-95');
         form.reset();
         editingId = null;
-        if (uiLayer) uiLayer.unlockScroll(MODAL_LAYER);
-        syncAdminScrollLock();
     }
 
     [btnNew, btnNewMobile].forEach(btn => {
@@ -267,11 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     closeBtns.forEach(btn => btn.addEventListener('click', closeModal));
-    if (modal) {
-        modal.addEventListener('click', (event) => {
-            if (event.target === modal) closeModal();
-        });
-    }
 
     // -----------------------------------------
     // IMAGE COMPRESSION (Canvas API → WebP)
@@ -301,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     canvas.toBlob(
                         (blob) => {
                             if (blob) resolve(blob);
-                            else reject(new Error('Falha na compressão da imagem.'));
+                            else reject(new Error('Canvas compression failed'));
                         },
                         'image/webp',
                         quality
@@ -327,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const submitBtn = form.querySelector('[type="submit"]');
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Salvando...'; }
 
-        // Upload com compressao automatica para WebP.
+        // FASE 4: Upload nativo com compressão automática para WebP
         if (db() && fileInput && fileInput.files.length > 0) {
             const originalFile = fileInput.files[0];
             if (submitBtn) submitBtn.textContent = 'Comprimindo...';
@@ -352,8 +294,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const { data: uploadData, error: uploadErr } = await db().storage.from('products').upload(fileName, uploadBlob, { contentType: 'image/webp' });
 
             if (uploadErr) {
-            showToast('Erro no upload da imagem: ' + uploadErr.message, true);
-                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Salvar produto'; }
+                showToast('Erro no uploader (Bucket config?): ' + uploadErr.message, true);
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Salvar Produto'; }
                 return;
             }
 
@@ -404,23 +346,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 showToast('Produto cadastrado!');
             }
         } else {
-            // Sem backend disponível, a alteração vale apenas nesta sessão.
+            // Sem Supabase — mock local
             if (editingId) {
                 const idx = products.findIndex(p => p.id === editingId);
                 if (idx !== -1) products[idx] = { ...products[idx], ...payload, shortDescription: payload.short_description };
             } else {
-                const sessionProduct = { ...payload, id: 'p' + Date.now(), slug: '', shortDescription: payload.short_description, tags: [] };
-                products.unshift(sessionProduct);
+                const mockProduct = { ...payload, id: 'p' + Date.now(), slug: '', shortDescription: payload.short_description, tags: [] };
+                products.unshift(mockProduct);
             }
             AppData.products = [...products];
-            showToast(editingId ? 'Produto atualizado apenas nesta sessão.' : 'Produto cadastrado apenas nesta sessão.');
+            showToast(editingId ? 'Produto atualizado (local).' : 'Produto cadastrado (local).');
         }
 
         if (error) {
             showToast('Erro ao salvar: ' + error.message, true);
         }
 
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Salvar produto'; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Salvar Produto'; }
         closeModal();
         renderTable();
     });
@@ -494,47 +436,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // -----------------------------------------
     // SIDEBAR MOBILE
     // -----------------------------------------
-    function openSidebar() {
-        if (!sidebar || !sidebarOverlay || isSidebarOpen) return;
-
-        if (uiLayer) uiLayer.announceLayerWillOpen(SIDEBAR_LAYER);
-        isSidebarOpen = true;
-        sidebar.classList.add('open');
-        sidebarOverlay.classList.remove('hidden');
-        if (uiLayer) uiLayer.lockScroll(SIDEBAR_LAYER);
-        syncAdminScrollLock();
-    }
-
-    function closeSidebar() {
-        if (!sidebar || !sidebarOverlay || !isSidebarOpen) return;
-
-        isSidebarOpen = false;
-        sidebar.classList.remove('open');
-        sidebarOverlay.classList.add('hidden');
-        if (uiLayer) uiLayer.unlockScroll(SIDEBAR_LAYER);
-        syncAdminScrollLock();
-    }
-
     if (openSidebarBtn && closeSidebarBtn && sidebar && sidebarOverlay) {
-        openSidebarBtn.addEventListener('click', openSidebar);
-        closeSidebarBtn.addEventListener('click', closeSidebar);
-        sidebarOverlay.addEventListener('click', closeSidebar);
+        openSidebarBtn.addEventListener('click', () => {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.remove('hidden');
+        });
+        const closeSide = () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.add('hidden');
+        };
+        closeSidebarBtn.addEventListener('click', closeSide);
+        sidebarOverlay.addEventListener('click', closeSide);
     }
-
-    document.addEventListener('ui:layer-will-open', (event) => {
-        const layer = event.detail?.layer;
-        if (layer !== MODAL_LAYER && isModalOpen) closeModal();
-        if (layer !== SIDEBAR_LAYER && isSidebarOpen) closeSidebar();
-    });
-
-    document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        if (isModalOpen) {
-            closeModal();
-            return;
-        }
-        if (isSidebarOpen) closeSidebar();
-    });
 
     // -----------------------------------------
     // TOAST
@@ -542,8 +455,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function showToast(message, isError = false) {
         const toast = document.createElement('div');
         toast.className = 'toast-enter bg-surface-dark text-white px-5 py-3 rounded-[12px] shadow-float font-medium text-sm flex items-center gap-3 border border-white/10';
-        toast.setAttribute('role', 'status');
-        toast.setAttribute('aria-live', 'polite');
         const color = isError ? 'var(--color-status-error)' : 'var(--color-status-success)';
         const icon = isError
             ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`

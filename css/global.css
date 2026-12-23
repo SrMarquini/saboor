@@ -1,20 +1,4 @@
 @import "tailwindcss";
-
-/* Conteudo explicito para manter o build deterministico e cobrir templates JS. */
-@source "../index.html";
-@source "../catalog.html";
-@source "../product.html";
-@source "../cart.html";
-@source "../checkout.html";
-@source "../login.html";
-@source "../profile.html";
-@source "../admin.html";
-@source "../admin-orders.html";
-@source "../programadas-config.html";
-@source "../reset-password.html";
-@source "../subscribe.html";
-@source "../js";
-
 @layer base, components, utilities;
 
 @theme {

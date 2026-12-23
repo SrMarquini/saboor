@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="bg-surface-page">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Painel administrativo SABÔOR para gerenciar produtos e acompanhar operações do catálogo.">
+        content="Sabor de comida calórica, macros controlados. Peça refeições avulsas, programe sua semana ou junte-se ao clube.">
     <!-- Preload crítico -->
     <link rel="preload" href="./css/dist.css" as="style" />
     <!-- Fonts -->
@@ -34,7 +34,7 @@
     class="bg-surface-page bg-grid bg-grain text-text-primary h-screen flex overflow-hidden font-body is-transitioning">
     <!-- Sidebar -->
     <aside id="admin-sidebar"
-        class="admin-sidebar bg-surface-dark text-white fixed top-0 left-0 h-full overflow-y-auto border-r border-white/5 flex flex-col pt-6 pb-6 shadow-2xl lg:shadow-none z-[60]">
+        class="admin-sidebar bg-surface-dark text-white fixed top-0 left-0 h-full overflow-y-auto border-r border-white/5 flex flex-col pt-6 pb-6 shadow-2xl lg:shadow-none z-50">
         <div class="px-8 mb-10 flex justify-between items-center">
             <a href="./index.html"
                 class="hover:opacity-80 transition py-2 z-50 flex items-center gap-2">
@@ -49,17 +49,17 @@
             </button>
         </div>
         <nav class="flex-grow px-4 space-y-1">
-            <div aria-disabled="true"
-                class="flex items-center gap-3 px-4 py-3 text-white/60 rounded-lg transition-colors cursor-default opacity-80">
+            <a href="javascript:void(0)"
+                class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="7" height="7"></rect>
                     <rect x="14" y="3" width="7" height="7"></rect>
                     <rect x="14" y="14" width="7" height="7"></rect>
                     <rect x="3" y="14" width="7" height="7"></rect>
                 </svg>
-                <span class="font-medium">Visão geral</span>
-                <span class="ml-auto text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/50">Em breve</span>
-            </div>
+                <span class="font-medium">Dashboard</span>
+                <span class="ml-auto text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/50">Breve</span>
+            </a>
             <a href="./admin.html"
                 class="flex items-center gap-3 px-4 py-3 bg-accent-primary/10 text-accent-primary rounded-lg transition-colors border border-accent-primary/20">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -79,8 +79,8 @@
                 </svg>
                 <span class="font-medium">Pedidos</span>
             </a>
-            <div aria-disabled="true"
-                class="flex items-center gap-3 px-4 py-3 text-white/60 rounded-lg transition-colors cursor-default opacity-80">
+            <a href="javascript:void(0)"
+                class="flex items-center gap-3 px-4 py-3 text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path
@@ -88,8 +88,8 @@
                     </path>
                 </svg>
                 <span class="font-medium">Configurações</span>
-                <span class="ml-auto text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/50">Em breve</span>
-            </div>
+                <span class="ml-auto text-[10px] bg-white/10 px-2 py-0.5 rounded text-white/50">Breve</span>
+            </a>
         </nav>
         <div class="px-8 flex items-center gap-3">
             <div id="admin-initials"
@@ -97,14 +97,14 @@
                 AD
             </div>
             <div>
-                <p id="admin-name" class="text-sm font-bold text-white leading-tight">Administrador</p>
-                <a id="admin-logout-link" href="./login.html"
+                <p id="admin-name" class="text-sm font-bold text-white leading-tight">Admin User</p>
+                <a href="./login.html"
                     class="text-xs text-white/50 hover:text-accent-primary transition-colors">Sair</a>
             </div>
         </div>
     </aside>
     <!-- Overlay mobile -->
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden"></div>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
     <!-- Main Content -->
     <main class="admin-main bg-surface-page flex-grow h-full overflow-y-auto relative">
         <div class="max-w-7xl mx-auto px-6 md:px-12 py-8">
@@ -117,52 +117,52 @@
                         <line x1="3" y1="18" x2="21" y2="18"></line>
                     </svg>
                 </button>
-                <h1 class="font-display text-2xl font-bold">Gerenciar produtos</h1>
+                <h1 class="font-display text-2xl font-bold">Gerenciar Produtos</h1>
             </div>
             <!-- Page Header -->
             <div class="hidden lg:flex justify-between items-center mb-10">
                 <div>
-                    <h1 class="font-display text-3xl font-bold mb-1">Gerenciar produtos</h1>
+                    <h1 class="font-display text-3xl font-bold mb-1">Gerenciar Produtos</h1>
                     <p class="text-text-muted">Adicione, edite ou remova pratos do catálogo.</p>
                 </div>
                 <!-- Actions -->
                 <div class="flex items-center gap-4">
                     <a href="./catalog.html" target="_blank" class="btn btn-secondary px-4 py-2 text-sm bg-surface-card">Ver
-                        catálogo</a>
+                        Catálogo</a>
                     <button id="btn-new-product" class="btn magnetic-btn btn-primary px-5 py-2.5 text-sm gap-2 shadow-cta">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="12" y1="5" x2="12" y2="19"></line>
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                         </svg>
-                        Novo produto
+                        Novo Produto
                     </button>
                 </div>
             </div>
             <!-- Mobile Actions -->
             <div class="lg:hidden flex justify-between items-center mb-8">
                 <a href="./catalog.html" target="_blank" class="btn btn-secondary px-4 py-2 text-sm bg-surface-card">Ver
-                    catálogo</a>
+                    Loja</a>
                 <button id="btn-new-product-mobile" class="btn btn-primary px-4 py-2 text-sm gap-1 shadow-cta">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
-                    Novo
+                    Add
                 </button>
             </div>
             <!-- Metrics -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
-                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Total cadastrados</p>
+                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Total Cadastrados</p>
                     <h3 id="metric-total" class="font-display text-3xl font-bold">0</h3>
                 </div>
                 <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
-                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Pratos principais</p>
+                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Pratos Principais</p>
                     <h3 id="metric-principais" class="font-display text-3xl font-bold">0</h3>
                 </div>
                 <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
-                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Itens ativos</p>
+                    <p class="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">Itens Ativos</p>
                     <h3 id="metric-ativos" class="font-display text-3xl font-bold text-status-success">0</h3>
                 </div>
                 <div class="bg-surface-card p-5 rounded-2xl border border-[rgba(240,235,229,0.06)] shadow-sm">
@@ -190,13 +190,13 @@
                     <div class="flex gap-2 w-full sm:w-auto">
                         <select id="admin-filter-status"
                             class="bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm px-3 py-2 w-full sm:w-auto focus:outline-none focus:border-accent-primary">
-                            <option value="all">Todos os status</option>
+                            <option value="all">Todos os Status</option>
                             <option value="active">Ativos</option>
                             <option value="inactive">Inativos</option>
                         </select>
                         <select id="admin-filter-category"
                             class="bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm px-3 py-2 w-full sm:w-auto focus:outline-none focus:border-accent-primary">
-                            <option value="all">Todas as categorias</option>
+                            <option value="all">Todas as Categorias</option>
                             <!-- categories injected here via JS -->
                         </select>
                     </div>
@@ -206,7 +206,7 @@
                     <table class="w-full text-left border-collapse min-w-[800px]">
                         <thead>
                             <tr class="border-b border-[rgba(240,235,229,0.06)] bg-[rgba(240,235,229,0.04)]">
-                            <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted w-16">Imagem</th>
+                                <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted w-16">Img</th>
                                 <th class="p-4 text-xs font-bold uppercase tracking-wider text-text-muted">Nome do
                                     Produto
                                 </th>
@@ -244,13 +244,13 @@
     </main>
     <!-- Modal (Product Form) -->
     <div id="product-modal"
-        class="fixed inset-0 bg-surface-dark/40 backdrop-blur-sm z-[80] flex items-center justify-center p-4 overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300">
+        class="fixed inset-0 bg-surface-dark/40 backdrop-blur-sm z-[80] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
         <div
             class="bg-surface-card rounded-2xl shadow-float w-full max-w-2xl max-h-[90vh] flex flex-col transform scale-95 transition-transform duration-300 overflow-hidden">
             <!-- Modal Header -->
             <div
                 class="px-6 py-4 border-b border-[rgba(240,235,229,0.06)] flex items-center justify-between bg-[rgba(240,235,229,0.04)]">
-                <h3 id="modal-title" class="font-display font-bold text-xl">Novo produto</h3>
+                <h3 id="modal-title" class="font-display font-bold text-xl">Novo Produto</h3>
                 <button type="button"
                     class="close-modal-btn p-1 text-text-muted hover:text-text-primary hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -264,7 +264,7 @@
                 <input type="hidden" id="form-id">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="space-y-2 md:col-span-2">
-                        <label class="text-sm font-bold text-text-primary">Nome do prato*</label>
+                        <label class="text-sm font-bold text-text-primary">Nome do Prato*</label>
                         <input type="text" id="form-name" required
                             class="w-full px-4 py-2.5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary">
                     </div>
@@ -282,20 +282,20 @@
                             placeholder="0.00">
                     </div>
                     <div class="space-y-2 md:col-span-2">
-                        <label class="text-sm font-bold text-text-primary">Descrição curta (subtítulo)*</label>
+                        <label class="text-sm font-bold text-text-primary">Descrição Curta (Subtítulo)*</label>
                         <input type="text" id="form-short-desc" required
                             class="w-full px-4 py-2.5 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary"
-                            placeholder="Aparece nos cards do catálogo.">
+                            placeholder="Aparece nos cards...">
                     </div>
                     <div class="space-y-2 md:col-span-2">
-                        <label class="text-sm font-bold text-text-primary">Descrição completa</label>
+                        <label class="text-sm font-bold text-text-primary">Descrição Completa</label>
                         <textarea id="form-desc" rows="3"
                             class="w-full px-4 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary resize-none"></textarea>
                     </div>
                     <!-- Macros Section -->
                     <div
                         class="md:col-span-2 border border-[rgba(240,235,229,0.06)] p-4 rounded-xl bg-[rgba(240,235,229,0.03)]">
-                        <label class="text-sm font-bold text-text-primary block mb-3">Tabela nutricional
+                        <label class="text-sm font-bold text-text-primary block mb-3">Tabela Nutricional
                             (Macros)</label>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                             <div>
@@ -321,7 +321,7 @@
                         </div>
                     </div>
                     <div class="space-y-2 md:col-span-2">
-                        <label class="text-sm font-bold text-text-primary">Imagem do produto (upload ou URL)</label>
+                        <label class="text-sm font-bold text-text-primary">Imagem do Produto (Upload ou URL)</label>
                         <div class="flex flex-col md:flex-row gap-4 items-center">
                             <input type="file" id="form-image-file" accept="image/*"
                                 class="flex-1 w-full px-4 py-2 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-lg text-sm text-text-muted cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-accent-primary file:text-surface-page hover:file:bg-accent-hover">
@@ -334,7 +334,7 @@
                     <div
                         class="md:col-span-2 flex items-center justify-between p-4 border border-[rgba(240,235,229,0.08)] rounded-xl">
                         <div>
-                            <p class="font-bold text-sm text-text-primary">Status do produto</p>
+                            <p class="font-bold text-sm text-text-primary">Status do Produto</p>
                             <p class="text-xs text-text-muted">Desativar esconde o produto do catálogo da loja.</p>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
@@ -354,7 +354,7 @@
                 <button type="button"
                     class="close-modal-btn btn btn-secondary px-5 py-2 text-sm bg-surface-card">Cancelar</button>
                 <button type="submit" form="product-form"
-                    class="btn magnetic-btn btn-primary px-6 py-2 text-sm font-bold shadow-sm">Salvar produto</button>
+                    class="btn magnetic-btn btn-primary px-6 py-2 text-sm font-bold shadow-sm">Salvar Produto</button>
             </div>
         </div>
     </div>
@@ -362,13 +362,11 @@
     <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
         <!-- Toasts injected here -->
     </div>
+    <script src="./js/app-state.js" defer></script>
     <script src="./js/admin.js" defer></script>
 </body>
 
 </html>
-
-
-
 
 
 

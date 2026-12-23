@@ -7,7 +7,7 @@
     <title>Carrinho | SABÔOR</title>
     <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
     <meta name="description"
-        content="Revise os itens do seu carrinho SABÔOR, confira o subtotal e siga para a finalização." />
+        content="Revise os itens do seu carrinho SABÔOR, confira subtotal e prossiga para o checkout." />
     <!-- Preload crítico: CSS baixa antes de bloquear parser -->
     <link rel="preload" href="./css/dist.css" as="style" />
     <!-- Fonts -->
@@ -23,8 +23,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="./js/supabase.js" defer></script>
     <script src="./js/supabase-auth.js" defer></script>
-    <script src="./js/supabase-orders.js" defer></script>
-    <script src="./js/supabase-subscriptions.js" defer></script>
     <link rel="stylesheet" href="./css/dist.css" />
     <link rel="stylesheet" href="./css/pages/cart.css" />
 </head>
@@ -47,10 +45,10 @@
                     class="hidden md:flex items-center gap-1 p-1.5 rounded-full border border-transparent transition-all duration-300">
                     <a href="./index.html#modos"
                         class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Comprar
-                        agora</a>
+                        Agora</a>
                     <a href="./index.html#programadas"
                         class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Programar
-                        refeições</a>
+                        Refeições</a>
                     <a href="./index.html#clube"
                         class="px-5 py-2 text-base font-medium rounded-full hover:bg-[rgba(240,235,229,0.06)] transition text-text-secondary hover:text-text-primary">Clube</a>
                 </div>
@@ -65,7 +63,7 @@
                 </button>
                 <!-- CTA (Desktop) & Icons -->
                 <div class="hidden md:flex items-center gap-4">
-                    <a href="./catalog.html" class="btn magnetic-btn btn-primary px-6 py-2.5 text-base">Ver cardápio</a>
+                    <a href="./catalog.html" class="btn magnetic-btn btn-primary px-6 py-2.5 text-base">Ver Cardápio</a>
                     <a href="./login.html"
                         class="user-btn p-2 border border-transparent hover:bg-[rgba(240,235,229,0.06)] rounded-full transition-colors text-text-primary"
                         aria-label="Conta">
@@ -91,13 +89,12 @@
             </div>
             <!-- Mobile Menu Overlay -->
             <div id="mobile-menu"
-                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-[80] flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300"
-                style="overscroll-behavior: contain;">
-                <a href="./index.html#modos" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Comprar agora</a>
+                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300">
+                <a href="./index.html#modos" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Comprar Agora</a>
                 <a href="./index.html#programadas" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Programar
-                    refeições</a>
+                    Refeições</a>
                 <a href="./index.html#clube" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Clube</a>
-                <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg mt-4 mobile-link">Ver cardápio</a>
+                <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg mt-4 mobile-link">Ver Cardápio</a>
                 <div class="flex gap-4 mt-4">
                     <a href="./login.html"
                         class="p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link"
@@ -127,7 +124,7 @@
     <main class="flex-grow pt-32 pb-24">
         <div class="max-w-7xl mx-auto px-6 md:px-12">
             <div class="mb-10 reveal">
-                <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-2">Revisar pedido</h1>
+                <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-2">Revisar Pedido</h1>
                 <p class="text-text-muted text-lg">Verifique seus itens antes de prosseguir para o pagamento.</p>
             </div>
             <div id="cart-empty-state"
@@ -142,9 +139,10 @@
                     </svg>
                 </div>
                 <h3 class="font-display text-2xl font-bold mb-2">Seu carrinho está vazio</h3>
-                <p class="text-text-muted mb-8 max-w-md">Escolha algumas refeições para montar seu pedido.
+                <p class="text-text-muted mb-8 max-w-md">Que tal adicionar deliciosas refeições saudáveis para a sua
+                    semana?
                 </p>
-                <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg shadow-cta">Ver cardápio</a>
+                <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg shadow-cta">Cardápio de Refeições</a>
             </div>
             <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-10 xl:gap-16 items-start hidden">
                 <div class="lg:col-span-2 reveal reveal-delay-1">
@@ -165,7 +163,7 @@
                                 <span id="order-subtotal" class="font-medium">R$ 0,00</span>
                             </div>
                             <div class="flex justify-between items-center text-text-secondary">
-                                <span>Frete estimado</span>
+                                <span>Frete Estimado</span>
                                 <span
                                     class="text-xs bg-[rgba(240,235,229,0.06)] px-2.5 py-1 rounded-full text-text-muted font-medium">Calculado
                                     na entrega</span>
@@ -182,7 +180,7 @@
                         </div>
                         <a href="./checkout.html"
                             class="btn magnetic-btn btn-primary w-full py-4 text-lg font-bold shadow-cta flex justify-center items-center gap-2 group">
-                            Finalizar compra
+                            Finalizar Compra
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" class="group-hover:translate-x-1 transition-transform">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -192,7 +190,7 @@
                         <div class="mt-6 text-center">
                             <a href="./catalog.html"
                                 class="text-sm text-text-muted hover:text-text-primary font-medium underline-offset-4 hover:underline transition-colors">Continuar
-                                comprando</a>
+                                Comprando</a>
                         </div>
                     </div>
                     <div class="mt-6 flex items-center justify-center gap-6 text-text-muted opacity-50 grayscale">

@@ -1,5 +1,5 @@
 // js/masks.js
-// SABÔOR Form Masks & Validations Utility
+// SABÔR Form Masks & Validations Utility
 
 document.addEventListener('DOMContentLoaded', () => {
     if (window.AppLog) window.AppLog.info('Initializing Form Masks (masks.js)');

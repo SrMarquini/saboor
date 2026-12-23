@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="bg-surface-page">
 
 <head>
@@ -25,7 +25,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="./js/supabase.js" defer></script>
     <script src="./js/supabase-auth.js" defer></script>
-    <script src="./js/supabase-orders.js" defer></script>
     <script src="./js/app-state.js" defer></script>
     <script src="./js/supabase-products.js" defer></script>
     <script src="./js/supabase-subscriptions.js" defer></script>
@@ -43,87 +42,58 @@
             <div class="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
                 <!-- Logo -->
                 <a href="./index.html" class="flex items-center gap-3 group transition-transform hover:scale-105">
-                    <img src="./assets/imgs/logo.webp" alt="Logo da SABÔOR" class="h-10 w-auto" />
+                    <img src="./assets/imgs/logo.webp" alt="SABÔOR Logo" class="h-10 w-auto" />
                     <span class="font-display text-2xl font-bold tracking-tight text-text-primary">SABÔOR</span>
                 </a>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center gap-10">
                     <a href="./catalog.html" class="nav-link">Cardápio</a>
-                    <a href="./index.html#programadas" class="nav-link">Programar refeições</a>
-                    <a href="./index.html#clube" class="nav-link">Clube</a>
+                    <a href="./programadas.html" class="nav-link">Programadas</a>
+                    <a href="./clube.html" class="nav-link">Clube</a>
                 </div>
 
                 <!-- Right Actions -->
                 <div class="flex items-center gap-4">
-                    <a href="./login.html" id="auth-link" class="nav-icon-btn group" title="Minha conta">
+                    <a href="./login.html" id="auth-link" class="nav-icon-btn group" title="Minha Conta">
                         <div class="relative w-10 h-10 flex items-center justify-center rounded-full bg-surface-dark border border-white/5 transition-all group-hover:border-accent-primary/30">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
                             </svg>
                         </div>
                     </a>
-                    <button id="cart-trigger" type="button" class="nav-icon-btn cart-toggle-btn group relative" title="Carrinho" aria-label="Carrinho">
+                    <button id="cart-trigger" class="nav-icon-btn group relative" title="Carrinho">
                         <div class="relative w-10 h-10 flex items-center justify-center rounded-full bg-surface-dark border border-white/5 transition-all group-hover:border-accent-primary/30">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
                             </svg>
-                            <span id="cart-count-badge" class="cart-badge absolute -top-1 -right-1 w-5 h-5 bg-accent-primary text-white text-[10px] font-bold flex items-center justify-center rounded-full scale-0 transition-transform duration-300">0</span>
+                            <span id="cart-count-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-accent-primary text-white text-[10px] font-bold flex items-center justify-center rounded-full scale-0 transition-transform duration-300">0</span>
                         </div>
                     </button>
                     <!-- Mobile Menu Toggle -->
-                    <button id="mobile-menu-btn" type="button" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-surface-dark border border-white/5" aria-label="Menu">
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-surface-dark border border-white/5">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
                         </svg>
                     </button>
                 </div>
             </div>
-            <div id="mobile-menu"
-                class="md:hidden fixed inset-0 bg-surface-page/95 backdrop-blur-md z-[80] flex flex-col items-center justify-center gap-8 px-6 py-24 text-center overflow-y-auto opacity-0 pointer-events-none transition-opacity duration-300"
-                style="overscroll-behavior: contain;">
-                <a href="./catalog.html" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Cardápio</a>
-                <a href="./index.html#programadas" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Programar refeições</a>
-                <a href="./index.html#clube" class="font-display text-2xl sm:text-3xl font-medium mobile-link">Clube</a>
-                <div class="flex gap-4 mt-4">
-                    <a href="./login.html"
-                        class="p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link"
-                        aria-label="Conta">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </a>
-                    <button type="button"
-                        class="cart-toggle-btn p-3 border border-[rgba(240,235,229,0.08)] rounded-full text-text-primary mobile-link relative"
-                        aria-label="Carrinho">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-                            <path d="M3 6h18"></path>
-                            <path d="M16 10a4 4 0 0 1-8 0"></path>
-                        </svg>
-                        <span
-                            class="cart-badge absolute -top-2 -right-2 bg-accent-primary text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full opacity-0 transform scale-0 transition-all">0</span>
-                    </button>
-                </div>
-            </div>
         </nav>
     </header>
 
-    <main class="product-page-shell flex-grow pt-[120px] pb-24">
-        <div class="product-page-shell__inner max-w-7xl mx-auto px-6 md:px-12">
+    <main class="flex-grow pt-[120px] pb-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
             <!-- Breadcrumbs -->
-            <nav class="product-breadcrumbs mb-8 flex items-center gap-2 text-sm">
+            <nav class="mb-8 flex items-center gap-2 text-sm">
                 <a href="./catalog.html" class="text-text-muted hover:text-accent-primary transition-colors">Cardápio</a>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-text-muted/40"><polyline points="9 18 15 12 9 6"/></svg>
                 <span id="breadcrumb-current" class="text-text-primary font-medium">Carregando...</span>
             </nav>
 
-            <section class="product-hero-shell">
-                <div class="product-hero-grid grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
                 <!-- Product Image Gallery -->
-                <div class="product-media-shell relative group">
-                    <div class="product-media-stage aspect-square rounded-[32px] overflow-hidden bg-surface-dark border border-white/5 shadow-2xl relative">
+                <div class="relative group">
+                    <div class="aspect-square rounded-[32px] overflow-hidden bg-surface-dark border border-white/5 shadow-2xl relative">
                         <!-- Imagem do Produto principal -->
                         <img id="product-main-image" src="" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                         
@@ -135,9 +105,8 @@
                 </div>
 
                 <!-- Product Info -->
-                <div class="product-info-shell flex flex-col">
+                <div class="flex flex-col">
                     <h1 id="product-name" class="font-display text-4xl md:text-5xl font-bold text-text-primary mb-4 leading-tight">...</h1>
-                    <p id="product-short-desc" class="text-lg text-text-secondary leading-relaxed mb-6">...</p>
                     
                     <div class="flex items-center gap-4 mb-8">
                         <div id="product-price" class="text-3xl font-display font-bold text-accent-primary">R$ 0,00</div>
@@ -145,11 +114,11 @@
                         <div id="product-weight" class="text-text-muted text-sm uppercase tracking-widest font-medium">0g</div>
                     </div>
 
-                    <div class="product-info-panel bg-surface-dark/50 rounded-3xl p-8 border border-white/5 mb-10">
+                    <div class="bg-surface-dark/50 rounded-3xl p-8 border border-white/5 mb-10">
                         <h3 class="text-xs font-bold uppercase tracking-widest text-text-muted mb-4">Sobre este prato</h3>
                         <p id="product-description" class="text-text-secondary leading-relaxed mb-8">...</p>
                         
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="grid grid-cols-4 gap-4">
                             <div class="p-4 rounded-2xl bg-surface-dark border border-white/5 text-center">
                                 <span id="macro-kcal" class="block text-lg font-bold text-text-primary">0</span>
                                 <span class="text-[10px] uppercase text-text-muted font-bold tracking-tighter">Kcal</span>
@@ -171,19 +140,18 @@
 
                     <!-- Add to Cart Section -->
                     <div class="mt-auto">
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 mb-8">
-                            <div class="flex items-center justify-center bg-surface-dark border border-white/5 rounded-2xl p-1 shrink-0">
+                        <div class="flex items-center gap-6 mb-8">
+                            <div class="flex items-center bg-surface-dark border border-white/5 rounded-2xl p-1">
                                 <button id="qty-minus" class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-text-muted">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                 </button>
                                 <span id="qty-value" class="w-12 text-center font-bold text-text-primary">1</span>
-                                <input id="qty-input" type="hidden" value="1" min="1" />
                                 <button id="qty-plus" class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-text-muted">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                 </button>
                             </div>
                             <button id="btn-add-to-cart" class="btn btn-primary flex-grow py-5 text-lg font-bold shadow-2xl group">
-                                <span>Adicionar ao carrinho</span>
+                                <span>Adicionar ao Carrinho</span>
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="ml-2 group-hover:translate-x-1 transition-transform">
                                     <polyline points="9 18 15 12 9 6"/>
                                 </svg>
@@ -191,7 +159,7 @@
                         </div>
 
                         <!-- Info Badges -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-2 gap-4">
                             <div class="flex items-center gap-3 px-4 py-3 rounded-2xl border border-white/[0.03] bg-white/[0.01]">
                                 <div class="w-8 h-8 rounded-lg bg-status-success/10 flex items-center justify-center text-status-success shrink-0">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -207,22 +175,21 @@
                         </div>
                     </div>
                 </div>
-                </div>
-            </section>
+            </div>
 
             <!-- Related Products -->
-            <section id="related-products-section" class="product-related-shell mt-24 md:mt-32">
-                <div class="product-related-shell__header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <section class="mt-32">
+                <div class="flex items-end justify-between mb-12">
                     <div>
                         <h2 class="font-display text-3xl md:text-4xl font-bold text-text-primary mb-4">Você também pode gostar</h2>
                         <div class="w-20 h-1 bg-accent-primary rounded-full"></div>
                     </div>
                     <a href="./catalog.html" class="group flex items-center gap-2 text-accent-primary font-bold transition-all">
-                        <span>Ver cardápio</span>
+                        <span>Ver Cardápio</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><polyline points="9 18 15 12 9 6"/></svg>
                     </a>
                 </div>
-                <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     <!-- Gerado dinamicamente -->
                 </div>
             </section>
@@ -231,7 +198,7 @@
 
     <!-- FOOTER (CANONICO) -->
     <footer class="bg-surface-dark border-t border-white/5 py-16">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
                 <div class="col-span-1 md:col-span-2">
                     <div class="flex items-center gap-3 mb-6">
@@ -242,8 +209,8 @@
                         Redefinindo a alimentação saudável com sabor de comfort food e macros controlados para sua rotina.
                     </p>
                     <div class="flex gap-4">
-                        <a href="./index.html" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-text-muted hover:bg-accent-primary hover:text-white transition-all" aria-label="Voltar para a página inicial">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-text-muted hover:bg-accent-primary hover:text-white transition-all">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                         </a>
                     </div>
                 </div>
@@ -251,15 +218,15 @@
                     <h4 class="font-display text-lg font-bold text-text-primary mb-6">Navegação</h4>
                     <ul class="space-y-4">
                         <li><a href="./catalog.html" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Cardápio</a></li>
-                        <li><a href="./index.html#programadas" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Programar refeições</a></li>
-                        <li><a href="./index.html#clube" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Clube SABÔOR</a></li>
+                        <li><a href="./programadas.html" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Programadas</a></li>
+                        <li><a href="./clube.html" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Clube VIP</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-display text-lg font-bold text-text-primary mb-6">Atalhos</h4>
+                    <h4 class="font-display text-lg font-bold text-text-primary mb-6">Suporte</h4>
                     <ul class="space-y-4">
-                        <li><a href="./index.html#como-funciona" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Como funciona</a></li>
-                        <li><a href="./index.html#modos" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Modos de compra</a></li>
+                        <li><a href="#" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Dúvidas Frequentes</a></li>
+                        <li><a href="#" class="text-text-muted text-sm hover:text-accent-primary transition-colors">Termos de Uso</a></li>
                     </ul>
                 </div>
             </div>
@@ -274,15 +241,8 @@
     </footer>
 
     <div id="cart-drawer-container"></div>
-    <script src="./js/main.js" defer></script>
     <script src="./js/cart.js" defer></script>
     <script src="./js/cart-drawer.js" defer></script>
-    <script src="./js/product-card.js" defer></script>
     <script src="./js/product.js" defer></script>
 </body>
 </html>
-
-
-
-
-

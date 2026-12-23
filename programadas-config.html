@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SABÔOR | Configurar semana</title>
+    <title>SABÔOR | Configurar Semana</title>
     <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
     <meta name="description" content="Configure suas refeições semanais e escolha o dia de entrega do seu plano SABÔOR." />
 
@@ -22,6 +22,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="./js/supabase.js" defer></script>
     <script src="./js/supabase-auth.js" defer></script>
+    <script src="./js/app-state.js" defer></script>
     <script src="./js/supabase-subscriptions.js" defer></script>
     <script src="./js/route-guard.js" defer></script>
 
@@ -37,12 +38,12 @@
         <nav class="fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 pointer-events-none">
             <div class="max-w-5xl mx-auto flex items-center justify-between pointer-events-auto">
                 <a href="./index.html" class="flex items-center gap-3 group hover:opacity-80 transition">
-                    <img src="./assets/imgs/logo.webp" alt="Logo da SABÔOR" class="h-9 w-auto" />
+                    <img src="./assets/imgs/logo.webp" alt="SABÔOR Logo" class="h-9 w-auto" />
                     <span class="font-display text-xl font-bold tracking-tight text-text-primary">SABÔOR</span>
                 </a>
                 <a href="./profile.html" class="text-sm text-text-muted hover:text-accent-primary transition flex items-center gap-2">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    Meu perfil
+                    Meu Perfil
                 </a>
             </div>
         </nav>
@@ -55,31 +56,31 @@
             <div class="mb-12 text-center">
                 <div class="inline-flex items-center gap-2 border border-white/10 rounded-badge px-3 py-1 mb-5 bg-surface-dark">
                     <span class="w-2 h-2 rounded-full bg-accent-primary animate-pulse"></span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-accent-primary">Refeições programadas</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-accent-primary">Refeições Programadas</span>
                 </div>
                 <h1 class="font-display text-4xl md:text-5xl font-bold text-text-primary mb-4">
-                    Monte sua semana
+                    Monte sua Semana
                 </h1>
                 <p id="page-subtitle" class="text-text-secondary text-lg">
-                    Selecione <strong class="text-text-primary" id="tier-label">X pratos</strong> do cardápio e escolha o dia fixo que será usado no pedido automático da sua semana.
+                    Selecione <strong class="text-text-primary" id="tier-label">X pratos</strong> do cardápio e escolha o dia de entrega semanal.
                 </p>
                 <!-- Badge de desconto do tier -->
                 <div class="mt-4 inline-flex items-center gap-2 bg-status-success/10 border border-status-success/20 rounded-full px-4 py-2">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5bbd8a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span class="text-status-success text-sm font-bold">Desconto de <span id="tier-discount-badge">?%</span> em todos os itens selecionados</span>
+                    <span class="text-status-success text-sm font-bold">Desconto de <span id="tier-discount-badge">?%</span> em todos os itens da cesta</span>
                 </div>
             </div>
 
             <!-- Conteúdo principal (ocultado no sucesso) -->
             <div id="config-content">
 
-                <!-- ── PASSO 1: Dia de entrega ─────────────────── -->
+                <!-- ── PASSO 1: Dia de entrega ─────────────────────────────── -->
                 <section class="mb-12 bg-surface-card rounded-[var(--radius-card)] border border-white/5 p-8 shadow-card">
                     <div class="flex items-center gap-4 mb-6">
                         <div class="w-10 h-10 rounded-2xl bg-accent-primary/10 flex items-center justify-center text-accent-primary font-display font-bold text-lg shrink-0">1</div>
                         <div>
-                            <h2 class="font-bold text-text-primary text-xl">Dia de entrega</h2>
-                            <p class="text-text-muted text-sm">Escolha o dia fixo que orienta a geração do seu pedido semanal.</p>
+                            <h2 class="font-bold text-text-primary text-xl">Dia de Entrega</h2>
+                            <p class="text-text-muted text-sm">Escolha o dia fixo da semana para receber suas refeições.</p>
                         </div>
                     </div>
                     <div id="day-selector" class="grid grid-cols-3 md:grid-cols-6 gap-3">
@@ -87,13 +88,13 @@
                     </div>
                 </section>
 
-                <!-- ── PASSO 2: Pratos Principais ──────────────── -->
+                <!-- ── PASSO 2: Pratos Principais ─────────────────────────── -->
                 <section class="mb-8 bg-surface-card rounded-[var(--radius-card)] border border-white/5 p-8 shadow-card">
                     <div class="flex items-center gap-4 mb-6">
                         <div class="w-10 h-10 rounded-2xl bg-accent-primary/10 flex items-center justify-center text-accent-primary font-display font-bold text-lg shrink-0">2</div>
                         <div class="flex-grow">
-                            <h2 class="font-bold text-text-primary text-xl">Pratos principais</h2>
-                            <p class="text-text-muted text-sm">Adicione exatamente <span id="tier-label-2">X</span> — esses pratos principais definem sua semana Programadas.</p>
+                            <h2 class="font-bold text-text-primary text-xl">Pratos Principais</h2>
+                            <p class="text-text-muted text-sm">Adicione exatamente <span id="tier-label-2">X</span> — esses contam para o seu plano.</p>
                         </div>
                     </div>
 
@@ -122,7 +123,7 @@
                         <div class="w-10 h-10 rounded-2xl bg-white/5 flex items-center justify-center text-text-muted font-display font-bold text-lg shrink-0">+</div>
                         <div>
                             <h2 class="font-bold text-text-primary text-xl">Extras <span class="text-text-muted text-sm font-normal ml-2">(opcional)</span></h2>
-                            <p class="text-text-muted text-sm">Sobremesas, bebidas e acompanhamentos — opcionais, com o mesmo desconto do seu plano.</p>
+                            <p class="text-text-muted text-sm">Sobremesas, bebidas e acompanhamentos — sem limite, mesmo desconto do seu plano.</p>
                         </div>
                     </div>
                     <div id="grid-extras" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -138,7 +139,7 @@
                     <div class="max-w-md mx-auto">
                         <button id="btn-confirm-schedule" disabled
                             class="btn w-full py-5 text-lg font-bold opacity-40 cursor-not-allowed bg-surface-dark text-text-muted border border-white/10 rounded-2xl">
-                            Confirmar semana
+                            Confirmar Semana
                         </button>
                     </div>
                 </div>
@@ -152,11 +153,11 @@
                     <div class="w-20 h-20 rounded-full bg-status-success/10 flex items-center justify-center mx-auto mb-6 text-status-success">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                     </div>
-                    <h2 class="font-display text-3xl font-bold text-text-primary mb-3">Semana configurada!</h2>
-                    <p class="text-text-secondary mb-8">Sua semana foi salva. O próximo pedido automático usará essa configuração até você editar novamente.</p>
+                    <h2 class="font-display text-3xl font-bold text-text-primary mb-3">Semana Configurada!</h2>
+                    <p class="text-text-secondary mb-8">Suas refeições foram agendadas. Você pode alterar a qualquer momento pelo seu perfil.</p>
                     <div class="flex flex-col gap-3">
-                        <a href="./profile.html" class="btn btn-primary w-full py-4">Ver meu perfil</a>
-                        <a href="./catalog.html" class="btn btn-outline w-full py-4">Explorar cardápio</a>
+                        <a href="./profile.html" class="btn btn-primary w-full py-4">Ver meu Perfil</a>
+                        <a href="./catalog.html" class="btn btn-outline w-full py-4">Explorar Cardápio</a>
                     </div>
                 </div>
             </div>
@@ -172,8 +173,8 @@
             labels.forEach(el => el.textContent = `${tier} pratos`);
         });
     </script>
+    <script src="./js/cart.js" defer></script>
+    <script src="./js/cart-drawer.js" defer></script>
     <script src="./js/programadas.js" defer></script>
 </body>
 </html>
-
-

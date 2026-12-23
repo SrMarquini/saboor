@@ -1,42 +1,43 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="bg-surface-page">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SABÔOR | Finalização</title>
+    <title>SABÔOR | Checkout</title>
     <link rel="icon" href="./assets/imgs/logo.webp" type="image/png" />
     <meta name="description"
-        content="Conclua seu pedido SABÔOR com contato, endereço e pagamento simulado em um fluxo claro e seguro." />
+        content="Finalize sua compra SABÔOR: informe contato, endereço e pagamento com segurança." />
+    <!-- Preload crítico -->
     <link rel="preload" href="./css/dist.css" as="style" />
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
+    <!-- Scripts -->
     <script src="./js/motion-system.js" defer></script>
+    <!-- react-bits-effects removido: sem spotlight cards no checkout -->
     <script src="./js/app.js" defer></script>
     <script src="./js/masks.js" defer></script>
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="./js/supabase.js" defer></script>
     <script src="./js/supabase-auth.js" defer></script>
-    <script src="./js/supabase-profiles.js" defer></script>
     <script src="./js/supabase-orders.js" defer></script>
     <script src="./js/supabase-subscriptions.js" defer></script>
     <script src="./js/route-guard.js" defer></script>
+    <!-- Global styles -->
     <link rel="stylesheet" href="./css/dist.css" />
     <link rel="stylesheet" href="./css/pages/checkout.css" />
-    <style id="route-guard-blocker">
-        body {
-            opacity: 0 !important;
-            pointer-events: none !important;
-            transition: opacity 0.3s ease-in;
-        }
-    </style>
+    <style id="route-guard-blocker">body { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.3s ease-in; }</style>
 </head>
 
-<body class="bg-surface-page bg-grid bg-grain relative min-h-screen text-[16px] font-body flex flex-col is-transitioning"
+<body
+    class="bg-surface-page bg-grid bg-grain relative min-h-screen text-[16px] font-body flex flex-col is-transitioning"
     data-page="checkout">
+    <!-- Header -->
     <header class="bg-surface-card border-b border-[rgba(240,235,229,0.06)] py-4 px-6 md:px-12 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex items-center justify-between relative">
             <a href="./cart.html" aria-label="Voltar ao carrinho"
@@ -46,246 +47,206 @@
                     <line x1="19" y1="12" x2="5" y2="12"></line>
                     <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
-                <span class="hidden sm:inline">Voltar ao carrinho</span>
+                <span class="hidden sm:inline">Voltar ao Carrinho</span>
             </a>
             <a href="./index.html"
                 class="hover:opacity-80 transition py-2 absolute left-1/2 -translate-x-1/2 flex items-center"
                 aria-label="SABÔOR - Página inicial">
                 <img src="./assets/imgs/logo.webp" alt="SABÔOR" class="h-8 w-auto" />
             </a>
+            <!-- placeholder para centralizar -->
             <div class="w-[140px]" aria-hidden="true"></div>
         </div>
     </header>
+    
+    <main class="flex-grow pt-8 pb-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <h1 class="sr-only">Checkout</h1>
+            <!-- Estado vazio -->
+            <section id="checkout-empty"
+                class="hidden flex-col items-center justify-center py-20 text-center bg-surface-card rounded-3xl border border-[rgba(240,235,229,0.06)]"
+                aria-live="polite">
+                <h2 class="font-display text-2xl font-bold mb-2">Seu carrinho está vazio</h2>
+                <p class="text-text-muted mb-8">Não há nada para pagar no momento.</p>
+                <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg shadow-cta">Voltar ao Cardápio</a>
+            </section>
 
-    <main class="checkout-page-shell flex-grow pt-8 pb-24">
-        <div class="checkout-shell max-w-7xl mx-auto px-6 md:px-12">
-            <div class="checkout-stage">
-                <section class="checkout-stage__intro">
-                    <span class="checkout-stage__eyebrow">Finalização segura</span>
-                    <div class="space-y-4">
-                        <h1 class="font-display text-4xl md:text-5xl tracking-tight text-text-primary">Finalizar compra</h1>
-                        <p class="text-lg text-text-secondary max-w-2xl">Revise contato, entrega e pagamento em uma etapa direta, com resumo sempre visível e finalização demonstrativa coerente.</p>
-                    </div>
-                    <div class="checkout-stage__meta" aria-label="Destaques do checkout">
-                        <span>Entrega refrigerada</span>
-                        <span>Resumo fixo no desktop</span>
-                        <span>Pagamento simulado</span>
-                    </div>
-                </section>
-
-                <section id="checkout-empty"
-                    class="checkout-empty-shell hidden flex-col items-center justify-center py-20 text-center bg-surface-card rounded-3xl border border-[rgba(240,235,229,0.06)]"
-                    aria-live="polite">
-                    <h2 class="font-display text-2xl font-bold mb-2">Seu carrinho está vazio</h2>
-                    <p class="text-text-muted mb-8">Não há nada para finalizar no momento.</p>
-                    <a href="./catalog.html" class="btn magnetic-btn btn-primary px-8 py-4 text-lg shadow-cta">Voltar ao cardápio</a>
-                </section>
-
-                <div id="checkout-form"
-                    class="checkout-layout grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-start hidden">
-                    <div class="checkout-form-column lg:col-span-7 xl:col-span-8 order-2 lg:order-1">
-                        <form id="main-checkout-form" class="space-y-10" autocomplete="on">
-                            <section class="checkout-panel bg-surface-card p-8 rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm">
-                                <h2 class="font-display text-2xl font-bold mb-6">Contato</h2>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div class="sm:col-span-2">
-                                        <label for="checkout-email" class="block text-sm font-bold text-text-primary mb-2">E-mail</label>
-                                        <input id="checkout-email" name="email" type="email" required placeholder="seu@email.com"
-                                            autocomplete="email"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors focus:shadow-[0_0_0_4px_rgba(233,75,53,0.1)]" />
-                                    </div>
-                                    <div>
-                                        <label for="checkout-phone" class="block text-sm font-bold text-text-primary mb-2">Telefone</label>
-                                        <input id="checkout-phone" name="phone" type="tel" required placeholder="(00) 00000-0000"
-                                            autocomplete="tel"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors focus:shadow-[0_0_0_4px_rgba(233,75,53,0.1)]" />
-                                    </div>
-                                    <div>
-                                        <label for="checkout-cpf" class="block text-sm font-bold text-text-primary mb-2">CPF</label>
-                                        <input id="checkout-cpf" name="cpf" type="text" required placeholder="000.000.000-00"
-                                            inputmode="numeric" autocomplete="off"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors focus:shadow-[0_0_0_4px_rgba(233,75,53,0.1)]" />
-                                    </div>
-                                    <div class="sm:col-span-2 flex items-center gap-2">
-                                        <input type="checkbox" id="news" name="newsletter"
-                                            class="rounded text-accent-primary focus:ring-accent-primary border-[rgba(240,235,229,0.1)]" />
-                                        <label for="news" class="text-sm text-text-muted">
-                                            Quero receber novidades e promoções
-                                        </label>
-                                    </div>
+            <!-- Conteúdo principal -->
+            <div id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-start hidden">
+                <!-- Form -->
+                <div class="lg:col-span-7 xl:col-span-8 order-2 lg:order-1">
+                    <form id="main-checkout-form" class="space-y-10" autocomplete="on">
+                        
+                        <!-- Contato -->
+                        <section class="bg-surface-card p-8 rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                            <h2 class="font-display text-2xl font-bold mb-6">Contato</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="checkout-email" class="block text-sm font-bold text-text-primary mb-2">Email</label>
+                                    <input id="checkout-email" name="email" type="email" required
+                                        placeholder="seu@email.com" autocomplete="email"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl text-sm focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors focus:shadow-[0_0_0_4px_rgba(233,75,53,0.1)]" />
                                 </div>
-                            </section>
-
-                            <section class="checkout-panel bg-surface-card p-8 rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm">
-                                <h2 class="font-display text-2xl font-bold mb-6">Endereço de entrega</h2>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div class="sm:col-span-2">
-                                        <label for="checkout-name" class="block text-sm font-bold text-text-primary mb-2">Nome completo</label>
-                                        <input id="checkout-name" name="fullName" type="text" required autocomplete="name"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
-                                    </div>
-                                    <div class="sm:col-span-1">
-                                        <label for="checkout-cep" class="block text-sm font-bold text-text-primary mb-2">CEP</label>
-                                        <input id="checkout-cep" name="postalCode" type="text" required placeholder="00000-000"
-                                            inputmode="numeric" autocomplete="postal-code"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
-                                    </div>
-                                    <div class="col-span-1 hidden sm:block" aria-hidden="true"></div>
-                                    <div class="sm:col-span-2 relative">
-                                        <label for="checkout-address" class="block text-sm font-bold text-text-primary mb-2">Endereço</label>
-                                        <div class="relative">
-                                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none" aria-hidden="true">
-                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                                    stroke="rgba(240,235,229,0.3)" stroke-width="2">
-                                                    <circle cx="12" cy="10" r="3"></circle>
-                                                    <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path>
-                                                </svg>
-                                            </div>
-                                            <input id="checkout-address" name="addressLine1" type="text" required
-                                                placeholder="Rua, número" autocomplete="street-address"
-                                                class="w-full pl-11 pr-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label for="checkout-complement" class="block text-sm font-bold text-text-primary mb-2">Complemento</label>
-                                        <input id="checkout-complement" name="addressLine2" type="text"
-                                            placeholder="Apto, bloco, referência" autocomplete="address-line2"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
-                                    </div>
-                                    <div>
-                                        <label for="checkout-city" class="block text-sm font-bold text-text-primary mb-2">Cidade</label>
-                                        <input id="checkout-city" name="city" type="text" required placeholder="Sua cidade"
-                                            autocomplete="address-level2"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
-                                    </div>
-                                    <div class="sm:col-span-2">
-                                        <label for="checkout-uf" class="block text-sm font-bold text-text-primary mb-2">Estado (UF)</label>
-                                        <input id="checkout-uf" name="state" type="text" required maxlength="2"
-                                            placeholder="Sigla (ex: SP)" autocomplete="address-level1"
-                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors uppercase" />
-                                    </div>
-                                </div>
-                            </section>
-
-                            <section class="checkout-panel bg-surface-card p-8 rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm">
-                                <h2 class="font-display text-2xl font-bold mb-6">Pagamento</h2>
-                                <div class="mb-6 rounded-2xl border border-[rgba(240,235,229,0.08)] bg-[rgba(240,235,229,0.03)] px-4 py-3 text-sm text-text-secondary">
-                                    Ambiente demonstrativo: nenhuma cobrança real será processada. Esta finalização apenas simula a autorização e a confirmação do pedido.
-                                </div>
-                                <fieldset class="space-y-4">
-                                    <legend class="sr-only">Método de pagamento</legend>
-                                    <label
-                                        class="flex items-center justify-between p-4 cursor-pointer transition-colors hover:bg-[rgba(240,235,229,0.04)] border-b border-[rgba(240,235,229,0.06)] pb-6 mb-2">
-                                        <span class="flex items-center gap-3">
-                                            <input type="radio" name="paymentMethod" value="credit" checked
-                                                class="w-4 h-4 text-accent-primary focus:ring-accent-primary border-[rgba(240,235,229,0.1)]" />
-                                            <span class="font-bold text-text-primary">Cartão de crédito</span>
-                                        </span>
-                                        <span class="flex gap-1 opacity-50 grayscale" aria-hidden="true">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                                <circle cx="7" cy="12" r="5" />
-                                                <circle cx="17" cy="12" r="5" />
-                                            </svg>
-                                        </span>
+                                <div class="flex items-center gap-2">
+                                    <input type="checkbox" id="news" name="newsletter"
+                                        class="rounded text-accent-primary focus:ring-accent-primary border-[rgba(240,235,229,0.1)]" />
+                                    <label for="news" class="text-sm text-text-muted">
+                                        Quero receber novidades e promoções
                                     </label>
-
-                                    <div class="p-4 bg-[rgba(240,235,229,0.02)] grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[rgba(240,235,229,0.06)]"
-                                        data-payment-panel="credit">
-                                        <div class="col-span-2 relative">
-                                            <label for="cc-number" class="sr-only">Número do cartão</label>
-                                            <input id="cc-number" name="ccNumber" type="text" inputmode="numeric"
-                                                autocomplete="cc-number" placeholder="Número do cartão"
-                                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors text-sm" />
-                                            <svg class="absolute right-3 top-3.5 text-[rgba(240,235,229,0.3)]" width="20"
-                                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                stroke-width="2" aria-hidden="true">
-                                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                                                <line x1="1" y1="10" x2="23" y2="10"></line>
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <label for="cc-exp" class="sr-only">Validade</label>
-                                            <input id="cc-exp" name="ccExp" type="text" inputmode="numeric"
-                                                autocomplete="cc-exp" placeholder="Validade (MM/AA)"
-                                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors text-sm" />
-                                        </div>
-                                        <div>
-                                            <label for="cc-cvv" class="sr-only">CVV</label>
-                                            <input id="cc-cvv" name="ccCvv" type="password" inputmode="numeric"
-                                                autocomplete="cc-csc" placeholder="CVV"
-                                                class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors text-sm" />
-                                        </div>
-                                    </div>
-
-                                    <label
-                                        class="flex items-center justify-between p-4 cursor-pointer transition-colors hover:bg-[rgba(240,235,229,0.04)]">
-                                        <span class="flex items-center gap-3">
-                                            <input type="radio" name="paymentMethod" value="pix"
-                                                class="w-4 h-4 text-accent-primary focus:ring-accent-primary border-[rgba(240,235,229,0.1)]" />
-                                            <span class="font-bold text-text-primary">PIX</span>
-                                        </span>
-                                        <span class="text-xs bg-status-success/10 text-status-success px-2 py-1 rounded font-bold">
-                                            5% OFF
-                                        </span>
-                                    </label>
-
-                                    <div class="hidden p-4 rounded-xl border border-status-success/20 bg-status-success/8 text-sm text-text-secondary space-y-2"
-                                        data-payment-panel="pix">
-                                        <p class="font-semibold text-text-primary">PIX demonstrativo</p>
-                                        <p>Ao finalizar, o sistema registra um pagamento PIX interno simulado com confirmação imediata. Nenhum QR Code real será emitido e nenhum valor será cobrado.</p>
-                                    </div>
-                                </fieldset>
-                                <p id="checkout-payment-helper" class="mt-4 text-sm text-text-muted">
-                                    O cartão é tratado apenas como uma simulação interna de autorização para este ambiente demonstrativo.
-                                </p>
-                            </section>
-
-                            <div id="checkout-feedback" class="hidden rounded-2xl border px-4 py-3 text-sm" role="status"
-                                aria-live="polite"></div>
-
-                            <button id="btn-submit-order" type="submit"
-                                class="btn magnetic-btn btn-primary w-full py-5 text-xl font-bold shadow-cta">
-                                Finalizar pedido demonstrativo
-                            </button>
-                            <p id="checkout-submit-caption" class="text-xs text-text-muted text-center pt-2">
-                                Ao finalizar, você concorda com os termos de uso e o aviso de privacidade. Nenhuma integração com gateway real será acionada.
-                            </p>
-                        </form>
-                    </div>
-
-                    <aside class="checkout-summary-column lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 order-1 lg:order-2"
-                        aria-label="Resumo do pedido">
-                        <div class="checkout-summary-card bg-surface-card rounded-3xl border border-[rgba(240,235,229,0.06)] p-6 shadow-card">
-                            <div id="checkout-items"
-                                class="divide-y divide-[rgba(240,235,229,0.06)] max-h-[300px] overflow-y-auto pr-2 custom-scrollbar"
-                                aria-live="polite"></div>
-                            <div class="space-y-3 mt-6 pt-6 border-t border-[rgba(240,235,229,0.06)] font-medium text-text-secondary">
-                                <div class="flex justify-between">
-                                    <span>Subtotal</span>
-                                    <span id="checkout-subtotal">R$ 0,00</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span>Frete</span>
-                                    <span id="checkout-shipping">R$ 15,00</span>
-                                </div>
-                                <div id="checkout-discount-row" class="hidden justify-between text-status-success">
-                                    <span id="checkout-discount-label">Desconto</span>
-                                    <span id="checkout-discount">-R$ 0,00</span>
                                 </div>
                             </div>
-                            <div class="flex justify-between items-end mt-6 pt-6 border-t border-[rgba(240,235,229,0.06)]">
-                                <span class="text-lg font-bold text-text-primary">Total a Pagar</span>
-                                <span id="checkout-total" class="font-display font-bold text-3xl text-text-primary">
-                                    R$ 0,00
-                                </span>
+                        </section>
+
+                        <!-- Endereço -->
+                        <section class="bg-surface-card p-8 rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                            <h2 class="font-display text-2xl font-bold mb-6">Endereço de Entrega</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="sm:col-span-2">
+                                    <label for="checkout-name" class="block text-sm font-bold text-text-primary mb-2">Nome Completo</label>
+                                    <input id="checkout-name" name="fullName" type="text" required autocomplete="name"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
+                                </div>
+                                <div class="sm:col-span-1">
+                                    <label for="checkout-cep" class="block text-sm font-bold text-text-primary mb-2">CEP</label>
+                                    <input id="checkout-cep" name="postalCode" type="text" required
+                                        placeholder="00000-000" inputmode="numeric" autocomplete="postal-code"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary" />
+                                </div>
+                                <div class="col-span-1 hidden sm:block" aria-hidden="true"></div>
+                                <div class="sm:col-span-2 relative">
+                                    <label for="checkout-address" class="block text-sm font-bold text-text-primary mb-2">Endereço</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                stroke="rgba(240,235,229,0.3)" stroke-width="2">
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                                <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path>
+                                            </svg>
+                                        </div>
+                                        <input id="checkout-address" name="addressLine1" type="text" required
+                                            placeholder="Rua, número" autocomplete="street-address"
+                                            class="w-full pl-11 pr-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="checkout-complement" class="block text-sm font-bold text-text-primary mb-2">Complemento</label>
+                                    <input id="checkout-complement" name="addressLine2" type="text"
+                                        placeholder="Apto, Bloco..." autocomplete="address-line2"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary" />
+                                </div>
+                                <div>
+                                    <label for="checkout-city" class="block text-sm font-bold text-text-primary mb-2">Cidade</label>
+                                    <input id="checkout-city" name="city" type="text" required
+                                        placeholder="Sua cidade" autocomplete="address-level2"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors" />
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="checkout-uf" class="block text-sm font-bold text-text-primary mb-2">Estado (UF)</label>
+                                    <input id="checkout-uf" name="state" type="text" required maxlength="2"
+                                        placeholder="Sigla (ex: SP)" autocomplete="address-level1"
+                                        class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors uppercase" />
+                                </div>
                             </div>
-                            <div id="checkout-summary-note"
-                                class="mt-4 rounded-2xl border border-[rgba(240,235,229,0.08)] bg-[rgba(240,235,229,0.03)] px-4 py-3 text-sm text-text-secondary">
-                                Conferindo frete e vantagens disponíveis para este pedido demonstrativo.
+                        </section>
+
+                        <!-- Pagamento -->
+                        <section class="bg-surface-card p-8 rounded-3xl border border-[rgba(240,235,229,0.06)] shadow-sm">
+                            <h2 class="font-display text-2xl font-bold mb-6">Pagamento</h2>
+                            <fieldset class="space-y-4">
+                                <legend class="sr-only">Método de pagamento</legend>
+                                <label
+                                    class="flex items-center justify-between p-4 cursor-pointer transition-colors hover:bg-[rgba(240,235,229,0.04)] border-b border-[rgba(240,235,229,0.06)] pb-6 mb-2">
+                                    <span class="flex items-center gap-3">
+                                        <input type="radio" name="paymentMethod" value="credit" checked
+                                            class="w-4 h-4 text-accent-primary focus:ring-accent-primary border-[rgba(240,235,229,0.1)]" />
+                                        <span class="font-bold text-text-primary">Cartão de Crédito</span>
+                                    </span>
+                                    <span class="flex gap-1 opacity-50 grayscale" aria-hidden="true">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                            <circle cx="7" cy="12" r="5" />
+                                            <circle cx="17" cy="12" r="5" />
+                                        </svg>
+                                    </span>
+                                </label>
+                                
+                                <div class="p-4 bg-[rgba(240,235,229,0.02)] grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[rgba(240,235,229,0.06)]" data-payment-panel="credit">
+                                    <div class="col-span-2 relative">
+                                        <label for="cc-number" class="sr-only">Número do cartão</label>
+                                        <input id="cc-number" name="ccNumber" type="text" inputmode="numeric"
+                                            autocomplete="cc-number" placeholder="Número do Cartão"
+                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors text-sm" />
+                                        <svg class="absolute right-3 top-3.5 text-[rgba(240,235,229,0.3)]" width="20"
+                                            height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" aria-hidden="true">
+                                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <label for="cc-exp" class="sr-only">Validade</label>
+                                        <input id="cc-exp" name="ccExp" type="text" inputmode="numeric"
+                                            autocomplete="cc-exp" placeholder="Validade (MM/AA)"
+                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors text-sm" />
+                                    </div>
+                                    <div>
+                                        <label for="cc-cvv" class="sr-only">CVV</label>
+                                        <input id="cc-cvv" name="ccCvv" type="password" inputmode="numeric"
+                                            autocomplete="cc-csc" placeholder="CVV"
+                                            class="w-full px-4 py-3 bg-surface-card border border-[rgba(240,235,229,0.08)] rounded-xl focus:outline-none focus:border-accent-primary focus:ring-1 focus:ring-accent-primary transition-colors text-sm" />
+                                    </div>
+                                </div>
+                                <label
+                                    class="flex items-center justify-between p-4 cursor-pointer transition-colors hover:bg-[rgba(240,235,229,0.04)]">
+                                    <span class="flex items-center gap-3">
+                                        <input type="radio" name="paymentMethod" value="pix"
+                                            class="w-4 h-4 text-accent-primary focus:ring-accent-primary border-[rgba(240,235,229,0.1)]" />
+                                        <span class="font-bold text-text-primary">PIX</span>
+                                    </span>
+                                    <span
+                                        class="text-xs bg-status-success/10 text-status-success px-2 py-1 rounded font-bold">
+                                        5% OFF
+                                    </span>
+                                </label>
+                            </fieldset>
+                        </section>
+
+                        <button id="btn-submit-order" type="submit"
+                            class="btn magnetic-btn btn-primary w-full py-5 text-xl font-bold shadow-cta">
+                            Pagar Agora
+                        </button>
+                        <p class="text-xs text-text-muted text-center pt-2">
+                            Ao finalizar, você concorda com os termos de serviço e aviso de privacidade. Pagamento puramente demonstrativo.
+                        </p>
+                    </form>
+                </div>
+                
+                <!-- Resumo -->
+                <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 order-1 lg:order-2"
+                    aria-label="Resumo do pedido">
+                    <div class="bg-surface-card rounded-3xl border border-[rgba(240,235,229,0.06)] p-6 shadow-card">
+                        <div id="checkout-items"
+                            class="divide-y divide-[rgba(240,235,229,0.06)] max-h-[300px] overflow-y-auto pr-2 custom-scrollbar"
+                            aria-live="polite">
+                        </div>
+                        <div
+                            class="space-y-3 mt-6 pt-6 border-t border-[rgba(240,235,229,0.06)] font-medium text-text-secondary">
+                            <div class="flex justify-between">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Frete</span>
+                                <span id="checkout-shipping">R$ 15,00</span>
                             </div>
                         </div>
-                    </aside>
-                </div>
+                        <div class="flex justify-between items-end mt-6 pt-6 border-t border-[rgba(240,235,229,0.06)]">
+                            <span class="text-lg font-bold text-text-primary">Total a Pagar</span>
+                            <span id="checkout-total" class="font-display font-bold text-3xl text-text-primary">
+                                R$ 0,00
+                            </span>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
     </main>
@@ -303,9 +264,7 @@
     <script src="./js/app-state.js" defer></script>
     <script src="./js/main.js" defer></script>
     <script src="./js/cart.js" defer></script>
+    <script src="./js/cart-drawer.js" defer></script>
     <script src="./js/checkout.js" defer></script>
 </body>
-
 </html>
-
-

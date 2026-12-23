@@ -5,7 +5,7 @@
 // - Apenas 'prato_principal' conta para o limite do tier (6 / 10 / 14)
 // - Extras (sobremesa, bebida, acompanhamento) são opcionais — sem limite
 // - Desconto progressivo: tier 6→10%, tier 10→15%, tier 14→20%
-// - A semana salva orienta a geração do pedido programado no dia escolhido
+// - O desconto é aplicado no checkout, não como preço fixo
 
 const MAIN_CATEGORY  = 'prato_principal';
 const EXTRA_CATS     = ['sobremesa', 'bebida', 'acompanhamento'];
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!activeSubId && window.SaborSubscriptions) {
         const { data: sub } = await window.SaborSubscriptions.getActiveSubscription('programada');
         if (!sub) {
-            showError('Você não tem uma assinatura ativa de refeições programadas. <a href="./index.html#programadas" class="underline text-accent-primary">Assine aqui</a>.');
+            showError('Você não tem uma assinatura Programadas ativa. <a href="./index.html#programadas" class="underline text-accent-primary">Assine aqui</a>.');
             return;
         }
         activeSubId = sub.id;
@@ -125,62 +125,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateSummary();
     }
 
-    function bindGridQuantityControls(grid) {
-        if (!grid || grid.dataset.quantityBound === 'true') return;
-
-        grid.dataset.quantityBound = 'true';
-        grid.addEventListener('click', e => {
-            const plusBtn  = e.target.closest('.btn-qty-plus');
-            const minusBtn = e.target.closest('.btn-qty-minus');
-            if (!plusBtn && !minusBtn) return;
-
-            const btn      = plusBtn || minusBtn;
-            const id       = btn.getAttribute('data-id');
-            const isMainG  = btn.getAttribute('data-main') === 'true';
-            const product  = allProducts.find(p => p.id === id);
-            const list     = isMainG ? selectedMains : selectedExtras;
-            const products = isMainG ? mainDishes : extras;
-            const mainCount = selectedMains.reduce((s, i) => s + i.qty, 0);
-
-            if (!product) return;
-
-            if (plusBtn) {
-                if (isMainG && mainCount >= tier) {
-                    showToast(`Seu plano comporta apenas ${tier} pratos principais. Remova um antes de adicionar outro.`, true);
-                    return;
-                }
-
-                const existing = list.find(i => i.id === id);
-                if (existing) {
-                    existing.qty += 1;
-                } else {
-                    list.push({
-                        id: product.id,
-                        name: product.name,
-                        price: Number(product.price),
-                        image: product.image,
-                        category: product.category,
-                        qty: 1
-                    });
-                }
-            }
-
-            if (minusBtn) {
-                const existing = list.find(i => i.id === id);
-                if (!existing) return;
-
-                existing.qty -= 1;
-                if (existing.qty <= 0) {
-                    const idx = list.indexOf(existing);
-                    list.splice(idx, 1);
-                }
-            }
-
-            renderProductGrid(grid.id, products, list, isMainG);
-            updateSummary();
-        });
-    }
-
     function renderProductGrid(containerId, products, selectedList, isMain) {
         const grid = document.getElementById(containerId);
         if (!grid) return;
@@ -224,7 +168,48 @@ document.addEventListener('DOMContentLoaded', async () => {
             </div>`;
         }).join('');
 
-        bindGridQuantityControls(grid);
+        grid.addEventListener('click', e => {
+            const plusBtn  = e.target.closest('.btn-qty-plus');
+            const minusBtn = e.target.closest('.btn-qty-minus');
+            if (!plusBtn && !minusBtn) return;
+
+            const btn     = plusBtn || minusBtn;
+            const id      = btn.getAttribute('data-id');
+            const isMainG = btn.getAttribute('data-main') === 'true';
+            const product = allProducts.find(p => p.id === id);
+            if (!product) return;
+
+            const list = isMainG ? selectedMains : selectedExtras;
+            const mainCount = selectedMains.reduce((s, i) => s + i.qty, 0);
+
+            if (plusBtn) {
+                // Limite só para pratos principais
+                if (isMainG && mainCount >= tier) {
+                    showToast(`Seu plano comporta apenas ${tier} pratos principais. Remova um antes de adicionar outro.`, true);
+                    return;
+                }
+                const existing = list.find(i => i.id === id);
+                if (existing) {
+                    existing.qty++;
+                } else {
+                    list.push({ id: product.id, name: product.name, price: Number(product.price), image: product.image, category: product.category, qty: 1 });
+                }
+            }
+
+            if (minusBtn) {
+                const existing = list.find(i => i.id === id);
+                if (!existing) return;
+                existing.qty--;
+                if (existing.qty <= 0) {
+                    const idx = list.indexOf(existing);
+                    list.splice(idx, 1);
+                }
+            }
+
+            // Re-renderiza apenas o grid afetado
+            renderProductGrid(containerId, products, list, isMain);
+            updateSummary();
+        }, { once: false });
     }
 
     // ─── Summary ──────────────────────────────────────────────────────────────
@@ -243,8 +228,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const hint = document.getElementById('selection-hint');
         if (hint) {
-            if (remaining > 0) hint.textContent = `Escolha mais ${remaining} prato${remaining > 1 ? 's' : ''} principal${remaining > 1 ? 'is' : ''}.`;
-            else               hint.textContent  = 'Seleção concluída. Agora escolha o dia fixo do pedido automático.';
+            if (remaining > 0) hint.textContent = `Escolha mais ${remaining} prato${remaining > 1 ? 's' : ''} principal${remaining > 1 ? 'is' : ''}`;
+            else               hint.textContent  = `✓ Pratos completos! Agora escolha o dia de entrega.`;
         }
 
         // Estimativa de desconto da semana
@@ -308,7 +293,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             } catch (err) {
                 showToast('Erro ao salvar: ' + err.message, true);
                 btnConfirm.disabled = false;
-                btnConfirm.textContent = 'Confirmar semana';
+                btnConfirm.textContent = 'Confirmar Semana';
             }
         });
     }
